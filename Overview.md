@@ -1,4 +1,4 @@
-# Overview
+![shared-objects illustration](https://github.com/CorfuDB/CorfuDB/blob/master/sharedobjects.png)# Overview
 
 CorfuDB is a data platform which drives transactional distributed programming at scale. A CorfuDB application developer links with the client-side library and can immediately attain the power of durable, resilient, scale-out distributed data-structures.
 
