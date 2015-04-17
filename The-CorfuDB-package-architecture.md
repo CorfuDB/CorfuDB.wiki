@@ -1,6 +1,8 @@
 The CorfuDB package consist of the following main components.
 
-* `infrastructure` contains the shared distributed log. The shared log implementation consists of several components.
+## `infrastructure` 
+
+the `infrastructure` package contains the shared distributed log. The shared log implementation consists of several components.
     + sequencer
 
     + log-unit
