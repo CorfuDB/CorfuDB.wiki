@@ -1,7 +1,7 @@
 Welcome to the CorfuDB wiki! Here you will find
 
-* an [overview](https://github.com/CorfuDB/CorfuDB/wiki/overview.markup)
+* an [overview](https://github.com/CorfuDB/CorfuDB/wiki/Overview)
 
-* core log architecture
+* the [core log]((https://github.com/CorfuDB/CorfuDB/wiki/Corelog)
 
-* publications
+* [publications](https://github.com/CorfuDB/CorfuDB/wiki/White-papers)
