@@ -1,6 +1,6 @@
 # Shared Log
 
-The core of CorfuDB is a shared distributed logging store. The log drives persistence, consistency, high availability, transactional guarantees, and efficiency: Application developers with the CorfuDB platform are alleviated all of these concerns. 
+The core of CorfuDB is a shared distributed logging store. The log drives persistence, consistency, high availability, transactional guarantees, and efficiency. Application developers with the CorfuDB platform are alleviated all of these concerns. 
 
 * A shared log drives persistence: Every update to a data structure in stored durably in the log. 
 
