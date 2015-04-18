@@ -2,6 +2,9 @@
 
 The `infrastructure` package contains the shared distributed log. The shared log implementation consists of three logical components: a configuration-master server, a sequencer, and a logging-unit. The sequencer orchestrates appends to the collection of log-units. Each time a client appends to a log, the sequencer determines the next log position. Based on that, the client proceeds directly to log-units and writes data there. 
 
+----
+![log architecture illustration](https://github.com/CorfuDB/CorfuDB/blob/master/resources/logarchitecture.png)
+----
 
 
 + **sequencer.**
