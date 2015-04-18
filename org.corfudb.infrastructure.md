@@ -1,3 +1,5 @@
+[TOC]
+
 ### `infrastructure` 
 
 The `infrastructure` package contains the shared distributed log. The shared log implementation consists of three functionalities: a _configuration-master_ server, a _sequencer_, and a _logging-unit_. 
