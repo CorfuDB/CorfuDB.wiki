@@ -1,6 +1,6 @@
 # White-papers
 
-The innovative technology which leads to CorfUDB has undergone the scrutiny of experts in the field. A number of peer-reviewed publications describe the technical underpinnings of the technology:
+The innovative technology which underlies CorfUDB has passed the scrutiny of experts in the field. A number of peer-reviewed publications describe the technical underpinnings of the technology:
 
 
 * Mahesh Balakrishnan, Dahlia Malkhi, Ted Wobber, Ming Wu, Vijayan Prabhakaran, Micheal Wei, John D. Davis, Sriram Rao, Tao Zou, and Aviad Zuck, Tango: Distributed Data Structures over a Shared Log, in SOSP, November 2013. 
