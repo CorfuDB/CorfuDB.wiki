@@ -6,7 +6,7 @@ The core of CorfuDB is a shared distributed logging store. The log drives persis
 
 * It drives consistency: An object's state is a re-ification of a sequence of logged updates. 
 
-* It provides fault tolerance and high availability: Hot and cold replicas are driven by keeping track of logged updates.
+* It provides fault tolerance and high availability: Hot or cold replicas may be driven by "playing" logged updates from the log.
 
 * Transactions: A library of optimistic transaction derive conflict resolution using the log as a source of common ordering.
 
