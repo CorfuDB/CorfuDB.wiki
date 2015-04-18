@@ -8,6 +8,7 @@ The `infrastructure` package contains the shared distributed log. The shared log
     The sequencer orchestrates appends to the collection of log-units. Each time a client appends to a log, the sequencer determines the next log position. Based on that, the client proceeds directly to log-units and writes data there. There are two sequencer implementations. <SimpleSequencerServer>. <StreamingSequencerServer>
 
 + log-unit
+    A log-unit is the main storage building block from which the log is comprised. Each log-unit is itself an appendable log. The main API methods it needs to implement are <write> and <read>, which append and retrieve entries at the log-unit, respectively. Additionally, there is a method <sync> for waiting until previously written data has been flushed to disk. There should be, but currently missing, a <trim> call for reclaiming a prefix of the local log, There is currently one implementation, <SimpleLogUnitServer>, which caches the log in memory and optionally persists it to local disk.  
 
 + config-master server. The main class is `ConfigMasterServer`. The configuration master is an HTTP server, listening on <http://localhost:_myport_/corfu> and <http://localhost:_myport_/control>. Through the config-master control API, you can add a log, get a log-handle, add a stream and get a stream-handle. 
 
