@@ -1,0 +1,1 @@
+![logo](https://github.com/CorfuDB/CorfuDB.wiki.git/corfudb-logo-3x3.png)
