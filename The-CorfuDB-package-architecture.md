@@ -8,7 +8,7 @@ The `infrastructure` package contains the shared distributed log. The shared log
 
     + log-unit
 
-    + config-master server. The main class is `ConfigMasterServer`. The configuration master is an HTTP server, listening on <http://localhost:&lt;port&rt;/corfu> and <http://localhost:&lt;port&rt;/control>. Control commands 
+    + config-master server. The main class is `ConfigMasterServer`. The configuration master is an HTTP server, listening on <http://localhost:&lt;port&rt;/corfu> and <http://localhost: &lt; port &rt; /control>. Control commands 
 
   There is a common interface <ICorfuDBServer> which every component implements. Right now, it simply contains a <getInstance> method, which takes a configuration as parameter and instantiates a component. Each component must also implement the Java <Runnable> interface, so it may run within a thread. 
 
