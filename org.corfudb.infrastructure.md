@@ -1,11 +1,14 @@
 ### `infrastructure` 
 
-The `infrastructure` package contains the shared distributed log. The shared log implementation consists of three logical components: a configuration-master server, a sequencer, and a logging-unit. The sequencer orchestrates appends to the collection of log-units. Each time a client appends to a log, the sequencer determines the next log position. Based on that, the client proceeds directly to log-units and writes data there. 
+The `infrastructure` package contains the shared distributed log. The shared log implementation consists of three functionalities: a configuration-master server, a sequencer, and a logging-unit. 
+
+The configuration master deploys on request logging units and sequencers. When queried, it returns handles to deployed components.
+
+The sequencer and the logging-units together make up the striped shared log. As depicted below, each time a client appends to a log, the sequencer determines the next log position. Based on that, the client proceeds directly to log-units and writes data there. A client reads by directly mapping a log index to the appropriate logging unit.
 
 ----
 ![log architecture illustration](https://github.com/CorfuDB/CorfuDB/blob/master/resources/logarchitecture.png)
 ----
-
 
 + **sequencer.**
     There are two types of sequencers, a log-sequencer and a stream-sequencer. The log-sequencer provides a single main API method, `nextpos(ntokens)`. The streaming-sequencer provides additional APIs `setAllocationSize(size)` and `nextstreampos`. Both sequencer API are Thrift services and are defined respectively in `org.corfudb.thrift.SimpleSequencerService.thrift` and `org.corfudb.thrift.StreamingSequencerService.thrift`. 
