@@ -13,12 +13,14 @@ The sequencer and the logging-units together make up the striped shared log. As 
 ----
 
 ### **sequencer.**
-    There are two types of sequencers, a log-sequencer and a stream-sequencer. The log-sequencer provides a single main API method, `nextpos(ntokens)`. The streaming-sequencer provides additional APIs `setAllocationSize(size)` and `nextstreampos`. Both sequencer API are Thrift services and are defined respectively in `org.corfudb.thrift.SimpleSequencerService.thrift` and `org.corfudb.thrift.StreamingSequencerService.thrift`. 
+
+There are two types of sequencers, a log-sequencer and a stream-sequencer. The log-sequencer provides a single main API method, `nextpos(ntokens)`. The streaming-sequencer provides additional APIs `setAllocationSize(size)` and `nextstreampos`. Both sequencer API are Thrift services and are defined respectively in `org.corfudb.thrift.SimpleSequencerService.thrift` and `org.corfudb.thrift.StreamingSequencerService.thrift`. 
 
     There is a sequencer and a streaming sequencer implementations named `SimpleSequencerServer` and `StreamingSequencerServer` respectively. 
 
 ### **logging-unit.**
-    A logging-unit is the main storage building block from which the log is comprised. Each logging-unit supports a linear write-once address space, whose main API methods are `write` and `read`, which store and retrieve entries at the log-unit, respectively. Internally, a logging unit sequentializes writes to physical store and maintains an efficient mapping of logical-to-physical addresses. Additionally, there is a method `sync` for waiting until previously written data has been flushed to disk. There should be, but currently missing, a `trim` call for reclaiming a prefix of the address space. The logging-unit API is a Thrift service that is defined in `org.corfudb.thrift.LogUnitService.thrift`. 
+
+A logging-unit is the main storage building block from which the log is comprised. Each logging-unit supports a linear write-once address space, whose main API methods are `write` and `read`, which store and retrieve entries at the log-unit, respectively. Internally, a logging unit sequentializes writes to physical store and maintains an efficient mapping of logical-to-physical addresses. Additionally, there is a method `sync` for waiting until previously written data has been flushed to disk. There should be, but currently missing, a `trim` call for reclaiming a prefix of the address space. The logging-unit API is a Thrift service that is defined in `org.corfudb.thrift.LogUnitService.thrift`. 
 
     There is currently one implementation, `SimpleLogUnitServer`, which caches the log in memory and optionally persists it to local disk.  
 
