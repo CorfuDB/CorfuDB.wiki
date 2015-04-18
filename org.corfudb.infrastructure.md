@@ -1,6 +1,6 @@
 ### `infrastructure` 
 
-The `infrastructure` package contains the shared distributed log. The shared log implementation consists of three functionalities: a configuration-master server, a sequencer, and a logging-unit. 
+The `infrastructure` package contains the shared distributed log. The shared log implementation consists of three functionalities: a _configuration-master_ server, a _sequencer_, and a _logging-unit_. 
 
 The configuration master deploys on request logging units and sequencers. When queried, it returns handles to deployed components.
 
@@ -16,7 +16,7 @@ The sequencer and the logging-units together make up the striped shared log. As 
     There is a sequencer and a streaming sequencer implementations named `SimpleSequencerServer` and `StreamingSequencerServer` respectively. 
 
 + **logging-unit.**
-    A logging-unit is the main storage building block from which the log is comprised. Each logging-unit is a linear write-once address space. The main API methods it needs to implement are `write` and `read`, which store and retrieve entries at the log-unit, respectively. Additionally, there is a method `sync` for waiting until previously written data has been flushed to disk. There should be, but currently missing, a `trim` call for reclaiming a prefix of the address space. The logging-unit API is a Thrift service that is defined in `org.corfudb.thrift.LogUnitService.thrift`. 
+    A logging-unit is the main storage building block from which the log is comprised. Each logging-unit supports a linear write-once address space, whose main API methods are `write` and `read`, which store and retrieve entries at the log-unit, respectively. Internally, a logging unit sequentializes writes to physical store and maintains an efficient mapping of logical-to-physical addresses. Additionally, there is a method `sync` for waiting until previously written data has been flushed to disk. There should be, but currently missing, a `trim` call for reclaiming a prefix of the address space. The logging-unit API is a Thrift service that is defined in `org.corfudb.thrift.LogUnitService.thrift`. 
 
     There is currently one implementation, `SimpleLogUnitServer`, which caches the log in memory and optionally persists it to local disk.  
 
