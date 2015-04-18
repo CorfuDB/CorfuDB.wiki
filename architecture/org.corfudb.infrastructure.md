@@ -14,9 +14,8 @@ The sequencer and the logging-units together make up the striped shared log. As 
 
 ### **sequencer.**
 
-There are two types of sequencers, a log-sequencer and a stream-sequencer. The log-sequencer provides a single main API method, `nextpos(ntokens)`. The streaming-sequencer provides additional APIs `setAllocationSize(size)` and `nextstreampos`. Both sequencer API are Thrift services and are defined respectively in `org.corfudb.thrift.SimpleSequencerService.thrift` and `org.corfudb.thrift.StreamingSequencerService.thrift`. 
-
-There is a sequencer and a streaming sequencer implementations named `SimpleSequencerServer` and `StreamingSequencerServer` respectively. 
+There are two types of sequencers, a log-sequencer and a stream-sequencer. The main API method of a sequencer is `nextpos(ntokens)`, which allocates `ntokens` positions at the tail of the log. The streaming-sequencer provides additional APIs. `setAllocationSize(size)`  set a reservation contiguous-length `size` per stream. `nextstreampos(stream-ID, ntokens)` allocates positions in the log but skips over regions of other streams. The sequencer APIs are defined as Thrift services in `org.corfudb.thrift.SimpleSequencerService.thrift` and `org.corfudb.thrift.StreamingSequencerService.thrift`. They are implemented in
+ `SimpleSequencerServer` and `StreamingSequencerServer` respectively. 
 
 ### **logging-unit.**
 
