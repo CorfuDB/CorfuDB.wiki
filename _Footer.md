@@ -1,4 +1,4 @@
-[[CorfuDB wiki home]] | 
+[[CorfuDB wiki home|Home]] | 
 [[Overview]] | 
 [[White Papers]] |
 [[Shared Log]] | 
