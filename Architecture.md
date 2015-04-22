@@ -1,4 +1,4 @@
-Details about the architecture:
+The `org.corfudb` package consists of the following components:
 
-* [[architecture/org.corfudb]]
-* [[architecture/org.corfudb.infrastructure]]
+* ?? [[org.corfudb]]
+* A raw shared log [[org.corfudb.infrastructure]]
