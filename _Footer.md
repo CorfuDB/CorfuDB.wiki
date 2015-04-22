@@ -2,4 +2,4 @@
 [[Overview]] | 
 [[White Papers]] |
 [[Shared Log]] | 
-[[Architecture]]
+[[architecture/org.corfudb]]
