@@ -1,2 +1,5 @@
-[[architecture/org.corfudb]]
-[[architecture/org.corfudb.infrastructure]]
+[[Home]] | 
+[[Overview]] | 
+[[White Papers]] |
+[[Shared Log]] | 
+[[Architecture]]
