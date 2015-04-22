@@ -1,3 +1,5 @@
 [[Home]] | 
 [[Overview]] | 
-[[White Papers]]
+[[White Papers]] |
+[[Shared Log]] | 
+[[Architecture]]
