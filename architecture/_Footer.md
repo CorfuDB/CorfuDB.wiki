@@ -1,5 +1,5 @@
-[[Home]]
+[[(back)|Home]]
 
-[[Architecture]]
+[[(stay)|Architecture]]
 * [[architecture/org.corfudb]]
 * [[architecture/org.corfudb.infrastructure]]
