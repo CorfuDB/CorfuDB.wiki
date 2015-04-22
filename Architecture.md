@@ -6,4 +6,4 @@ The logical structure of CorfuDB consists of three layers.
 
 3. At the top we have a library of data structures and template modules that assist in building new ones. 
 
-This is packages in the `org.corfudb` Java package, see [[org.corfudb]] .
+Everything is packaged in the `org.corfudb` Java package, see [[org.corfudb]] .
