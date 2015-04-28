@@ -2,4 +2,5 @@
 [[Overview]] | 
 [[White Papers]] |
 [[Shared Log]] | 
-[[Software architecture]]
+[[Architecture|Software architecture]] | 
+[[org.corfudb overview|org.corfudb]]
