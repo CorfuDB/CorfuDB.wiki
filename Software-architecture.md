@@ -5,7 +5,7 @@ Another component of the infrastructure is a sequencer which serves token reques
 Finally, there is a configuration master which stores information about all existing components and orchestrates configuration changes.
 
 The client-runtime builds layers of service that interact with the infrastrucutre. 
-* The base layer is a raw log view. 
+** The base layer is a raw log view. 
 * On top of it there is an abstract logging and streaming layer. 
 * The next layer implements log-driven state-machine-replication.
 * Above this is a library that drives transactions using SMR. The API is very simple. A program first calls `begin_tx`. It then invokes a block of normal operations on CorfuDB objects, which may include both reading and updates. However, the effects of updates within a transaction are visible only to the process running the transaction, and not outside, until commit time. At the end of the block, a program calls `end_tx`. This resolves the transaction, and if it does not conflict with any previous committed transaction, exposes the updates made by the transaction.
