@@ -1,1 +1,1 @@
-![logo](https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-logo-3x3.png)
+![logo](https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-logo-1.5x1.5.png)
