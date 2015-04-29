@@ -7,7 +7,7 @@ The configuration master deploys on request logging units and sequencers. When q
 The sequencer and the logging-units together make up the striped shared log. As depicted below, each time a client appends to a log, the sequencer determines the next log position. Based on that, the client proceeds directly to log-units and writes data there. A client reads by directly mapping a log index to the appropriate logging unit.
 
 ----
-![log architecture illustration](https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations.002.png)
+![log architecture illustration](https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/corfudb-illustrations.002.png)
 ----
 
 ### **sequencer.**
