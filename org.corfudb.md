@@ -4,7 +4,7 @@ The `org.corfudb` package consist of an infrastructure component and a client-si
 
 * [[org.corfudb.client]]
 
-An illustration of the software architecture, components, and how they interact is given below:
+An illustration of the software architecture, components, and how they interact:
 -----
 ![software architecture illustration](https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/corfudb-illustrations.005.png)
 -----
