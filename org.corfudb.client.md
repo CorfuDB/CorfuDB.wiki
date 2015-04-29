@@ -6,6 +6,8 @@ On the client side, an assembly of org.corfudb.client.* packages interact with t
 
 The org.corfudb.client package provides the user-code with transactional data services and allows it to take advantage of the abstractions and constructions at any of the client-side layers, as follows:
 
+[TOC]
+
 * A protocol layer which interacts directly with physical services [[org.corfudb.view]].
 * An abstract-logging layer which orchestrates a striped-log with replication over the physical protocols [[org.corfudb.client.logging]].
 * A state-machine-replication library [[org.corfudb.client.SMR]]. 
