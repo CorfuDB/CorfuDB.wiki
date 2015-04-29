@@ -1,5 +1,3 @@
-## `org.corfudb.infrastructure` 
-
 The `infrastructure` package contains the shared distributed log. The shared log implementation consists of three functionalities: a _configuration-master_ server, a _sequencer_, and a _logging-unit_. 
 
 The configuration master deploys on request logging units and sequencers. When queried, it returns handles to deployed components.
