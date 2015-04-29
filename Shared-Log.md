@@ -13,5 +13,5 @@ The core of CorfuDB is a shared distributed logging store. The log drives persis
 * High-throughput: Using a novel technology which separates control from IO, the log scales updates to hundreds of thousands of updates per second, and supports essentially unlimited read throughput. 
 
 ----
-![shared-objects illustration](https://github.com/CorfuDB/CorfuDB/blob/master/resources/sharedlog.png)
+![shared-objects illustration](https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/corfudb-illustrations.003.png)
 ----
