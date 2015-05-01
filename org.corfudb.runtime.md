@@ -9,7 +9,7 @@ The org.corfudb.client package provides the user-code with raw log, streams, sta
 
 * A protocol layer which interacts directly with physical services [org.corfudb.view](#org.corfudb.view).
 * An abstract-logging layer which orchestrates a striped-log with replication over the physical protocols [org.corfudb.client.logging](#org.corfudb.client.logging).
-* A state-machine-replication library [org.corfudb.client.SMR](#org.corfudb.client.SMR). 
+* A state-machine-replication library [org.corfudb.runtime.SMR](#org.corfudb.runtime.SMR). 
 * A transaction coordinator [org.corfudb.client.TX](#org.corfudb.client.TX).
 * A collection of ready-made transactional data structures [org.corfudb.client.collections](#org.corfudb.client.collections).
 
