@@ -8,7 +8,7 @@ Inside `SMREngine.sync`, upon playback completion, the access method is immediat
 
 Synchronization invokes `Apply` on each update. `Apply` is the only method which must be implemented by an object developer in order to register itself to `SMREngine`.  
 
-Below is a recipe for transforming an object into a replicated object via SMREngine. To be concrete, consider a `map` object with two methods, `get` and `put`.
+Below is a recipe for transforming an object into a replicated object via SMREngine. To be concrete, consider a `Map` object with two methods, `get` and `put`.
 
     class Map<T> {
 
