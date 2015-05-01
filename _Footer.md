@@ -4,5 +4,5 @@
 [[Architecture|Software architecture]] | 
 [[White Papers]] |
 
-[[org.corfudb]] 
+[[org.corfudb package]] 
 
