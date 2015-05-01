@@ -8,18 +8,14 @@ The org.corfudb.client package provides the user-code with raw log, streams, sta
 
 
 * A protocol layer which interacts directly with physical services [org.corfudb.view](#org.corfudb.view).
-* An abstract-logging layer which orchestrates a striped-log with replication over the physical protocols [org.corfudb.client.logging](#org.corfudb.client.logging).
+* An abstract-logging layer which orchestrates a striped-log with replication over the physical protocols [org.corfudb.runtime.logging](#org.corfudb.runtime.logging).
 * A state-machine-replication library [org.corfudb.runtime.SMR](#org.corfudb.runtime.SMR). 
 * A transaction coordinator [org.corfudb.client.TX](#org.corfudb.client.TX).
 * A collection of ready-made transactional data structures [org.corfudb.client.collections](#org.corfudb.client.collections).
 
 For most application builders, the main interface point would be `collections`, `TX` or `SMR`, whereas `logging` and `view` should be of interest mostly for advanced users only.
 
-### org.corfudb.view
 
-A view provides protocol endpoints to physical services: logging-units, sequencers, and configuration masters. Presently, these protocols are built with Thrift. A logging-unit exposes methods like read, write and trim. Two sequencer services are defined. A simple-sequencer has one API method, nextpos(X), which allocates the next contiguous batch of X tokens. A streaming-sequencer has an API to establish a logical stream, and then nextpos(streadID, X) allocates a batch of X tokens for the stream, which is not necessarily contiguous. 
-
- 
 
 ### org.corfudb.TX
 
