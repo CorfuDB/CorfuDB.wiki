@@ -2,6 +2,6 @@
 
 [[org.corfudb]] | 
 [[org.corfudb.runtime]] | 
-[[org.corfudb.infrastructure]] |
+[[org.corfudb.infrastructure]]
 
 
