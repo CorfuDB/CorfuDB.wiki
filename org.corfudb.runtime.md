@@ -7,17 +7,12 @@ On the client side, an assembly of org.corfudb.runtime.* packages interact with 
 The org.corfudb.client package provides the user-code with raw log, streams, state-machine-replication, transactions and transactional data services. It allows it to take advantage of the abstractions and constructions at any of the client-side layers. The different layers are as follows:
 
 
-* A protocol layer which interacts directly with physical services [org.corfudb.view](#org.corfudb.view).
-* An abstract-logging layer which orchestrates a striped-log with replication over the physical protocols [org.corfudb.runtime.logging](#org.corfudb.runtime.logging).
-* A state-machine-replication library [org.corfudb.runtime.SMR](#org.corfudb.runtime.SMR). 
-* A transaction coordinator [org.corfudb.client.TX](#org.corfudb.client.TX).
+* A protocol layer which interacts directly with physical services [org.corfudb.runtime.view](org.corfudb.runtimeview).
+* An abstract-logging layer which orchestrates a striped-log with replication over the physical protocols [org.corfudb.runtime.logging](org.corfudb.runtime.logging).
+* A state-machine-replication library [org.corfudb.runtime.SMR](org.corfudb.runtime.SMR). 
+* A transaction coordinator [org.corfudb.client.TX](org.corfudb.client.TX).
 * A collection of ready-made transactional data structures [org.corfudb.client.collections](#org.corfudb.client.collections).
 
 For most application builders, the main interface point would be `collections`, `TX` or `SMR`, whereas `logging` and `view` should be of interest mostly for advanced users only.
 
-
-
-### org.corfudb.TX
-
-### org.corfudb.collections
 
