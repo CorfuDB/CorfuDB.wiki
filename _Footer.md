@@ -5,6 +5,7 @@
 [[White Papers]] |
 
 [[org.corfudb]] | 
-[[org.corfudb.runtime]]
+[[org.corfudb.runtime]] | 
+[[org.corfudb.infrastructure]] |
 
 
