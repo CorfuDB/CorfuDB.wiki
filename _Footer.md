@@ -2,10 +2,9 @@
 [[Overview]] | 
 [[Shared Log]] | 
 [[Architecture|Software architecture]] | 
+[[White Papers]] |
 
 [[org.corfudb]] | 
 [[org.corfudb.runtime]]
-
-[[White Papers]] |
 
 
