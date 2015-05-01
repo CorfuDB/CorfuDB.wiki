@@ -4,8 +4,5 @@
 [[Architecture|Software architecture]] | 
 [[White Papers]] |
 
-[[org.corfudb]] | 
-[[org.corfudb.runtime]] | 
-[[org.corfudb.infrastructure]] |
-
+[[org.corfudb]] 
 
