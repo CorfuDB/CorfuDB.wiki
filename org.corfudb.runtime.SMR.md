@@ -1,4 +1,4 @@
-A State-Machine-Replication (SMR) layer provides transparent object replication. An object is replicated by inflicting all object accesses through the SMR engine in class `SMREngine`. 
+A State-Machine-Replication (SMR) layer provides transparent object replication. An object is replicated by inflicting all object accesses through the SMR engine provided in class `SMREngine`. 
 
 To mutate the object state, methods need to propose an update through the `SMREngine.propose` method. 
 
