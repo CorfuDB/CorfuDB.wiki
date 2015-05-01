@@ -8,11 +8,11 @@ Inside `SMREngine.sync`, upon playback completion, the access method is immediat
 
 Synchronization invokes `Apply` on each update. `Apply` is the only method which must be implemented by an object developer in order to register itself to `SMREngine`.  
 
-Below is a five-step recipe for transforming an object into a replicated object via SMREngine. To be concrete, consider a `map` object with two methods, `get` and `put`.
+Below is a recipe for transforming an object into a replicated object via SMREngine. To be concrete, consider a `map` object with two methods, `get` and `put`.
 
     class Map<T> {
 
-        Map<T> { .. }
+        Map<T>() { .. }
 
         public void put(<T> param1) { .. }
 
@@ -20,15 +20,39 @@ Below is a five-step recipe for transforming an object into a replicated object 
 
     }
 
-The transformation is as follows:
 
-1. Instantiate an `SMREngine` object over a stream. 
+1. Inside the constructor, instantiate an `SMREngine` object over a stream. 
 
-2. Turn methods which mutate the object state private.
+        Map<T>() { 
+            smrEngine = new SMREngine(streamID); 
+        }
 
-3. Write public versions of the mutating-methods. The public version of a mutating-method is a one-line wrapper. It captures the method parameters and its type in a Serializable object and passes it to `propose`.
+2. Turn object methods private.
 
-4. Write an `Apply` method which takes an update description, and invokes the corresponding private mutating method. The `Apply` method is registered with the SMREngine at construction time. 
+        private void pPut(<T> param1) { .. }
+
+        private <T> pGet(param2) { .. }
+
+3. Define a class `CmdWrapper` which captures a method type and its parameters.
+
+        public class CmdWrapper implements Serializable { .. }
+
+4. Supply public versions of the mutating-methods. The public version of a mutating-method is a one-line wrapper, which makes use of a utility. It c and its type in a Serializable object and passes it to `propose`.
+
+        public void put(<T> param1) { 
+            smrEngine.propose(new CmdWrapper(pPut, param1) );
+        }
+
+5. Write an `Apply` method which takes an update description, and invokes the corresponding private mutating method. The `Apply` method is registered with the SMREngine at construction time. 
+
+        public void Apply(CmdWrapper cmd) {
+            get(cmd.param);
+        }
+
+6. Turn reading methods to first invoke `SMREngine.sync`.
+
+        public <T> get(param2) { 
+            return ( smrEngine.sync(new CmdWrapper(pGet, param2) ) );
+        }
 
 
-5. Turn reading methods to first invoke `SMREngine.sync`.
