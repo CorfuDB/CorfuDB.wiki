@@ -1,4 +1,3 @@
-
 A logging abstraction provides two services: a write-once-address-space (WOAS) and a sequencing service. 
 
 A WOAS is a storage service which implements a reliable and potentially distributed linear store, with _write once_ semantics. There may be other features such as in-memory caching. 
