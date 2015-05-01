@@ -46,7 +46,7 @@ Below is a recipe for transforming an object into a replicated object via SMREng
 5. Write an `Apply` method which takes an update description, and invokes the corresponding private mutating method. The `Apply` method is registered with the SMREngine at construction time. 
 
         public void Apply(CmdWrapper cmd) {
-            get(cmd.param);
+            get(cmd.param);   // simple example, there is only one mutator method type
         }
 
 6. Turn reading methods to first invoke `SMREngine.sync`.
