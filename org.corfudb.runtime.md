@@ -1,7 +1,7 @@
 On the client side, an assembly of org.corfudb.runtime.* packages interact with the infrastructure and build layers of abstractions and services. The client software stack is illustrated below:
 
 -----
-![client-side software illustration](https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/corfudb-illustrations.005.png)
+![client-side software illustration](https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/corfudb-illustrations.004.png)
 -----
 
 The org.corfudb.client package provides the user-code with raw log, streams, state-machine-replication, transactions and transactional data services. It allows it to take advantage of the abstractions and constructions at any of the client-side layers. The different layers are as follows:
