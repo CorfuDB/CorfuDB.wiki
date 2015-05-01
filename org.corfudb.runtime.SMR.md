@@ -37,7 +37,7 @@ Below is a recipe for transforming an object into a replicated object via SMREng
 
         public class CmdWrapper implements Serializable { .. }
 
-4. Supply public versions of the mutating-methods. The public version of a mutating-method is a one-line wrapper, which makes use of a utility. It c and its type in a Serializable object and passes it to `propose`.
+4. Supply public versions of the mutating-methods. The public version of a mutating-method is a one-line wrapper. It makes use of the CmdWrapper constructor to capture the method and its type in a Serializable object and passes it to `propose`.
 
         public void put(<T> param1) { 
             smrEngine.propose(new CmdWrapper(pPut, param1) );
