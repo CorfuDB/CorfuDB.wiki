@@ -1,12 +1,12 @@
-A State-Machine-Replication (SMR) layer provides transparent object replication. An object is replicated by inflicting all object accesses through the SMR engine provided in class `SMREngine`. 
+A State-Machine-Replication (SMR) layer provides transparent object replication. An object is replicated by inflicting all object accesses through an SMR. The basic API of an SMR engine is defined in ISMREngine, and a direct log-based implementation is provided in a template class `SimpleSMREngine<T>`. 
 
-To mutate the object state, methods need to propose an update through the `SMREngine.propose` method. 
+ISMREngine defines two fundamental functionalities. 
 
-To access the state of an object, methods need to sync up their in-memory state through the `SMREngine.sync`. The `sync` method plays back the sequence of SMR updates, which are each applied to the in-memory state. 
+1. `propose` takes as parameter a lambda function captured inside an ISMREngineCommand object, and appends it to the log. To mutate a replicated object state, user code needs to propose the update through the `ISMREngine.propose` method.
 
-Inside `SMREngine.sync`, upon playback completion, the access method is immediately invoked, thus preventing any further updates from interfering with it.
+2. `sync` plays back the sequence of SMR updates, which are each applied to the in-memory state. To access the in-memory state of a replicated object, user code should first invoke `sync`.
 
-Synchronization invokes `Apply` on each update. `Apply` is the only method which must be implemented by an object developer in order to register itself to `SMREngine`.  
+An interesting use case to consider is an object method that contains conditional writes, such as a test-and-modify. In order to apply the compound operation, we need to wait until a log position is determined, play back the log, and then apply the operation. The recommended way to implement this is exemplified in the [CorfuDB tutorial example](https://github.com/CorfuDB/CorfuDB-HelloWorld).
 
 Below is a recipe for transforming an object into a replicated object via SMREngine. To be concrete, consider a `Map` object with two methods, `get` and `put`.
 
