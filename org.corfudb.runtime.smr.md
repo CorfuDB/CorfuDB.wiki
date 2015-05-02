@@ -6,8 +6,6 @@ ISMREngine defines two fundamental functionalities.
 
 2. `sync` plays back the sequence of SMR updates, which are each applied to the in-memory state. To access the in-memory state of a replicated object, user code should first invoke `sync`.
 
-An interesting use case to consider is an object method that contains conditional writes, such as a test-and-modify. In order to apply the compound operation, we need to wait until a log position is determined, play back the log, and then apply the operation. The recommended way to implement this is exemplified in the [CorfuDB tutorial example](https://github.com/CorfuDB/CorfuDB-HelloWorld).
-
 Below is a recipe for transforming a user's custom-made class into a replicated object via ISMREngine. To be concrete, consider a `MyMap` object with two methods, `get` and `put`.
 
     class Map<T> {
@@ -49,4 +47,5 @@ Below is a recipe for transforming a user's custom-made class into a replicated 
             return pGet(param2);
         }
 
+An interesting use case to consider is an object method that contains conditional writes, such as a test-and-modify. In order to apply the compound operation, we need to wait until a log position is determined, play back the log, and then apply the operation. The recommended way to implement this, which uses Java runtime _futures_, is exemplified in the [CorfuDB tutorial example](https://github.com/CorfuDB/CorfuDB-HelloWorld).
 
