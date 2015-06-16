@@ -47,17 +47,20 @@ org.corfudb.runtime.collection contains many useful objects like B-trees, skip-l
 
 ### Advanced use: custom-made data structures
 
-Advanced users may develop their own custom-made distributed data-structures. A distributed data strcutures needs to implement 'ICorfuDBObject<K>', where 'K' is the basic (non-distributed) object type. They need to transform their methods to use one of three _helper_ functions:
+Advanced users may develop their own custom-made distributed data-structures. A distributed data structures needs to implement 'ICorfuDBObject<K>', where 'K' is the basic (non-distributed) object type. They need to transform their methods to use one of three _helper_ functions:
+
 * 'accessorHelper(lambda)': for methods that only read the object state
 * 'mutatorHelper(lambda)': for methods that only modify the object state
 * 'mutatorAccessorHelper(lambda)': for methods that first read the object state and then modify it.
 
-The simple example here is copied from org.corfudb.collections.CDBCounter:
+The simple example below here implements a distributed counter. It is taken from org.corfudb.collections.CDBCounter:
 
     /* implement a simple distributed counter */
     public class CDBCounter implements ICorfuDBObject<AtomicInteger> {
 
-      /* this method reads the counter. it uses accessorHelper to synchronize with the log */
+      /* this method reads the counter. 
+       * it uses accessorHelper to synchronize with the log 
+       */
       public Integer get()
       {
         return accessorHelper((i,o)-> i.get());
