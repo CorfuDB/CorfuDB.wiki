@@ -29,7 +29,7 @@ Most developers will work with existing data structures under 'org.corfudb.runti
 
         ICorfuDBInstance instance = cdr.getLocalInstance();
 
-Because a distributed object resides in the CorfuDB log, the program needs to get a handle to synchronize with the object using 'openObject()'. If the object has not been created already, this call initializes the object, and otherwise, it synchronizes with it. Distributed object are accessed through normal class methods. Here is an example taken from CorfuDB-helloworld of programming with a distributed map.
+Because a distributed object resides in the CorfuDB log, the program needs to get a handle to synchronize with the object using `openObject()`. If the object has not been created already, this call initializes the object, and otherwise, it synchronizes with it. Distributed object are accessed through normal class methods. Here is an example taken from CorfuDB-helloworld of programming with a distributed map.
 
         /* CorfuDB provides a collection of objects to work with so you don't have to implement your own.
          * For example, here is a simple map which implements the java.util.Map interface.
