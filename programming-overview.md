@@ -13,7 +13,7 @@ A CorfuDB application developer links with the client-side library and can immed
 
 A simple example program for using existing data structures can be found under CorfuDB-helloworld.
 
-Most developers will work with existing data structures under 'org.corfudb.runtime.collections'. You first need to instantiate a CorfuDB runtime:
+Most developers will work with existing data structures under `org.corfudb.runtime.collections`. You first need to instantiate a CorfuDB runtime:
 
         /* To interact with a CorfuDB instance, we first need a runtime to interact with.
          * We can get an instance of CorfuDBRuntime by using the factory.
@@ -39,21 +39,21 @@ Because a distributed object resides in the CorfuDB log, the program needs to ge
                 cdr.getLocalInstance().openObject(UUID.randomUUID(), CDBSimpleMap.class);
         map.put(10, 100);
 
-Note that, any program in the system can now access this map. Therefore, performing this may or may not return 100, depending on whether other 'put()'s happened meanwhile:
+Note that, any program in the system can now access this map. Therefore, performing this may or may not return 100, depending on whether other `put()`s happened meanwhile:
 
         map.get(10);
 
-org.corfudb.runtime.collection contains many useful objects like B-trees, skip-lists, hash-maps and others.
+The package `org.corfudb.runtime.collections` contains many useful objects like B-trees, skip-lists, hash-maps and others.
 
 ### Advanced use: custom-made data structures
 
-Advanced users may develop their own custom-made distributed data-structures. A distributed data structures needs to implement 'ICorfuDBObject<K>', where 'K' is the basic (non-distributed) object type. They need to transform their methods to use one of three _helper_ functions:
+Advanced users may develop their own custom-made distributed data-structures. A distributed data structures needs to implement `ICorfuDBObject<K>`, where `K` is the basic (non-distributed) object type. They need to transform their methods to use one of three _helper_ functions:
 
-* 'accessorHelper(lambda)': for methods that only read the object state
-* 'mutatorHelper(lambda)': for methods that only modify the object state
-* 'mutatorAccessorHelper(lambda)': for methods that first read the object state and then modify it.
+* `accessorHelper(lambda)`: for methods that only read the object state
+* `mutatorHelper(lambda)`: for methods that only modify the object state
+* `mutatorAccessorHelper(lambda)`: for methods that first read the object state and then modify it.
 
-The simple example below here implements a distributed counter. It is taken from org.corfudb.collections.CDBCounter:
+The simple example below here implements a distributed counter. It is taken from `org.corfudb.collections.CDBCounter`:
 
     /* implement a simple distributed counter */
     public class CDBCounter implements ICorfuDBObject<AtomicInteger> {
