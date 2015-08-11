@@ -27,3 +27,32 @@ The three basic types of transactions are:
 - [[Snapshot Transactions|snapshot-txn]] - Snapshot transactions place the execution into the log, and they are executed when they are read back. The execution is encapsulated into a single entry, and the address the entry is appended to serves as a read snapshot for the execution. Since the ordering of the transaction is serialized by the log, it is guaranteed that the execution of the transaction will see an consistent, isolated and opaque version of the read set. The transaction is committed as soon as it is inserted into the log.
 - [[Optimistic Transactions|optimistic-txn]] - Optimistic transactions execute optimistically against the clients in memory state. During execution the client records the version and each object that it reads, and buffers away the write set. Once the execution completes, the client inserts an entry into the log containing the versions of the read set and the write set. The transaction commits once any holes before that entry is filled and there has been no change to the read set. If there has been a change in the read set, the transaction is aborted.
 - [[Locking Transactions|locking-txn]] - Locking transactions execute by acquiring a token (log position), which acts as a read snapshot for execution. The execution proceeds by reading each object up to the acquired token, which may have to wait for holes to be filled, in order to completely resolve any changes to those objects. Finally, at the end of execution, the transaction inserts a write set into the log at the pre-reserved log position.
+
+## Running a transaction in Corfu
+
+Transactions run independently of any objects, so to create a transaction, you'll need a CorfuDBInstance. We use the ```executeTransaction()``` interface to execute a transaction. For example, to swap a value between two maps:
+
+```java
+CorfuDBInstance instance = runtime.getLocalInstance();
+
+CDBSimpleMap<Integer, String> map1 =
+            (CDBSimpleMap<Integer, String>)
+                cdr.getLocalInstance().openObject(UUID.randomUUID(), CDBSimpleMap.class);
+
+CDBSimpleMap<Integer, String> map2 =
+            (CDBSimpleMap<Integer, String>)
+                cdr.getLocalInstance().openObject(UUID.randomUUID(), CDBSimpleMap.class);
+
+map1.put(0, "a");
+map2.put(1, "b");
+Boolean success = instance.executeTransaction({
+String old = map1.get(0);
+map1.put(0, map2.get(1));
+map2.put(1, old);
+if (map1.get(0) == "b" && map2.get(1) == "a")
+{
+return true;
+}
+return false;
+});
+```
