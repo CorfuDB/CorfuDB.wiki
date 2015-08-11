@@ -16,7 +16,7 @@ With these 3 components, we can now describe the standard ACID guarantees that t
 - **Durability** is satisfied if a *write set* of a committed transaction is never lost: that is, the *read set* of any future transactions will reflect the *write set* of a committed transaction.
 
 In addition to the standard ACID guarantees, Corfu transactions have the following additional properties which are not always provided in standard transactional implementations:
-- *Read own writes* - During the execution of a transaction, a read will reflect any writes in that transactions' own write set.
+- **Read own writes** - During the execution of a transaction, a read will reflect any writes in that transactions' own write set.
 - **Opacity** - Although transactional opacity is a property similar to consistency - it has a slightly stricter requirement in that transactions are not allowed to ever see an inconsistent state, even if they abort and do not commit their write set. 
 
 ## Types of transactions
@@ -24,4 +24,6 @@ In addition to the standard ACID guarantees, Corfu transactions have the followi
 In Corfu, we support three basic types of transactions. The choice of which type of transaction to use will depend on your particular workload, but the default transactional type, snapshot transactions, are a reasonable choice for most workloads.
 
 The three basic types of transactions are:
-[[Snapshot Transactions|snapshot-txn]] - Snapshot transactions place the entire transaction into the log, and they are executed when they are read back. These transactions execute on a full snapshot
+-[[Snapshot Transactions|snapshot-txn]] - Snapshot transactions place the execution into the log, and they are executed when they are read back. The execution is encapsulated into a single entry, and the address the entry is appended to serves as a read snapshot for the execution. Since the ordering of the transaction is serialized by the log, it is guaranteed that the execution of the transaction will see an consistent, isolated and opaque version of the read set. The transaction is committed as soon as it is inserted into the log.
+-[[Optimistic Transactions|optimistic-txn]] - Optimistic transactions execute optimistically against the clients in memory state. During execution the client records the version and each object that it reads, and buffers away the write set. Once the execution completes, the client inserts an entry into the log containing the versions of the read set and the write set. The transaction commits once any holes before that entry is filled and there has been no change to the read set. If there has been a change in the read set, the transaction is aborted.
+-[[Locking Transactions|locking-txn]] - Locking transactions execute by acquiring a token (log position), which acts as a read snapshot for execution. The execution proceeds by reading each object up to the acquired token, which may have to wait for holes to be filled, in order to completely resolve any changes to those objects. Finally, at the end of execution, the transaction inserts a write set into the log at the pre-reserved log position.
