@@ -12,7 +12,7 @@ We characterize a transaction by 3 basic components:
 With these 3 components, we can now describe the standard ACID guarantees that transactions provide, and the levels that Corfu provides them at:
 - **Atomicity** is satisfied if the *write set* of a transaction is indivisible - that is, other clients see either the entire write set at once, or they do not see the write set at all.
 - **Consistency** is satisfied if the *read set* of a transaction reflects the write set of any other transactions which have committed before the transaction, and none of the write sets of any transactions which are ordered after this transaction.
-- **Isolation** is satisfied if the *write set* of a transaction which has not committed is not visible in the read set of any other transaction, and conversely, the read set of any transaction that has not 
+- **Isolation** is satisfied if the *write set* of a transaction which has not committed is not visible in the read set of any other transaction.
 - **Durability** is satisfied if a *write set* of a committed transaction is never lost: that is, the *read set* of any future transactions will reflect the *write set* of a committed transaction.
 
 In addition to the standard ACID guarantees, Corfu transactions have the following additional properties which are not always provided in standard transactional implementations:
