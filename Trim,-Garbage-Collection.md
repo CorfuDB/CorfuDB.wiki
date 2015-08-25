@@ -6,8 +6,8 @@ Below you will find the average storage requirements for various data structures
 |----------------------------|---------------------|------------------------|-------------------------------------|---------------------------------------|
 | Counter                    | 62                  | 1.613E9                | 186 days                            | 44.8 hours                            |
 | HashMap\<Integer, Integer\>  | 68                  | 1.47E9                 | 170 days                            | 40.85 hours                           |
-| HashMap<String, String>    | 112                 | 8.929E8                | 103 days                            | 24.8 hours                            |
-| SkipList<Integer, Integer> | 68                  | 1.47E9                 | 170 days                            | 40.85 hours                           |
+| HashMap\<String, String\>    | 112                 | 8.929E8                | 103 days                            | 24.8 hours                            |
+| SkipList\<Integer, Integer\> | 68                  | 1.47E9                 | 170 days                            | 40.85 hours                           |
 
 The main penalty of having a large number of updates on disk, however, is not so much the storage penalty, but the performance cost to new clients of an object (since they must read the entire log to retrieve the current state of the object) and the cost of recovery.
 
