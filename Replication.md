@@ -12,7 +12,8 @@ In the future, additional replication schemes will be provided.
 
 Looking at a configuration file, we see something like the follows:
 
-  role: org.corfudb.infrastructure.ConfigMasterServer
+```
+role: org.corfudb.infrastructure.ConfigMasterServer
 port: 8000
 pagesize: 4096
 epoch: 0
@@ -28,4 +29,5 @@ layout:
       replicas: 1
       groups:
         - nodes:
-          - "cdbslu://localhost:8003"`
+          - "cdbslu://localhost:8003"
+'''
