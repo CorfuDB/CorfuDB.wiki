@@ -1,4 +1,4 @@
-# Corfu Configuration
+# Corfu Configuration and Deployment
 
 Looking at a configuration file, we see something like the follows:
 
