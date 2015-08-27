@@ -12,7 +12,7 @@ In the future, additional replication schemes will be provided.
 
 Looking at a configuration file, we see something like the follows:
 
-`role: org.corfudb.infrastructure.ConfigMasterServer
+ role: org.corfudb.infrastructure.ConfigMasterServer
 port: 8000
 pagesize: 4096
 epoch: 0
