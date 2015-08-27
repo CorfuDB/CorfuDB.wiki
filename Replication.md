@@ -10,24 +10,11 @@ CR guarantees consensus of the value of the chain even in face of reconfiguratio
 
 In the future, additional replication schemes will be provided.
 
-Looking at a configuration file, we see something like the follows:
+## Write-Once-Address-Spaces and Replication
 
-```
-role: org.corfudb.infrastructure.ConfigMasterServer
-port: 8000
-pagesize: 4096
-epoch: 0
-sequencers:
-  - "ms://localhost:8002"
-configmasters:
-  - "cdbcm://localhost:8000"
-layout:
-  segments:
-    - replication: "cdbcr"
-      start: 0
-      sealed: -1
-      replicas: 1
-      groups:
-        - nodes:
-          - "cdbslu://localhost:8003"
-```
+Inside the Corfu runtime package, replication protocols are accessed when the library invokes `write` on a `WriteOnceAddressSpace` (WOAS) object. A WOAS expresses a writable address space, hiding any configuration details. Those are captured in the `CorfuDBView` field inside the WOAS. Each `segment` of a `CorfuDBView` may have its own replication regime, and has an associated object implementing an `IReplicationProtocol` interface. 
+
+A `write` operation on a WOAS identifies the relevant segment and invokes the `write` method of the replication protocol associated with it.
+
+A `read` operation is similar ...
+
