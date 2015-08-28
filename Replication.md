@@ -36,15 +36,15 @@ In QR, there are three write protocols, _normal-write_, _recovery-write_, and _h
 
 ### QR normal-write
 
-The normal-write protocol tries to write the value tagged with rank 0 to a majority of the replicas. A replica will accept the value only if no higher rank was already written to it. Otherwise, it rejects the write. In this case, the writer may retry using the recovery-write protocol, or it may learn that a value was already committed and return an error. 
+The normal-write protocol tries to write a pair consisting of value and a rank 0 to a majority of the replicas. A replica will accept the pair only if no higher rank was already written to it. Otherwise, it rejects the write. In this case, the writer may retry using the recovery-write protocol, or it may learn that a value was already committed and return an error. 
 
 ### QR recovery-write
 
 The recovery-write protocol works in two phases. 
 
-1. The first phase selects a **unique** rank, greater than 0, and tries to write the rank to a majority of the replicas. A replica will accept the rank only if no higher rank was written to it, and will reply with the value it stores, if any. Otherwise, it rejects the rank. If the first phase of the protocol succeeds in collecting responses from a majority, the second phase of the protocol proceeds. 
+1. The first phase selects a unique rank _myrank_, greater than 0, and tries to write the rank to a majority of the replicas. A replica will accept the rank only if no higher rank was sent to it, and will reply with the pair it stores, if any. The replica will not overwrite the pair, but it will remember receiving _myrank_. Otherwise, if a higher rank than _myrank_ was previously sent to the replica, it rejects the _myrank_. 
 
-2. In the second phase, first the value with the highest rank returned in the first phase is selected, or if none, the value intended by the recovery-write is used. Then the protocol tries to write this value with the new rank to a majority of the replicas. Once again, a replica will accept this value only if no higher rank was written to it, and it will store the value and rank (replacing any previous value and rank). Otherwise, it will reject it. 
+2. If the first phase of the protocol succeeds in collecting responses from a majority, the second phase of the protocol proceeds. In the second phase, a value _myvalue_ is picked. This will be the value from the first phase which has the highest rank, or if none, it will be the input to the recovery-write protocol. Then the protocol tries to write this value with _myrank_ to a majority of the replicas. Once again, a replica will accept the pair (_myvalue_, _myrank_) only if no higher rank was written to it, and it will store the value and rank, replacing any previous pair. Otherwise, it will reject it. 
 
 ### QR hole-filling
 
