@@ -1,0 +1,48 @@
+# 1-QR: Single-Phase Quorum Replication
+
+In the near future, we plan to add to Corfu quorum-based replication which is based on a novel 1-Phase Quorum Replication (1-QR) we developed. 
+
+In quorum-based replication, there are 2F+1 replicas, and the read and write protocols can operate over any subset of F+1. The advantage of quorum-based replication is that the write protocol can commit a value using the fastest majority of replicas, and not have to wait for a slow (or failed) replica. Quorums can replace majorities wherever they are used below, we use these terms interchangeably. 
+
+> Importantly, 1-QR is faster than previous Paxos variants: In the common steady-state case, it does not require a client to perform two phases of exchanges with quorums of replicas, nor send write requests through a centralized leader. 
+
+1-QR achieves this enhanced performance by leveraging the Corfu sequencer paradigm. The sequencer administers to exactly one client exclusive rights to an entry. Leveraging this, the normal write protocol in 1-QR, called _normal-write_, lets clients write in one-exchange with any majority of the replicas. Normal-write is the most frequently used protocol, and is employed in steady state. 
+
+As we explain below (see "QR and the sequencer"), this requires the sequencer to persist a lease, but sequencers may lease say millions of entries each time. Failing over to a new sequencer has to respect the previous lease, either by reading it, or going to all the logging-units and querying--sealing them.
+
+There are two circumstances which require a different write protocol in 1-QR. The first is a sequencer failure, and it is handled with a _recovery-write_ protocol. The second is hole-filling, and it is handled with a _hole-write_ protocol. Both of these circumstances are handled via a standard, two-phase exchange with majorities.
+
+We proceed to describe each of the 1-QR components in detail.
+
+## 1-QR normal-write
+
+The _normal-write_ protocol tries to write a pair consisting of value and a rank 0 to a majority of the replicas. A replica will accept the pair only if no higher rank was already written to it. Otherwise, it rejects the write. In this case, the writer may retry using the recovery-write protocol, or it may learn that a value was already committed and return an error. 
+
+## 1-QR recovery-write
+
+The _recovery-write_ protocol works in two phases. 
+
+1. The first phase selects a unique rank _myrank_, greater than 0, and tries to write the rank to a majority of the replicas. A replica will accept the rank only if no higher rank was sent to it, and will reply with the pair it stores, if any. The replica will not overwrite the pair, but it will remember receiving _myrank_. Otherwise, if a higher rank than _myrank_ was previously sent to the replica, it rejects the _myrank_. 
+
+2. If the first phase of the protocol succeeds in collecting responses from a majority, the second phase of the protocol proceeds. In the second phase, a value _myvalue_ is picked. This will be the value from the first phase which has the highest rank, or if none, it will be the input to the recovery-write protocol. Then the protocol tries to write this value with _myrank_ to a majority of the replicas. Once again, a replica will accept the pair (_myvalue_, _myrank_) only if no higher rank was written to it, and it will store the value and rank, replacing any previous pair. Otherwise, it will reject it. 
+
+## 1-QR hole-write
+
+A _hole-write_ protocol works precisely like a recovery-write, but tries to write a junk-mark instead of a real value.
+
+## 1-QR read
+
+A read protocol can access replicas until it picks the same pair (value,rank) from a majority. If the reader learns that an entry is committed, it can access any majority and simply pick the value with the highest rank.
+
+## 1-QR and the sequencer
+
+The role of the sequencer is essential in the 1-QR normal-write protocol. In normal circumstances (hence the name normal-write), there is a healthy sequencer assigning each log entry to only one client. If the sequencer crashes, a fail-over sequencer may be deployed, and it must handle normal-write capabilities with care. This is done as follows. For each sequencer, we persist a _sequencer-lease_ that indicates a bound on entries assigned by the sequencer for normal-write by clients. When it gets close to the limit, a sequencer can renew the lease by persisting a higher bound. 
+
+In case the sequencer crashes, a fail-over sequencer needs to read the previous sequencer's lease. Below the previous sequencer's lease bound, the fail-over sequencer allows clients to only use recovery-write. The new sequencer can get a lease on entries starting just past the previous sequencer's bound.
+
+## 1-QR and Paxos
+
+Readers familiar with Paxos, View-Stamped Replication (VR) and Raft, will recognize that the recovery-write protocol is identical to these. However, the normal-write protocol is unique to Corfu. It is an optimization stemming from the use of a soft-state sequencer, that allows to assign a _default leader_ on-the-fly to the first writer. In this way, the first writer that attempts to write an entry can avoid the first phase of consensus, without using increased quorums (like Fast Paxos), and without using a fixed leader (like Paxos, VR, or Raft). 
+
+***
+
