@@ -1,6 +1,6 @@
 # 1-QR: Single-Phase Quorum Replication
 
-In the near future, we plan to add to Corfu quorum-based replication which is based on a novel 1-Phase Quorum Replication (1-QR) we developed. 
+In the near future, we plan to add to Corfu quorum-based replication which is based on a novel 1-Phase Quorum Replication (1-QR) we developed. In the description below, we refer to the logging-units simply as _replicas_ and describe how a single entry is replicated. 
 
 In quorum-based replication, there are 2F+1 replicas, and the read and write protocols can operate over any subset of F+1. The advantage of quorum-based replication is that the write protocol can commit a value using the fastest majority of replicas, and not have to wait for a slow (or failed) replica. Quorums can replace majorities wherever they are used below, we use these terms interchangeably. 
 
