@@ -2,7 +2,7 @@
 
 Every log-entry in Corfu is replicated on multiple logging-units for durability and availability. Replication is done automatically when entries are added to the log; Corfu applications need not worry about explicitly replicating data. 
 
-Each Corfu instance has a configuration that determines the log replication level, the replication scheme, and the logging-units which store data replicates. See [configuration and deployment](configuration) for a description of the configuration-specification syntax and examples.
+Each Corfu instance has a configuration that determines the log replication level, the replication scheme, and the logging-units which store data replicates. See [configuration and deployment](./configuration) for a description of the configuration-specification syntax and examples.
 
 We now explain the replication schemes used in Corfu. In the description below, we refer to the logging-units simply as _replicas_ and describe how a single entry is replicated. 
 
@@ -32,7 +32,7 @@ There are two cases to consider.
 
 In the near future, we plan to add Quorum Replication (QR) in Corfu. In QR, there are 2F+1 replicas, and the read and write protocols can operate over any subset of F+1. The advantage of QR is that the write protocol can commit a value using the fastest majority of replicas, and not have to wait for a slow (or failed) replica.
 
-In QR, there are three write protocols, _normal-write_, _recovery-write_, and _hole-filling_. For every entry, only one client may ever obtain a capability to perform a normal-write. All other clients either perform recovery-write or hole-filling. The sequencer guarantees this property (more on this [QR and the sequencer][below]).
+In QR, there are three write protocols, _normal-write_, _recovery-write_, and _hole-filling_. For every entry, only one client may ever obtain a capability to perform a normal-write. All other clients either perform recovery-write or hole-filling. The sequencer guarantees this property (more on this [below](./replication#QR and the sequencer)).
 
 ### QR normal-write
 
