@@ -9,7 +9,7 @@ We now explain the replication schemes used in Corfu. In the description below, 
 
 ***
 
-# Chain Replication (CR)
+# CR: Chain Replication
 
 Corfu currently supports a replication scheme called Chain Replication (CR). In CR, the replicas are arranged in a linear chain. Each replica is a link in the chain, one replica is the head and one is the tail. Typically, we use chains of length 2 (head and tail) or 3. 
 
@@ -34,15 +34,15 @@ There are two cases to consider.
 
 ***
 
-# Single-Phase Quorum Replication (1-QR)
+# 1-QR: Single-Phase Quorum Replication
 
 In the near future, we plan to add to Corfu quorum-based replication which is based on a novel 1-Phase Quorum Replication (1-QR) we developed. 
 
 In quorum-based replication, there are 2F+1 replicas, and the read and write protocols can operate over any subset of F+1. The advantage of quorum-based replication is that the write protocol can commit a value using the fastest majority of replicas, and not have to wait for a slow (or failed) replica. Quorums can replace majorities wherever they are used below, we use these terms interchangeably. 
 
-Readers familiar with Paxos might worry about the cost. In particular, Paxos variants require a client to either perform two phases of exchanges with quorums or replicas, or send all write requests through a centralized leader. 
+> Importantly, 1-QR is faster than previous Paxos variants: In the common steady-state case, it does not require a client to perform two phases of exchanges with quorums of replicas, nor send write requests through a centralized leader. 
 
-1-QR solves this issue by levering the Corfu sequencer paradigm. The sequencer administers to exactly one client exclusive rights an entry. Levering this, the normal write protocol in 1-QR called _normal-write_ lets clients write in one-exchange with any majority of the replicas. Normal-write is the most frequently used protocol, and is employed in steady state. 
+1-QR achieves this enhanced performance by levering the Corfu sequencer paradigm. The sequencer administers to exactly one client exclusive rights to an entry. Levereging this, the normal write protocol in 1-QR, called _normal-write_, lets clients write in one-exchange with any majority of the replicas. Normal-write is the most frequently used protocol, and is employed in steady state. 
 
 As we explain below (see "QR and the sequencer"), this requires the sequencer to persist a lease, but sequencers may lease say millions of entries each time. Failing over to a new sequencer has to respect the previous lease, either by reading it, or going to all the logging-units and querying--sealing them.
 
