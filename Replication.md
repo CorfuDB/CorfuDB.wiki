@@ -34,13 +34,23 @@ In the near future, we plan to add Quorum Replication (QR) in Corfu. In QR, ther
 
 In QR, there are three write protocols, _normal-write_, _recovery-write_, and _hole-filling_. For every entry, only one client may ever obtain a capability to perform a normal-write. All other clients either perform recovery-write or hole-filling. The sequencer guarantees this property (more on this below).
 
-The normal-write protocol writes a value tagged with rank 0 to a majority of the replicas. A replica accepts the value only if no other value (which must be tagged with a higher rank) was already written. 
+The normal-write protocol tries to write the value tagged with rank 0 to a majority of the replicas. A replica will accept the value only if no other value (which must be tagged with a higher rank) was already written. Otherwise, it rejects the write.
+
+The recovery-write protocol works in two phases. 
+
+1. The first phase of the protocol selects a unique rank greater than 0 and tries to write the rank to a majority of the replicas. A replica will accept the rank only in no higher rank was written to it, and will reply with the value it stores, if any. Otherwise, it rejects the rank. 
+
+2. If the first phase of the protocol succeeds in collecting responses from a majority, the second phase of the protocol proceeds as follows. First, the value with the highest rank returned in the first phase is selected, or the value of the recovery-write if none. Then the protocol tries to write this value with the new rank to a majority of the replicas. Once again, a replica will accept this value only if no higher rank was written to it, and it will store the value besides the rank. Otherwise, it will reject it. 
+
+Finally, a hole-filling protocol works precisely like a recovery-write, but tries to write a junk-mark instead of a real value.
+
+Readers familiar with Paxos, View-Stamped Replication and Raft, will recognize that the recovery-write protocol is identical to these. The normal-write protocol is unique to Corfu. It is a unique optimization stemming from the use of a soft-state sequencer, that allows to assign a _default leader_ capability on-the-fly to the first writer. In this way, the first writer that attempts to write an entry can avoid the first phase of consensus, without using increased quorums (like Fast Paxos), and without using a leader (like Paxos, VR, or Raft). 
 
 ## Write-Once-Address-Spaces and Replication
 
-Inside the Corfu runtime package, replication protocols are accessed when the library invokes `write` on a `WriteOnceAddressSpace` (WOAS) object. A WOAS expresses a writable address space, hiding any configuration details. Those are captured in the `CorfuDBView` field inside the WOAS. Each `segment` of a `CorfuDBView` may have its own replication regime, and has an associated object implementing an `IReplicationProtocol` interface. 
+Inside the Corfu runtime package, replication protocols are accessed when the runtime library invokes `write` on a `WriteOnceAddressSpace` (WOAS) object. A WOAS expresses a writable address space, hiding any configuration details. Those are captured in the `CorfuDBView` field inside the WOAS. Each `segment` of a `CorfuDBView` may have its own replication regime, and has an associated object implementing an `IReplicationProtocol` interface. 
 
 A `write` operation on a WOAS identifies the relevant segment and invokes the `write` method of the replication protocol associated with it.
 
-A `read` operation is similar ...
+A `read` operation is similar.
 
