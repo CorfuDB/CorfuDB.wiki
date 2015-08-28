@@ -6,7 +6,10 @@ Each Corfu instance has a configuration that determines the log replication leve
 
 We now explain the replication schemes used in Corfu. In the description below, we refer to the logging-units simply as _replicas_ and describe how a single entry is replicated. 
 
-## Chain Replication (CR)
+
+***
+
+# Chain Replication (CR)
 
 Corfu currently supports a replication scheme called Chain Replication (CR). In CR, the replicas are arranged in a linear chain. Each replica is a link in the chain, one replica is the head and one is the tail. Typically, we use chains of length 2 (head and tail) or 3. 
 
@@ -14,11 +17,11 @@ The CR `write` protocol first tries to write to the head of the chain. Only the 
 
 Readers can read the tail of a chain. If a reader knows (through another mechanism) that a value already committed in a chain, then it can fetch the data from any chain link. 
 
-### Hole Filling
+## Hole Filling
 
 It the writer of an entry fails or suspends before it completes copying the write to the tail, other clients might get stuck when reading the sequence. Corfu contains a mechanism that pushes the log forward in this case called _hole filling_. Hole filling is just like a normal write, but it tries to write a special "junk" mark at the entry. The hole filling protocol first tries to write to the head a junk mark. Then it copies the entry from the head to the tail, one chain-link at a time, just like a normal write. The result is that if the chain was partially filled, the hole filling protocol helps complete it. Otherwise, it fills it with junk. Either way, only one value ever reaches the tail of the chain and there is consensus on this value.
 
-### CR Reconfiguration
+## CR Reconfiguration
 
 When a reconfiguration occurs, the group of logging-units that constitute a CR group can change. In order to preserve the safety of the log, the reconfiguration mechanism must guarantee that every committed log-entry remain committed and the committed value survives.
 
@@ -28,27 +31,40 @@ There are two cases to consider.
 
 2. Reconfiguration adds link to the chain (or to a sub-chain). Handling this case requires caution. The new links must be successors to all the links of the original chain. Additionally, if a value has been committed in the original chain, then that value must be copied to the new links before the new chain can become functional.
 
-## Single-Phase Quorum Replication (1-QR)
 
-In the near future, we plan to add a novel 1-Phase Quorum Replication (1-QR) to Corfu. In 1-QR, there are 2F+1 replicas, and the read and write protocols can operate over any subset of F+1. The advantage of quorum-based replication is that the write protocol can commit a value using the fastest majority of replicas, and not have to wait for a slow (or failed) replica.
+***
 
-In 1-QR, there are three write protocols, _normal-write_, _recovery-write_, and _hole-filling_. For every entry, only one client may ever obtain a capability to perform a normal-write. All other clients either perform recovery-write or hole-filling. The sequencer guarantees this property (more on this below).
+# Single-Phase Quorum Replication (1-QR)
+
+In the near future, we plan to add to Corfu quorum-based replication which is based on a novel 1-Phase Quorum Replication (1-QR) we developed. 
+
+In quorum-based replication, there are 2F+1 replicas, and the read and write protocols can operate over any subset of F+1. The advantage of quorum-based replication is that the write protocol can commit a value using the fastest majority of replicas, and not have to wait for a slow (or failed) replica. Quorums can replace majorities wherever they are used below, we use these terms interchangeably. 
+
+Readers familiar with Paxos might worry about the cost. In particular, Paxos variants require a client to either perform two phases of exchanges with quorums or replicas, or send all write requests through a centralized leader. 
+
+1-QR solves this issue by levering the Corfu sequencer paradigm. The sequencer administers to exactly one client exclusive rights an entry. Levering this, the normal write protocol in 1-QR called _normal-write_ lets clients write in one-exchange with any majority of the replicas. Normal-write is the most frequently used protocol, and is employed in steady state. 
+
+As we explain below (see "QR and the sequencer"), this requires the sequencer to persist a lease, but sequencers may lease say millions of entries each time. Failing over to a new sequencer has to respect the previous lease, either by reading it, or going to all the logging-units and querying--sealing them.
+
+There are two circumstances which require a different write protocol in 1-QR. The first is a sequencer failure, and it is handled with a _recovery-write_ protocol. The second is hole-filling, and it is handled with a _hole-write_ protocol. Both of these circumstances are handled via a standard, two-phase exchange with majorities.
+
+We proceed to describe each one of the 1-QR components in detail.
 
 ### 1-QR normal-write
 
-The normal-write protocol tries to write a pair consisting of value and a rank 0 to a majority of the replicas. A replica will accept the pair only if no higher rank was already written to it. Otherwise, it rejects the write. In this case, the writer may retry using the recovery-write protocol, or it may learn that a value was already committed and return an error. 
+The _normal-write_ protocol tries to write a pair consisting of value and a rank 0 to a majority of the replicas. A replica will accept the pair only if no higher rank was already written to it. Otherwise, it rejects the write. In this case, the writer may retry using the recovery-write protocol, or it may learn that a value was already committed and return an error. 
 
 ### 1-QR recovery-write
 
-The recovery-write protocol works in two phases. 
+The _recovery-write_ protocol works in two phases. 
 
 1. The first phase selects a unique rank _myrank_, greater than 0, and tries to write the rank to a majority of the replicas. A replica will accept the rank only if no higher rank was sent to it, and will reply with the pair it stores, if any. The replica will not overwrite the pair, but it will remember receiving _myrank_. Otherwise, if a higher rank than _myrank_ was previously sent to the replica, it rejects the _myrank_. 
 
 2. If the first phase of the protocol succeeds in collecting responses from a majority, the second phase of the protocol proceeds. In the second phase, a value _myvalue_ is picked. This will be the value from the first phase which has the highest rank, or if none, it will be the input to the recovery-write protocol. Then the protocol tries to write this value with _myrank_ to a majority of the replicas. Once again, a replica will accept the pair (_myvalue_, _myrank_) only if no higher rank was written to it, and it will store the value and rank, replacing any previous pair. Otherwise, it will reject it. 
 
-### 1-QR hole-filling
+### 1-QR hole-write
 
-A hole-filling protocol works precisely like a recovery-write, but tries to write a junk-mark instead of a real value.
+A _hole-write_ protocol works precisely like a recovery-write, but tries to write a junk-mark instead of a real value.
 
 ### 1-QR read
 
