@@ -42,7 +42,7 @@ In quorum-based replication, there are 2F+1 replicas, and the read and write pro
 
 > Importantly, 1-QR is faster than previous Paxos variants: In the common steady-state case, it does not require a client to perform two phases of exchanges with quorums of replicas, nor send write requests through a centralized leader. 
 
-1-QR achieves this enhanced performance by levering the Corfu sequencer paradigm. The sequencer administers to exactly one client exclusive rights to an entry. Levereging this, the normal write protocol in 1-QR, called _normal-write_, lets clients write in one-exchange with any majority of the replicas. Normal-write is the most frequently used protocol, and is employed in steady state. 
+1-QR achieves this enhanced performance by leveraging the Corfu sequencer paradigm. The sequencer administers to exactly one client exclusive rights to an entry. Leveraging this, the normal write protocol in 1-QR, called _normal-write_, lets clients write in one-exchange with any majority of the replicas. Normal-write is the most frequently used protocol, and is employed in steady state. 
 
 As we explain below (see "QR and the sequencer"), this requires the sequencer to persist a lease, but sequencers may lease say millions of entries each time. Failing over to a new sequencer has to respect the previous lease, either by reading it, or going to all the logging-units and querying--sealing them.
 
