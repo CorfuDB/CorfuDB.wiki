@@ -12,7 +12,7 @@ Corfu currently supports a replication scheme called Chain Replication (CR). In 
 
 The CR `write` protocol first tries to write to the head of the chain. Only the first writer will succeed, and replicas will prevent overwriting existing entries. The write protocol copies the entry-value from the head to the tail, one chain-link at a time. The entry is considered committed and becomes visible for reads only when a copy of the data reaches the tail.
 
-Reader can read the tail of a chain. If a reader knows (through another mechanism) that a value already committed in a chain, then it can fetch the data from any chain link. 
+Readers can read the tail of a chain. If a reader knows (through another mechanism) that a value already committed in a chain, then it can fetch the data from any chain link. 
 
 ### Hole Filling
 
@@ -30,19 +30,37 @@ There are two cases to consider.
 
 ## Quorum Replication
 
-In the near future, we plan to add Quorum Replication (QR) in Corfu. In QR, there 2F+1 replicas, and the read and write protocol can access any subset of F+1. The advantage of QR is that the write protocol can commit a value using the fastest majority of replicas, and not have to wait for a slow (or failed) replica.
+In the near future, we plan to add Quorum Replication (QR) in Corfu. In QR, there 2F+1 replicas, and the read and write protocols can operate over any subset of F+1. The advantage of QR is that the write protocol can commit a value using the fastest majority of replicas, and not have to wait for a slow (or failed) replica.
 
 In QR, there are three write protocols, _normal-write_, _recovery-write_, and _hole-filling_. For every entry, only one client may ever obtain a capability to perform a normal-write. All other clients either perform recovery-write or hole-filling. The sequencer guarantees this property (more on this below).
 
-The normal-write protocol tries to write the value tagged with rank 0 to a majority of the replicas. A replica will accept the value only if no other value (which must be tagged with a higher rank) was already written. Otherwise, it rejects the write.
+### QR normal-write
+
+The normal-write protocol tries to write the value tagged with rank 0 to a majority of the replicas. A replica will accept the value only if no higher rank was already written to it. Otherwise, it rejects the write. In this case, the writer may retry using a recovery-write, or it learns that a value was already committed. 
+
+### QR recovery-write
 
 The recovery-write protocol works in two phases. 
 
-1. The first phase of the protocol selects a unique rank greater than 0 and tries to write the rank to a majority of the replicas. A replica will accept the rank only in no higher rank was written to it, and will reply with the value it stores, if any. Otherwise, it rejects the rank. 
+1. The first phase selects a **unique** rank, greater than 0, and tries to write the rank to a majority of the replicas. A replica will accept the rank only if no higher rank was written to it, and will reply with the value it stores, if any. Otherwise, it rejects the rank. If the first phase of the protocol succeeds in collecting responses from a majority, the second phase of the protocol proceeds. 
 
-2. If the first phase of the protocol succeeds in collecting responses from a majority, the second phase of the protocol proceeds as follows. First, the value with the highest rank returned in the first phase is selected, or the value of the recovery-write if none. Then the protocol tries to write this value with the new rank to a majority of the replicas. Once again, a replica will accept this value only if no higher rank was written to it, and it will store the value besides the rank. Otherwise, it will reject it. 
+2. In the second phase, first the value with the highest rank returned in the first phase is selected, or if none, the value intended by the recovery-write is used. Then the protocol tries to write this value with the new rank to a majority of the replicas. Once again, a replica will accept this value only if no higher rank was written to it, and it will store the value and rank (replacing any previous value and rank). Otherwise, it will reject it. 
 
-Finally, a hole-filling protocol works precisely like a recovery-write, but tries to write a junk-mark instead of a real value.
+### QR hole-filling
+
+A hole-filling protocol works precisely like a recovery-write, but tries to write a junk-mark instead of a real value.
+
+### QR read
+
+A read protocol can access replicas until it picks the same pair (value,rank) from a majority. If the reader learns that an entry is committed, it can access any majority and simply pick the value with the highest rank.
+
+### QR and the sequencer
+
+The role of the sequencer is essential in the QR normal-write protocol. In normal circumstances (hence the name _normal_), there is a healthy sequencer assigning for each log entry a write capability to only one client. If the sequencer crashes, a fail-over sequencer may be deployed, and it must handle normal-write capabilities with care. This is done as follows. For each sequencer, we persist a _sequencer-lease_ that indicates a bound on the sequencer authority to provide normal-write capabilities. When it gets close to the limit, a sequencer can renew the lease by persisting a higher bound. 
+
+In case the sequencer crashes, a fail-over sequencer needs to read the previous sequencer's lease. Below the previous sequencer's lease bound, the fail-over sequencer allows clients to only use recovery-write. The new sequencer can get a lease on entries starting with the first entry succeeding the previous sequencer's bound.
+
+### QR and Paxos
 
 Readers familiar with Paxos, View-Stamped Replication and Raft, will recognize that the recovery-write protocol is identical to these. The normal-write protocol is unique to Corfu. It is a unique optimization stemming from the use of a soft-state sequencer, that allows to assign a _default leader_ capability on-the-fly to the first writer. In this way, the first writer that attempts to write an entry can avoid the first phase of consensus, without using increased quorums (like Fast Paxos), and without using a leader (like Paxos, VR, or Raft). 
 
