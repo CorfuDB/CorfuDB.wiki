@@ -45,4 +45,5 @@ In case the sequencer crashes, a fail-over sequencer needs to read the previous 
 Readers familiar with Paxos, View-Stamped Replication (VR) and Raft, will recognize that the recovery-write protocol is identical to these. However, the normal-write protocol is unique to Corfu. It is an optimization stemming from the use of a soft-state sequencer, that allows to assign a _default leader_ on-the-fly to the first writer. In this way, the first writer that attempts to write an entry can avoid the first phase of consensus, without using increased quorums (like Fast Paxos), and without using a fixed leader (like Paxos, VR, or Raft). 
 
 ***
+([Back to Replication page](./Replication)
 
