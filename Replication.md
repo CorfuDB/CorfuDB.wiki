@@ -48,7 +48,7 @@ As we explain below (see "QR and the sequencer"), this requires the sequencer to
 
 There are two circumstances which require a different write protocol in 1-QR. The first is a sequencer failure, and it is handled with a _recovery-write_ protocol. The second is hole-filling, and it is handled with a _hole-write_ protocol. Both of these circumstances are handled via a standard, two-phase exchange with majorities.
 
-We proceed to describe each one of the 1-QR components in detail.
+We proceed to describe each of the 1-QR components in detail.
 
 ## 1-QR normal-write
 
