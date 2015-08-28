@@ -32,11 +32,11 @@ There are two cases to consider.
 
 In the near future, we plan to add Quorum Replication (QR) in Corfu. In QR, there are 2F+1 replicas, and the read and write protocols can operate over any subset of F+1. The advantage of QR is that the write protocol can commit a value using the fastest majority of replicas, and not have to wait for a slow (or failed) replica.
 
-In QR, there are three write protocols, _normal-write_, _recovery-write_, and _hole-filling_. For every entry, only one client may ever obtain a capability to perform a normal-write. All other clients either perform recovery-write or hole-filling. The sequencer guarantees this property (more on this [below](./replication#QR-and-the-sequencer)).
+In QR, there are three write protocols, _normal-write_, _recovery-write_, and _hole-filling_. For every entry, only one client may ever obtain a capability to perform a normal-write. All other clients either perform recovery-write or hole-filling. The sequencer guarantees this property (more on this below).
 
 ### QR normal-write
 
-The normal-write protocol tries to write the value tagged with rank 0 to a majority of the replicas. A replica will accept the value only if no higher rank was already written to it. Otherwise, it rejects the write. In this case, the writer may retry using a recovery-write, or it learns that a value was already committed. 
+The normal-write protocol tries to write the value tagged with rank 0 to a majority of the replicas. A replica will accept the value only if no higher rank was already written to it. Otherwise, it rejects the write. In this case, the writer may retry using the recovery-write protocol, or it may learn that a value was already committed and return an error. 
 
 ### QR recovery-write
 
