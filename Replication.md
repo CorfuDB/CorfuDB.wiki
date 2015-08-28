@@ -56,13 +56,13 @@ A read protocol can access replicas until it picks the same pair (value,rank) fr
 
 ### QR and the sequencer
 
-The role of the sequencer is essential in the QR normal-write protocol. In normal circumstances (hence the name _normal_), there is a healthy sequencer assigning for each log entry a write capability to only one client. If the sequencer crashes, a fail-over sequencer may be deployed, and it must handle normal-write capabilities with care. This is done as follows. For each sequencer, we persist a _sequencer-lease_ that indicates a bound on the sequencer authority to provide normal-write capabilities. When it gets close to the limit, a sequencer can renew the lease by persisting a higher bound. 
+The role of the sequencer is essential in the QR normal-write protocol. In normal circumstances (hence the name normal-write), there is a healthy sequencer assigning each log entry to only one client. If the sequencer crashes, a fail-over sequencer may be deployed, and it must handle normal-write capabilities with care. This is done as follows. For each sequencer, we persist a _sequencer-lease_ that indicates a bound on entries assigned by the sequencer for normal-write by clients. When it gets close to the limit, a sequencer can renew the lease by persisting a higher bound. 
 
-In case the sequencer crashes, a fail-over sequencer needs to read the previous sequencer's lease. Below the previous sequencer's lease bound, the fail-over sequencer allows clients to only use recovery-write. The new sequencer can get a lease on entries starting with the first entry succeeding the previous sequencer's bound.
+In case the sequencer crashes, a fail-over sequencer needs to read the previous sequencer's lease. Below the previous sequencer's lease bound, the fail-over sequencer allows clients to only use recovery-write. The new sequencer can get a lease on entries starting just past the previous sequencer's bound.
 
 ### QR and Paxos
 
-Readers familiar with Paxos, View-Stamped Replication and Raft, will recognize that the recovery-write protocol is identical to these. The normal-write protocol is unique to Corfu. It is a unique optimization stemming from the use of a soft-state sequencer, that allows to assign a _default leader_ capability on-the-fly to the first writer. In this way, the first writer that attempts to write an entry can avoid the first phase of consensus, without using increased quorums (like Fast Paxos), and without using a leader (like Paxos, VR, or Raft). 
+Readers familiar with Paxos, View-Stamped Replication (VR) and Raft, will recognize that the recovery-write protocol is identical to these. However, the normal-write protocol is unique to Corfu. It is an optimization stemming from the use of a soft-state sequencer, that allows to assign a _default leader_ on-the-fly to the first writer. In this way, the first writer that attempts to write an entry can avoid the first phase of consensus, without using increased quorums (like Fast Paxos), and without using a fixed leader (like Paxos, VR, or Raft). 
 
 ## Write-Once-Address-Spaces and Replication
 
