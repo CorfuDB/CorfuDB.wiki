@@ -23,3 +23,6 @@ There are two cases to consider.
 
 2. Reconfiguration adds link to the chain (or to a sub-chain). Handling this case requires caution. The new links must be successors to all the links of the original chain. Additionally, if a value has been committed in the original chain, then that value must be copied to the new links before the new chain can become functional.
 
+***
+([Back to Replication page](./Replication)
+
