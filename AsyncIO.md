@@ -44,11 +44,11 @@ The abstract class `AbstractNettyServer` provides a framework for servers. Speci
 
 Inside `AbstractNettyServer`, the method `serve` contains the main service loop. This method sets up a worker-thread pool to handle parallel incoming requests.
 
-For each incoming request, the server loop dispatches a `NettyServerHandler` handler. This object invokes on certain control-requests (such as ping) a base handler `processBaseMessage`. On service-specific request it invokes `processMessage`.
+For each incoming request, the server loop dispatches a `NettyServerHandler` handler. This object invokes on certain control-requests (such as ping) a base handler `processBaseMessage`. On service-specific requests, it invokes `processMessage`.
 
 The utility method `sendResponse` sends a response to the requester. 
 
-As a simple example, the `processMessage` of `NettyStreamingSequencerServer` find the increments the maximal index of the log and returns it. The gist of the code is
+As a simple example, the `processMessage` of `NettyStreamingSequencerServer` increments the maximal index of the log and returns it. The gist of the code is
 
 >                     NettyStreamingServerTokenResponseMsg resp = new NettyStreamingServerTokenResponseMsg(max);
                     sendResponse(resp, msg, ctx); 
