@@ -82,9 +82,10 @@ Asynchronous RPCs are handled by `sendMessage` or `sendMessageAndGetCompletable`
 * Insert a completableFuture into a map `rpcMap` of pending RPC requests' futures
 * (`sendMessageAndGetCompletable`:) Return the completableFuture to the caller for tracking completion
 
-For example, the gist of setting up a Netty runtime endpoint for a Corfu streaming-sequencer is the follows: 
+For example, setting up a Netty dummy runtime endpoint is done as follows: 
 
     workerGroup = new NioEventLoopGroup(Runtime.getRuntime().availableProcessors() * 2); 
+    NettyRPCChannelInboundHandler handler = new DummyClientHandler();
     Bootstrap b = new Bootstrap().
     b.group(workerGroup);
     b.handler(new ChannelInitializer<SocketChannel>() {
@@ -97,3 +98,12 @@ For example, the gist of setting up a Netty runtime endpoint for a Corfu streami
     if (!b.connect(host, port).awaitUninterruptibly(5000)) {
         throw new RuntimeException("Couldn't connect to endpoint " + this.getFullString());
     }
+    handler.sendMessage(new NettyCorfuMsg(NettyCorfuMsgType.OK) );
+
+    class DummyClientHandler extends NettyRPCChannelInboundHandlerAdapter {
+
+            @Override
+            public void handleMessage(NettyCorfuMsg message) {
+                    ...
+            }
+        }
