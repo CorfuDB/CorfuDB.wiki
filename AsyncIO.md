@@ -43,13 +43,15 @@ Presently, only one class `NettyLogUnitPayloadMsg` extends `NettyLogUnitMetadata
 The abstract class `AbstractNettyServer` provides a framework for servers. Specific services extend this class. Each specific service must override the method `processMessage`, which is a handler for incoming requests. It gets an incoming message as input, and the channel it arrives on for context.
 
 For example, the `processMessage` of `NettyStreamingSequencerServer` increments the maximal index of the log and returns it:
+
      class NettyStreamingSequencerServer extends AbstractNettyServer {
 
-     @Override
-     void processMessage(NettyCorfuMsg msg, ChannelHandlerContext ctx)
-    {
+       @Override
+       void processMessage(NettyCorfuMsg msg, ChannelHandlerContext ctx)
+       {
           NettyStreamingServerTokenResponseMsg resp = new NettyStreamingServerTokenResponseMsg(max);
           sendResponse(resp, msg, ctx); 
+       }
      }
 
 The utility method `sendResponse` is provided by the base abstract `AbstractNettyServer` class for responding to the requester. 
@@ -72,7 +74,7 @@ On the client-side, the runtime sets up a Netty client endpoint per target serve
 
 For example, the gist of setting up a Netty runtime endpoint for a Corfu streaming-sequencer is the follows: 
 
-    workerGroup = new NioEventLoopGroup(Runtime.getRuntime().availableProcessors() * 2, new ThreadFactory()); 
+    workerGroup = new NioEventLoopGroup(Runtime.getRuntime().availableProcessors() * 2); 
     Bootstrap b = new Bootstrap().
     b.group(workerGroup);
     b.handler(new ChannelInitializer<SocketChannel>() {
