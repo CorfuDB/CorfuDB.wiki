@@ -30,7 +30,7 @@ Among the specific message types which extend NettyCorfuMsg are: `TOKEN_REQ`, `T
 
 For example, the abstract class `NettyLogUnitMetadataMsg` extends the base `NettyCorfuMsg` class with meta-information. The meta-data is given as a map of key-types to values:
 
-* `STREAM`: a meta-data field that indicates for a log entry the stream(s) it belongs to. **Note: Right now, when serialized, one byte indicates the length of the stream-set. This bounds the number of streams-per-log-entry to 128 right at the communication layer.**
+* `STREAM`: a meta-data field that indicates for a log entry the stream(s) it belongs to.
 
 * `RANK`: a meta-data field used by the quorum-replication protocol in order to provide consistent replication.  
 
