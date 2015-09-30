@@ -40,8 +40,10 @@ Presently, only one class `NettyLogUnitPayloadMsg` extends `NettyLogUnitMetadata
 
 ### Server framework
 
-The abstract class `AbstractNettyServer` provides a framework for servers. Specific services extend this class. Each specific service must override the method `processMessage`. This method is the handler for incoming requests. It gets an incoming message as input, and the channel it arrives on for context. **how to present a response?**
+The abstract class `AbstractNettyServer` provides a framework for servers. Specific services extend this class. Each specific service must override the method `processMessage`. This method is the handler for incoming requests. It gets an incoming message as input, and the channel it arrives on for context.
 
-Inside `AbstractNettyServer`, the method `serve()` contains the main service loop. `server()` sets up two thread pools, a boss-pool and a worker-pool.
+Inside `AbstractNettyServer`, the method `serve` contains the main service loop. This method sets up a worker-thread pool to handle parallel incoming requests.
 
-Each incoming request dispatches a `NettyServerHandler` object to handle. The `NettyServerHandler` invokes `processBaseMessage`  
+For each incoming request, the server loop dispatches a `NettyServerHandler` handler. This object invokes on certain control-requests (such as ping) a base handler `processBaseMessage`. On service-specific request it invokes `processMessage`.
+
+The utility method `sendResponse` sends a response to the requester. 
