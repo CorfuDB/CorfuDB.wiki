@@ -42,25 +42,27 @@ Presently, only one class `NettyLogUnitPayloadMsg` extends `NettyLogUnitMetadata
 
 The abstract class `AbstractNettyServer` provides a framework for servers. Specific services extend this class. Each specific service must override the method `processMessage`, which is a handler for incoming requests. It gets an incoming message as input, and the channel it arrives on for context.
 
+For example, the `processMessage` of `NettyStreamingSequencerServer` increments the maximal index of the log and returns it:
+     class NettyStreamingSequencerServer extends AbstractNettyServer {
 
-`AbstractNettyServer` is instantiated with an input configuration. The main configuration parameter is a port to listen on. Inside `AbstractNettyServer`, the method `serve` contains the main service loop. This method sets up a worker-thread pool to handle parallel incoming requests. 
+     @Override
+     void processMessage(NettyCorfuMsg msg, ChannelHandlerContext ctx)
+    {
+          NettyStreamingServerTokenResponseMsg resp = new NettyStreamingServerTokenResponseMsg(max);
+          sendResponse(resp, msg, ctx); 
+     }
 
-For example, the following codes sets up a dummy server `DummyServer` to run a serve-loop that listens on port 9999, assuming class DummyServer extends `AbstractNettyServer`:
+The utility method `sendResponse` is provided by the base abstract `AbstractNettyServer` class for responding to the requester. 
+
+`AbstractNettyServer` is instantiated with an input configuration. The main configuration parameter is a port to listen on. After an AbstractNettyServer is constructed, the method `serve` contains the main service loop, which sets up a worker-thread pool to handle incoming requests in parallel, and dispath `processMessage` on them.
+
+For example, the following codes sets up a dummy server `DummyServer` to run a serve-loop that listens on port 9999 (assuming class DummyServer extends `AbstractNettyServer`):
 
             DummyDerver ds = new DummyServer();
             ds.getInstance(new HashMap<String, Object>(){{
                     put("port", 9999);
                 }});
             ds.run();  
-
-For each incoming request, the server loop dispatches a `NettyServerHandler` handler. This object invokes on certain control-requests (such as ping) a base handler `processBaseMessage`. On service-specific requests, it invokes `processMessage`.
-
-The utility method `sendResponse` sends a response to the requester. 
-
-As a simple example, the `processMessage` of `NettyStreamingSequencerServer` increments the maximal index of the log and returns it. The gist of the code is
-
->                     NettyStreamingServerTokenResponseMsg resp = new NettyStreamingServerTokenResponseMsg(max);
-                    sendResponse(resp, msg, ctx); 
 
 -----
 
