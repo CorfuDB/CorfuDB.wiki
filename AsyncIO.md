@@ -5,10 +5,13 @@ All the communication between Corfu clients (via the runtime) and the Corfu serv
 The current implementation of the communication layer uses [netty.io](http://netty.io). 
 
 The components of the communication layer are:
+
 * Messages
 * Asynchronous server framework
 * Asynchronous client library
+
 ------
+
 ### Messages
 
 The base class for all communication messages is `NettyCorfuMsg`. It contains several fields which are common to all message types:
