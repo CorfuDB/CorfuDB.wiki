@@ -2,13 +2,13 @@
 
 All the communication between Corfu clients (via the runtime) and the Corfu servers is done through an asynchronous RPC communication layer (`org.corfudb.infrastructure.wireprotocol`).
 
-The current implementation of the communication layer uses [neety.io](http://netty.io). 
+The current implementation of the communication layer uses [netty.io](http://netty.io). 
 
 The components of the communication layer are:
 * Messages
 * Asynchronous server framework
 * Asynchronous client library
-
+------
 ### Messages
 
 The base class for all communication messages is `NettyCorfuMsg`. It contains several fields which are common to all message types:
@@ -29,5 +29,12 @@ For example, the abstract class `NettyLogUnitMetadataMsg` extends the base `Nett
 * `STREAM`: a meta-data field that indicates for a log entry the stream(s) it belongs to. **Note: Right now, when serialized, one byte indicates the length of the stream-set. This bounds the number of streams-per-log-entry to 128 right at the communication layer.**
 * `RANK`: a meta-data field used by the quorum-replication protocol in order to provide consistent replication.  
 
-Presently, only one class `NettyLogUnitPayloadMsg` extends `NettyLogUnitMetadataMsg`. This class adds a payload to messages. This class uses ByteBuf to allow simultaneously serializing into a buffer and deserializing (reading) from it. 
-### 
+Presently, only one class `NettyLogUnitPayloadMsg` extends `NettyLogUnitMetadataMsg`. This class adds a payload to messages. This class uses ByteBuf to allow simultaneously serializing into a buffer and de-serializing (reading) from it. 
+------
+### Server framework
+
+The abstract class `AbstractNettyServer` provides a framework for servers. Specific services extend this class. Each specific service must override the method `processMessage`. This method is the handler for incoming requests. It gets an incoming message as input, and the channel it arrives on for context. **how to present a response?**
+
+Inside `AbstractNettyServer`, the method `serve()` contains the main service loop. `server()` sets up two thread pools, a boss-pool and a worker-pool.
+
+Each incoming request dispatches a `NettyServerHandler` object to handle. The `NettyServerHandler` invokes `processBaseMessage`  
