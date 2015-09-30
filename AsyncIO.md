@@ -98,12 +98,14 @@ For example, setting up a Netty dummy runtime endpoint is done as follows:
     if (!b.connect(host, port).awaitUninterruptibly(5000)) {
         throw new RuntimeException("Couldn't connect to endpoint " + this.getFullString());
     }
-    handler.sendMessage(new NettyCorfuMsg(NettyCorfuMsgType.OK) );
+    handler.sendMessage(new NettyCorfuMsg(NettyCorfuMsgType.NettyCorfuMsgType.ERROR_OK) );
+
+The response handler is as follows: 
 
     class DummyClientHandler extends NettyRPCChannelInboundHandlerAdapter {
 
             @Override
-            public void handleMessage(NettyCorfuMsg message) {
+            public void handleMessage(..., NettyCorfuMsg message) {
                     ...
             }
         }
