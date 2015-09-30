@@ -4,6 +4,11 @@ All the communication between Corfu clients (via the runtime) and the Corfu serv
 
 The current implementation of the communication layer uses [neety.io](http://netty.io). 
 
+The components of the communication layer are:
+* Messages
+* Asynchronous server framework
+* Asynchronous client library
+
 ### Messages
 
 The base class for all communication messages is `NettyCorfuMsg`. It contains several fields which are common to all message types:
@@ -20,8 +25,9 @@ Specific message classes extend `NettyCorfuMsg` with additional fields. They mus
 
 Among the specific message types which extend NettyCorfuMsg are: `TOKEN_REQ`, `TOKEN-RES`, `WRITE`, `READ_REQUEST`, `READ_RESPONSE`, all the error responses from various services, and others.
 
-For example, `NettyLogUnitMetadataMsg` extends the base `NettyCorfuMsg` class with meta-information. The meta-data is given as a map of key-types to values:
-* `STREAM`: a meta-data field that indicates for a log entry the stream(s) it belongs to. **Note: Right now, when serialized, one byte indicates the length of the stream-set. This bounds the number of streams to 128 right at the communication layer.**
+For example, the abstract class `NettyLogUnitMetadataMsg` extends the base `NettyCorfuMsg` class with meta-information. The meta-data is given as a map of key-types to values:
+* `STREAM`: a meta-data field that indicates for a log entry the stream(s) it belongs to. **Note: Right now, when serialized, one byte indicates the length of the stream-set. This bounds the number of streams-per-log-entry to 128 right at the communication layer.**
 * `RANK`: a meta-data field used by the quorum-replication protocol in order to provide consistent replication.  
 
+Presently, only one class `NettyLogUnitPayloadMsg` extends `NettyLogUnitMetadataMsg`. This class adds a payload to messages. This class uses ByteBuf to allow simultaneously serializing into a buffer and deserializing (reading) from it. 
 ### 
