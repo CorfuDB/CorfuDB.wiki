@@ -57,4 +57,4 @@ As a simple example, the `processMessage` of `NettyStreamingSequencerServer` inc
 
 ### Asynchronous RPC client
 
-`NettyRPCChannelInboundHandlerAdapter`
+On the client-side, the runtime sets up a Netty client endpoint per target server, e.g., per sequencer or per logging-unit. A client sets up a worker thread pool to handle outgoing requests and incoming responses by invoking the Netty utility `NioEventLoopGroup`.  It sets up a socket connection with the target server and associates with this socket the worker pool via the Netty utility `Bootstrap.connect`. Using the `Bootstrap.handler` utility, a client associates an incoming message handler. The handler should extend  `NettyRPCChannelInboundHandlerAdapter`, and override the method `handleMessage`. 
