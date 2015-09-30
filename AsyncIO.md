@@ -29,11 +29,15 @@ Specific message classes extend `NettyCorfuMsg` with additional fields. They mus
 Among the specific message types which extend NettyCorfuMsg are: `TOKEN_REQ`, `TOKEN-RES`, `WRITE`, `READ_REQUEST`, `READ_RESPONSE`, all the error responses from various services, and others.
 
 For example, the abstract class `NettyLogUnitMetadataMsg` extends the base `NettyCorfuMsg` class with meta-information. The meta-data is given as a map of key-types to values:
+
 * `STREAM`: a meta-data field that indicates for a log entry the stream(s) it belongs to. **Note: Right now, when serialized, one byte indicates the length of the stream-set. This bounds the number of streams-per-log-entry to 128 right at the communication layer.**
+
 * `RANK`: a meta-data field used by the quorum-replication protocol in order to provide consistent replication.  
 
 Presently, only one class `NettyLogUnitPayloadMsg` extends `NettyLogUnitMetadataMsg`. This class adds a payload to messages. This class uses ByteBuf to allow simultaneously serializing into a buffer and de-serializing (reading) from it. 
+
 ------
+
 ### Server framework
 
 The abstract class `AbstractNettyServer` provides a framework for servers. Specific services extend this class. Each specific service must override the method `processMessage`. This method is the handler for incoming requests. It gets an incoming message as input, and the channel it arrives on for context. **how to present a response?**
