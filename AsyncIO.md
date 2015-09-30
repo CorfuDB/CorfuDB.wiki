@@ -58,3 +58,19 @@ As a simple example, the `processMessage` of `NettyStreamingSequencerServer` inc
 ### Asynchronous RPC client
 
 On the client-side, the runtime sets up a Netty client endpoint per target server, e.g., per sequencer or per logging-unit. A client sets up a worker thread pool to handle outgoing requests and incoming responses by invoking the Netty utility `NioEventLoopGroup`.  It sets up a socket connection with the target server and associates with this socket the worker pool via the Netty utility `Bootstrap.connect`. Using the `Bootstrap.handler` utility, a client associates an incoming message handler. The handler should extend  `NettyRPCChannelInboundHandlerAdapter`, and override the method `handleMessage`. 
+
+For example, the gist of setting up a Netty runtime endpoint for a Corfu streaming-sequencer is the follows: 
+> workerGroup = new NioEventLoopGroup(Runtime.getRuntime().availableProcessors() * 2, new ThreadFactory()); 
+Bootstrap b = new Bootstrap().
+b.group(workerGroup);
+b.handler(new ChannelInitializer<SocketChannel>() {
+                @Override
+                public void initChannel(SocketChannel ch) throws Exception {
+                    ch.pipeline().addLast(new LengthFieldBasedFrameDecoder(Integer.MAX_VALUE, 0, 4, 0, 4));
+                    ch.pipeline().addLast(handler);
+                }
+            });
+
+                if (!b.connect(host, port).awaitUninterruptibly(5000)) {
+                    throw new RuntimeException("Couldn't connect to endpoint " + this.getFullString());
+                }
