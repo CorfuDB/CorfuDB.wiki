@@ -52,3 +52,9 @@ As a simple example, the `processMessage` of `NettyStreamingSequencerServer` fin
 
 >                     NettyStreamingServerTokenResponseMsg resp = new NettyStreamingServerTokenResponseMsg(max);
                     sendResponse(resp, msg, ctx); 
+
+-----
+
+### Asynchronous RPC client
+
+`NettyRPCChannelInboundHandlerAdapter`
