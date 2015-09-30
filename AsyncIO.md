@@ -43,7 +43,9 @@ Presently, only one class `NettyLogUnitPayloadMsg` extends `NettyLogUnitMetadata
 The abstract class `AbstractNettyServer` provides a framework for servers. Specific services extend this class. Each specific service must override the method `processMessage`, which is a handler for incoming requests. It gets an incoming message as input, and the channel it arrives on for context.
 
 
-`AbstractNettyServer` is instantiated with a configuration as input. The main parameter passed through configuration is a port to listen on. Inside `AbstractNettyServer`, the method `serve` contains the main service loop. This method sets up a worker-thread pool to handle parallel incoming requests. The following codes sets up a dummy server `DummyServer`, assuming class DummyServer extends `AbstractNettyServer`:
+`AbstractNettyServer` is instantiated with an input configuration. The main configuration parameter is a port to listen on. Inside `AbstractNettyServer`, the method `serve` contains the main service loop. This method sets up a worker-thread pool to handle parallel incoming requests. 
+
+For example, the following codes sets up a dummy server `DummyServer` to run a serve-loop that listens on port 9999, assuming class DummyServer extends `AbstractNettyServer`:
 
             DummyDerver ds = new DummyServer();
             ds.getInstance(new HashMap<String, Object>(){{
