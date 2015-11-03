@@ -16,3 +16,7 @@ In this wiki:
 * [[How replication is implemented inside Corfu|Replication]]
 * [[How RPCs are implemented inside Corfu|AsyncIO]]
 * [[How transactions are implemented inside Corfu|Transactions]]
+
+Further reading:
+
+* [[White Papers]]
