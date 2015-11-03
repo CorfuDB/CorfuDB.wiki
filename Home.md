@@ -12,6 +12,7 @@ Everything in Corfu starts with a commit-log, hence the log picture in our logo:
 The Corfu log is based on a novel Paxos variant which separates control from IO and enables driving millions of transactions per second across a wide cluster. For technical details, see out published papers.
 
 In this wiki:
-[Replication|(How replication is implemented inside Corfu)]
-[AsynchronousIO|(How RPCs are implemented inside Corfu)]
-[Transactions|(How transactions are implemented inside Corfu)]
+
+[[How replication is implemented inside Corfu|Replication]]
+[[How RPCs are implemented inside Corfu|AsyncIO]]
+[[How transactions are implemented inside Corfu|Transactions]]
