@@ -1,8 +1,5 @@
 # White-papers
 
-The innovative technology which underlies CorfUDB has passed the scrutiny of experts in the field. A number of peer-reviewed publications describe the technical underpinnings of the technology:
-
-
 * Mahesh Balakrishnan, Dahlia Malkhi, Ted Wobber, Ming Wu, Vijayan Prabhakaran, Michael Wei, John D. Davis, Sriram Rao, Tao Zou, and Aviad Zuck, Tango: Distributed Data Structures over a Shared Log, in SOSP, November 2013. 
 [pdf](https://github.com/CorfuDB/CorfuDB/blob/master/resources/tangososp.pdf)
 
