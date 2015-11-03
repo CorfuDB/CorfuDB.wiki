@@ -28,11 +28,11 @@ For example, the `processMessage` of `NettyStreamingSequencerServer` increments 
 
 The utility method `sendResponse` is provided by the base abstract `AbstractNettyServer` class for responding to the requester. 
 
-`AbstractNettyServer` is instantiated with an input configuration. The main configuration parameter is a port to listen on. After an AbstractNettyServer is constructed, the method `serve` contains the main service loop, which sets up a worker-thread pool to handle incoming requests in parallel, and dispath `processMessage` on them.
+`AbstractNettyServer` is instantiated with an input configuration. The main configuration parameter is a port to listen on. After an AbstractNettyServer is constructed, the method `serve` contains the main service loop, which sets up a worker-thread pool to handle incoming requests in parallel, and dispatch `processMessage` on them.
 
-For example, the following codes sets up a dummy server `DummyServer` to run a serve-loop that listens on port 9999 (assuming class DummyServer extends `AbstractNettyServer`):
+For example, the following codes sets up a streaming-sequencer server `NettyStreamingSequencerServer` to run a serve-loop that listens on port 9999:
 
-            DummyDerver ds = new DummyServer();
+            NettyStreamingSequencerServer ds = new NettyStreamingSequencerServer ();
             ds.getInstance(new HashMap<String, Object>(){{
                     put("port", 9999);
                 }});
