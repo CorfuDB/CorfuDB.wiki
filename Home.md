@@ -13,6 +13,6 @@ The Corfu log is based on a novel Paxos variant which separates control from IO 
 
 In this wiki:
 
-[[How replication is implemented inside Corfu|Replication]]
-[[How RPCs are implemented inside Corfu|AsyncIO]]
-[[How transactions are implemented inside Corfu|Transactions]]
+* [[How replication is implemented inside Corfu|Replication]]
+* [[How RPCs are implemented inside Corfu|AsyncIO]]
+* [[How transactions are implemented inside Corfu|Transactions]]
