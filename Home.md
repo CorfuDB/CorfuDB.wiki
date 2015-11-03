@@ -1,14 +1,17 @@
-### CorfuDB is a data platform that drives scale-out programs with consistency and transactional requirements.
+### Corfu is a data platform that drives scale-out programs with consistency and transactional requirements.
 
-Everything in CorfuDB starts with a commit-log, hence the log picture in our logo: 
+Everything in Corfu starts with a commit-log, hence the log picture in our logo: 
 
 * The sequential nature of a commit log drives sequential IO for best performance. 
 * The log is a source of persistence which stores an entire history of data-object versions. 
 * The log itself is replicated for fault tolerance. 
 * The log provides a coherent view of data across distributed in-memory processes for scale-out.
-* In the same manner, it facilitates fail-over with a stand-by copy and provides high availability.
-* Also in the same manner, it provides elasticity and allowing a distributed service to dynamically grow and shrink.
+* It facilitates fail-over with a stand-by copy and provides high availability.
+* It allows a distributed service to dynamically grow and shrink and provides elasticity.
 
-If only a single log could be shared without becoming a bottleneck... 
+The Corfu log is based on a novel Paxos variant which separates control from IO and enables driving millions of transactions per second across a wide cluster. For technical details, see out published papers.
 
-This is where the innovative technology that underpins CorfuDB comes in. CorfuDB builds on a novel distributed logging architecture which separates control from IO. It harnesses distributed logging for driving distributed transactions at millions of IOPs, catering to data-center scale as well crossing data center boundaries. 
+In this wiki:
+[Replication|(How replication is implemented inside Corfu)]
+[AsynchronousIO|(How RPCs are implemented inside Corfu)]
+[Transactions|(How transactions are implemented inside Corfu)]
