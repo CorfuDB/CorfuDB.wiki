@@ -90,6 +90,13 @@ In some cases, a *DIRECTORY_WRITE* or a *DIRECTORY_VOTE* will be incomplete, as 
 #### Reading From the Directory Service Log
 Since the directory service log is quorum replicated, a directory server cannot apply updates directly from its own local copy of the log. A directory server must read updates from a quorum of directory servers before it can apply updates to its own in-memory state. To reduce the load, every server that sucessfully appends a message to the log broadcasts an unsolicited *DIRECTORY_UPDATE* message with the index of the update to all servers it receives an *ACK* from. This functions to both notify directory servers when new updates are sucessfully committed and enables each directory server to safely serve updates without performing a quorum read. In case a directory server does not recieve a *DIRECTORY_UPDATE* message for a particular update, it can check for an update by sending a *DIRECTORY_READ* message with the token to read from. A directory server may discover holes from a failed server during this process and invoke the hole filling mechanism described in the previous section. 
 
+#### Handling Reconfiguration Requests
+The directory service has two reconfiguration modes: *administrative* and *client-driven*. In the administrative mode, an administrator manually requests operations on the configuration information. In the client-driven mode, the Corfu client library reports errors to the directory service and a user-defined policy modules decides on how to handle the error.
+
+In the *administrative* mode, an administrator directly writes update entries in the log. To do this, a special administrative client invokes the normal directory log write procedure described in [Appending to the Directory Service Log](#appending-to-the-directory-service-log).
+
+In the *client-driven* mode, clients report errors that occur using a *DIRECTORY_CLIENT_ERROR* request with the type of server, type of error and an optional error-dependent payload which describes the error. The directory service then applies a user-defined policy module which may change the configuration as a result of the error. If the server sucessfully makes a configuration change, it replies with an *ACK*, otherwise it replies with a *NACK*. When the client receieves an *ACK* as a response to a *DIRECTORY_CLIENT_ERROR* request, it will typically follow by fetching the new configuration with *DIRECTORY_CURRENT*.
+
 #### Directory Service Entries
 - **ADD_DIRECTORY** - Add a new directory node to the list of directory servers. The entry contains a single payload with the address of the directory server.
 - **REMOVE_DIRECTORY** - Remove a directory node from the list of directory servers. The entry contains a single payload with the index of the directory server to remove.
@@ -118,7 +125,14 @@ Since the directory service log is quorum replicated, a directory server cannot 
     - **RANK** - The rank to set the token to.
     - **TOKEN** - The token to set the rank for.
 - **DIRECTORY_UPDATE** - An unsolicitied message which contains the token of a committed update. A server which receives this message can safely read directory from its local log.
-
+- **DIRECTORY_READ** - This request retrieves the update written at a particular token number. If no entry is present at the token, the server responds with *NACK*. Otherwise, a *DIRECTORY_DATA* message is sent with the update at that address.
+    - **TOKEN** - The token to read from.
+- **DIRECTORY_DATA** - This reply contains the update at the token requested. The payload must contain the following:
+    - **UPDATE** - The update that was written at the given token.
+- **DIRECTORY_WRITE** - This request writes an update to the given token and rank. If the request is successful, the server replies with *ACK*, otherwise, the server replies with *NACK*. The payload must contain the following:
+    - **UPDATE** - The update to write. 
+    - **TOKEN** - The token to write to.
+    - **RANK** - The rank of the write request.
 #### Configuration Contents
 - **Directory Servers** - an ordered list of directory servers. The first server in the list is the *bootstrap directory server*. 
 - **Sequencers** - an ordered list of sequencers in the system.  
@@ -126,4 +140,5 @@ Since the directory service log is quorum replicated, a directory server cannot 
 ### Sequencer
 Th
 ### Logger
+
 
