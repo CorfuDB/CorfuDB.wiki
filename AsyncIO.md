@@ -1,6 +1,6 @@
 # Asynchronous IO in Corfu 
 
-All the communication between Corfu clients (via the runtime) and the Corfu servers is done through an asynchronous RPC communication layer. The current implementation of the communication layer uses [netty.io](http://netty.io). 
+All the communication between Corfu clients (via the runtime) and the Corfu servers is done through an asynchronous RPC communication layer. The current implementation of the communication layer uses [netty.io](http://netty.io). A useful Netty tutorial can be found in the [See All Hear All](http://seeallhearall.blogspot.com/) blog.
 
 The components of the communication layer are:
 
