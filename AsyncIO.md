@@ -26,6 +26,8 @@ For example, the `processMessage` of `NettyStreamingSequencerServer` increments 
        }
      }
 
+There is one additional method which every service must override, `parseConfiguration`. This method is used for initializing a service. It is invoked before everything else, when the service is deployed, and is passed the service-specific parameters (if any). 
+
 The utility method `sendResponse` is provided by the base abstract `AbstractNettyServer` class for responding to the requester. 
 
 `AbstractNettyServer` is instantiated with an input configuration. The main configuration parameter is a port to listen on. After an AbstractNettyServer is constructed, the method `serve` contains the main service loop, which sets up a worker-thread pool to handle incoming requests in parallel, and dispatch `processMessage` on them.
