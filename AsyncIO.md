@@ -44,37 +44,9 @@ For example, the following codes sets up a streaming-sequencer server `NettyStre
 
 ### Asynchronous RPC client
 
-On the client-side, the runtime sets up a Netty client endpoint per target server, e.g., per sequencer or per logging-unit. 
+The abstract `AbstractNettyProtocol` provides a framework for client to interact with servers. The framework sets up a thread pool to handle outgoing requests and incoming messages using `NioEventLoopGroup`. 
 
-A client sets up a worker thread pool to handle outgoing requests and incoming responses by invoking the Netty utility `NioEventLoopGroup`.  It sets up a socket connection with the target server and associates with this socket the worker pool via the Netty utility `Bootstrap.connect`. Using the `Bootstrap.handler` utility, a client associates an incoming message handler. The handler should extend  `NettyRPCChannelInboundHandlerAdapter`, and override the method `handleMessage`. 
-
-The class `NettyRPCChannelInboundHandlerAdapter` provides client-side asynchronous RPC handling, extending the base Netty class `ChannelInboundHandlerAdapter`. 
-
-Asynchronous RPCs are handled by `sendMessage` or `sendMessageAndGetCompletable`:
-
-* Asynchronously sends a message of type `NettyCorfuMsg`
-* Insert a completableFuture into a map `rpcMap` of pending RPC requests' futures
-* (`sendMessageAndGetCompletable`:) Return the completableFuture to the caller for tracking completion
-
-For example, setting up a Netty dummy runtime endpoint is done as follows: 
-
-    workerGroup = new NioEventLoopGroup(Runtime.getRuntime().availableProcessors() * 2); 
-    NettyRPCChannelInboundHandler handler = new DummyClientHandler();
-    Bootstrap b = new Bootstrap().
-    b.group(workerGroup);
-    b.handler(new ChannelInitializer<SocketChannel>() {
-                @Override
-                public void initChannel(SocketChannel ch) throws Exception {
-                    ch.pipeline().addLast(new LengthFieldBasedFrameDecoder(Integer.MAX_VALUE, 0, 4, 0, 4));
-                    ch.pipeline().addLast(handler);
-                }
-            });
-    if (!b.connect(host, port).awaitUninterruptibly(5000)) {
-        throw new RuntimeException("Couldn't connect to endpoint " + this.getFullString());
-    }
-    handler.sendMessage(new NettyCorfuMsg(NettyCorfuMsgType.NettyCorfuMsgType.ERROR_OK) );
-
-The response handler is as follows: 
+Each specific client protocol must instantiate this class with a response-handler class that extends `NettyRPCChannelInboundHandlerAdapter`. A response handler of the appropriate type needs to be supplied as parameter to the constructor. The handler class needs to override the method `handleMessage`, which gets an incoming response as input:
 
     class DummyClientHandler extends NettyRPCChannelInboundHandlerAdapter {
 
