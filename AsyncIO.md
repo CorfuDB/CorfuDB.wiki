@@ -1,4 +1,4 @@
-# Asynchronous IO in Corfu 
+# Netty Asynchronous IO in Corfu 
 
 All the communication between Corfu clients (via the runtime) and the Corfu servers is done through an asynchronous RPC communication layer. The current implementation of the communication layer uses [netty.io](http://netty.io). A useful Netty tutorial can be found in the [See All Hear All](http://seeallhearall.blogspot.com/) blog.
 
@@ -40,6 +40,82 @@ For example, the following codes sets up a streaming-sequencer server `NettyStre
                 }});
             ds.run();  
 
+A full, dummy Netty Corfu server code which actually compiles (but does nothing useful) is pasted below. The easiest way to form a new service is to copy this code and fill in the server logic:
+
+    /**
+     * This class implements a bare Netty Corfu service, which doesn't do much, but is useful as template.
+     */
+    public class NettyDummyServer extends AbstractNettyServer {
+
+      private boolean serverState = false; // server-specific state
+
+      public NettyDummyServer() {
+      }
+
+      /**
+       * this method is invoked at server startup, before it enters the server main loop.
+       * @param configuration bootstrap  parameters
+       */
+      @Override
+      void parseConfiguration(Map<String, Object> configuration) {
+      }
+
+      /**
+       * this method processes incoming service requests.
+       * @param corfuMsg the request message
+       * @param ctx Netty context, used for returning responses
+       */
+      @Override
+      public void processMessage(NettyCorfuMsg corfuMsg, ChannelHandlerContext ctx) {
+
+        switch (corfuMsg.getMsgType())
+        {
+            case DUMMY_REQ: {
+                serverState = true;
+                NettyDummyResponseMsg resp = new NettyDummyResponseMsg(true);
+                sendResponse(resp, corfuMsg, ctx);
+                break;
+            }
+        }
+      }
+    }
+
+    /**
+     * class used for the dummy-server response messages. 
+     * A similar class should be defined for dummy-server request messages. 
+     */
+    public class NettyDummyResponseMsg extends NettyCorfuMsg {
+
+      boolean ack = false;
+
+      public NettyDummyResponseMsg(boolean ack) {
+        this.msgType = NettyCorfuMsg.NettyCorfuMsgType.DUMMY_RES;
+        this.ack = ack;
+      }
+
+      /**
+       * Serialize the message into the given bytebuffer.
+       *
+       * @param buffer The buffer to serialize to.
+       */
+      @Override
+      public void serialize(ByteBuf buffer) {
+        super.serialize(buffer);
+        buffer.writeBoolean(ack);
+      }
+
+      /**
+       * Parse the rest of the message from the buffer. Classes that extend NettyCorfuMsg
+       * should parse their fields in this method.
+       *
+       * @param buffer
+       */
+      @Override
+      public void fromBuffer(ByteBuf buffer) {
+        super.fromBuffer(buffer);
+        ack = buffer.readBoolean();
+      }
+    }
 -----
 
 ### Asynchronous RPC client
