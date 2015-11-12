@@ -70,14 +70,15 @@ A full, dummy Netty Corfu server code which actually compiles (but does nothing 
 
         switch (corfuMsg.getMsgType())
         {
-            case DUMMY_REQ: {
+            case DUMMY_REQ:
                 serverState = true;
                 NettyDummyResponseMsg resp = new NettyDummyResponseMsg(true);
                 sendResponse(resp, corfuMsg, ctx);
                 break;
-            }
         }
       }
+
+      // end of class NettyDummyServer
     }
 
     /**
