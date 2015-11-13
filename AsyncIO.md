@@ -140,7 +140,7 @@ A complete dummy Netty Corfu client is pasted below for template:
     /**
      * This class implements a bare Netty Corfu client, which doesn't do much, but is useful as template.
      */
-    public class DummyClient extends AbstractNettyProtocol<DummyClient.DummyHandler> {
+    public class DummyClient extends AbstractNettyProtocol<DummyClient.DummyClientHandler> {
 
       public DummyClient(String host, Integer port, Map<String,String> options, long epoch)
       {
