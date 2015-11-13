@@ -128,10 +128,45 @@ Each specific client protocol must instantiate this class with a response-handle
     class DummyClientHandler extends NettyRPCChannelInboundHandlerAdapter {
 
             @Override
-            public void handleMessage(..., NettyCorfuMsg message) {
+            public void handleMessage(..., NettyDummyResponseMsg message) {
                     ...
             }
         }
+
+AbstractNettyProtocol contains several utility methods for client classes to use. ...
+
+A complete dummy Netty Corfu client is pasted below for template:
+
+    /**
+     * This class implements a bare Netty Corfu client, which doesn't do much, but is useful as template.
+     */
+    public class DummyClient extends AbstractNettyProtocol<DummyClient.DummyHandler> {
+
+      public DummyClient(String host, Integer port, Map<String,String> options, long epoch)
+      {
+        super(host, port, options, epoch, new DummyClientHandler());
+      }
+
+      public CompletableFuture<Boolean> sendDummyRequest() {
+        NettyCorfuMsg r = new NettyCorfuMsg();
+        return handler.sendMessageAndGetCompletable(getEpoch(), r);
+      }
+
+      static class DummyClientHandler extends NettyRPCChannelInboundHandlerAdapter {
+
+        @Override
+        public void handleMessage(NettyDummyResponseMsg message)
+        {
+            switch (message.getMsgType())
+            {
+                case PONG:
+                    completeRequest(message.getRequestID(), message.getAck());
+                    break;
+            }
+        }
+    }
+
+
 ------
 
 ### Messages
