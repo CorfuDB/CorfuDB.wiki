@@ -9,13 +9,13 @@ A desired configuration layout is a hierarchical structure containing the follow
 2. A list of sequencers
 3. A list of layout-keepers 
 
-An execution instance maintains a realized view of the layout, which is implemented in a class `CorfuDBView`. A `CorfuDB` object contains lists of '''protocol-endpoints''' corresponding to the layout:
+An execution instance maintains a realized view of the layout, which is implemented in a class `CorfuDBView`. A `CorfuDB` object contains lists of _protocol-endpoints_ corresponding to the layout:
 
-1. For logging-units, each endpoint implements a logging-unit protocol, e.g., the INewWriteOnceLogUnit interface
-: *         A replication protocol implements the IReplication interface
+1. For logging-units, each endpoint implements a logging-unit protocol, e.g., the `INewWriteOnceLogUnit` interface
+: *         A replication protocol implements the `IReplication` interface
 
-2. For sequencers, each endpoint implements a sequencer protocol, e.g.,  the INewStreamSequencer interface
+2. For sequencers, each endpoint implements a sequencer protocol, e.g.,  the `INewStreamSequencer` interface
 
-3. For layout-keepers, each endpoint implements a layout-keeper protocol, e.g., the ILayoutKeeper interface
+3. For layout-keepers, each endpoint implements a layout-keeper protocol, e.g., the `ILayoutKeeper` interface
 
-The `CorfuDB` class provides a mapping between a desired-layout and a realized CorfuDB instance. The class contains various utility method for translating between a desired-layout, expressed as a JsonObject, and a realized view.
+The `CorfuDBView` class provides a mapping between a desired-layout and a realized CorfuDB instance. The class contains various utility method for translating between a desired-layout, expressed as a `JsonObject`, and a realized view.
