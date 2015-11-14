@@ -1,8 +1,8 @@
-### Corfu Configuration Management
+### Configuration Management
 
 Corfu maintains a deployed configuration which may change dynamically, responding to failures and to admin-requests.
 
-The desired layout is a hierarchical structure containing the following components:
+A desired configuration layout is a hierarchical structure containing the following components:
 
 1. A chain of segments, which are ranges of log-indices, e.g., [0..9], [10..99], [100.. )
 : * each segments has a list of logging-unit groups, e.g., {A,B,C}, {D,E,F}, and a replication protocol for each
