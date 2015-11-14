@@ -20,4 +20,4 @@ An execution instance maintains a realized view of the layout, which is implemen
 
 3. For layout-keepers, each endpoint implements a layout-keeper protocol, e.g., the `ILayoutKeeper` interface
 
-The `CorfuDBView` class provides a mapping between a desired-layout and a realized CorfuDB instance. The class contains various utility method for translating between a desired-layout, expressed as a `JsonObject`, and a realized view.
+The `CorfuDBView` class provides a mapping between a desired-layout and a realized CorfuDB instance. The class contains various utility methods for translating between a desired-layout, expressed as a `JsonObject`, and a realized view.
