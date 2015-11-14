@@ -16,6 +16,7 @@ In this wiki:
 * [[How replication is implemented inside Corfu|Replication]]
 * [[How Netty RPCs are implemented inside Corfu|AsyncIO]]
 * [[How transactions are implemented inside Corfu|Transactions]]
+* [[How Corfu manages its configuration with dynamic changes|Layouts]]
 
 Further reading:
 
