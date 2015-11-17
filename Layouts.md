@@ -1,4 +1,4 @@
-### Configuration Management
+## Configuration Management
 
 Corfu maintains a deployed configuration which may change dynamically, responding to failures and to admin-requests. There are three levels of configuration representation:
 
@@ -7,7 +7,9 @@ Corfu maintains a deployed configuration which may change dynamically, respondin
 2. Internally, a Corfu application (both server side and client side) maintains a **realized** representation of a view in a class called `CorfuDBView`. This class contains for every component of the view a runtime endpoint, which implements the interface `IServerProtocol`. It includes API methods for translating between a realized view and a desired view, and vice-versa.
 
 3. A Corfu application that needs to access a Corfu system uses a runtime class called `LocalCorfuDBInstance`. This class contains all the software components needed by a Corfu client, such as accessing raw logging, and querying about the layout.
+
 ------
+
 === Desired Layout (`JsonObject`)
 
 A **desired configuration** layout is a hierarchical structure containing the following components:
@@ -20,6 +22,7 @@ A **desired configuration** layout is a hierarchical structure containing the fo
 3. A list of layout-keepers 
 
 -----
+
 === Realized View  (`CorfuDBView`)
 
 An execution instance maintains a realized view of the layout, which is implemented in a class `CorfuDBView`. A `CorfuDB` object contains lists of _protocol-endpoints_ (which implement the interface `IServerProtocol`) corresponding to the layout:
@@ -32,7 +35,9 @@ An execution instance maintains a realized view of the layout, which is implemen
 3. For layout-keepers, each endpoint implements a layout-keeper protocol, e.g., the `ILayoutKeeper` interface
 
 The `CorfuDBView` class provides a mapping between a desired-layout and a realized CorfuDB instance. The class contains various utility methods for translating between a desired-layout, expressed as a `JsonObject`, and a realized view.
+
 -----
+
 === Runtime Instance (`LocalCorfuDBInstance`)
 
 The first thing that a Corfu application needs to do is obtain a runtime instance by instanciating `LocalCorfuDBInstance`). It contains protocol endpoints that interface with all the components of a Corfu installation:
