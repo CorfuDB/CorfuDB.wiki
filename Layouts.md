@@ -10,7 +10,7 @@ Corfu maintains a deployed configuration which may change dynamically, respondin
 
 ------
 
-=== Desired Layout (`JsonObject`)
+### Desired Layout (`JsonObject`)
 
 A **desired configuration** layout is a hierarchical structure containing the following components:
 
@@ -23,7 +23,7 @@ A **desired configuration** layout is a hierarchical structure containing the fo
 
 -----
 
-=== Realized View  (`CorfuDBView`)
+### Realized View  (`CorfuDBView`)
 
 An execution instance maintains a realized view of the layout, which is implemented in a class `CorfuDBView`. A `CorfuDB` object contains lists of _protocol-endpoints_ (which implement the interface `IServerProtocol`) corresponding to the layout:
 
@@ -38,7 +38,7 @@ The `CorfuDBView` class provides a mapping between a desired-layout and a realiz
 
 -----
 
-=== Runtime Instance (`LocalCorfuDBInstance`)
+### Runtime Instance (`LocalCorfuDBInstance`)
 
 The first thing that a Corfu application needs to do is obtain a runtime instance by instanciating `LocalCorfuDBInstance`). It contains protocol endpoints that interface with all the components of a Corfu installation:
  
