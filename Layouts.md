@@ -1,12 +1,12 @@
 ## Configuration Management
 
-Corfu maintains a deployed configuration which may change dynamically, responding to failures and to admin-requests. There are three levels of configuration representation:
+Corfu maintains a deployed configuration which may change dynamically, responding to failures and to admin-requests. Internally in the Corfu code repository, there are three levels of configuration representation:
 
 1. The format for expressing a **desired configuration** is a Json object. it may be passed around during bootstrap, in response to querying, in driving configuration changes, and so on.
 
 2. Internally, a Corfu application (both server side and client side) maintains a **realized** representation of a view in a class called `CorfuDBView`. This class contains for every component of the view a runtime endpoint, which implements the interface `IServerProtocol`. It includes API methods for translating between a realized view and a desired view, and vice-versa.
 
-3. A Corfu application that needs to access a Corfu system uses a runtime class called `LocalCorfuDBInstance`. This class contains all the software components needed by a Corfu client, such as accessing raw logging, and querying about the layout.
+3. A Corfu application can access a running Corfu installation uses a **runtime** class called `LocalCorfuDBInstance`. This class contains all the software components needed by a Corfu client, such as accessing raw logging, and querying about the layout.
 
 ------
 
@@ -40,7 +40,7 @@ The `CorfuDBView` class provides a mapping between a desired-layout and a realiz
 
 ### Runtime Instance `LocalCorfuDBInstance`
 
-The first thing that a Corfu application needs to do is obtain a runtime instance by instanciating `LocalCorfuDBInstance`). It contains protocol endpoints that interface with all the components of a Corfu installation:
+The first thing that a Corfu application needs to do is obtain a runtime object of type `LocalCorfuDBInstance`. This object contains protocol endpoints that interface with all the components of a running Corfu installation:
  
   - A component for interacting with the layout-management service, e.g., for querying about to layout, and driving layout changes.
   - A component for interacting with the sequencer(s). 
