@@ -1,0 +1,3 @@
+## Corfu Configuration Maintenance
+
+The current Corfu configuration in maintained by agreement among all the components. Naturally, this definition is circular: Which components? The answer is that an initial configuration is mandated by picking a unique deployment ID and a layout. Subsequently, changes to an individual configuration are driven by forming consensus in the configuration about its successor. Agreement is driven by a majority-based consensus protocol which ensures a unique successor within every configuration.
