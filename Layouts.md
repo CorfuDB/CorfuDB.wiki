@@ -8,9 +8,12 @@ Corfu maintains a deployed configuration which may change dynamically, respondin
 
 3. A Corfu application can access a running Corfu installation uses a **runtime** class called `LocalCorfuDBInstance`. This class contains all the software components needed by a Corfu client, such as accessing raw logging, and querying about the layout.
 
+An initial configuration is installed via a [[View Janitor]] module. The configuration may be dynamically modified by driving changes through the janitor module, see [[View Janitor]] for details.
+
+
 ------
 
-### Desired Layout `JsonObject`
+### Desired Layout -- `JsonObject`
 
 A **desired configuration** layout is a hierarchical structure containing the following components:
 
@@ -23,7 +26,7 @@ A **desired configuration** layout is a hierarchical structure containing the fo
 
 -----
 
-### Realized View  `CorfuDBView`
+### Realized View --  `CorfuDBView`
 
 An execution instance maintains a realized view of the layout, which is implemented in a class `CorfuDBView`. A `CorfuDB` object contains lists of _protocol-endpoints_ (which implement the interface `IServerProtocol`) corresponding to the layout:
 
@@ -38,7 +41,7 @@ The `CorfuDBView` class provides a mapping between a desired-layout and a realiz
 
 -----
 
-### Runtime Instance `LocalCorfuDBInstance`
+### Runtime Instance -- `LocalCorfuDBInstance`
 
 The first thing that a Corfu application needs to do is obtain a runtime object of type `LocalCorfuDBInstance`. This object contains protocol endpoints that interface with all the components of a running Corfu installation:
  
