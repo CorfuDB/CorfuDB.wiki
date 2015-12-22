@@ -4,21 +4,21 @@
 
 A developer's view of software consists of data-structures and code to manipulate it:
 
-![developer's view: in-memory data structures and program-logic to manipulate them]( https://github.com/CorfuDB/resources/corfudb-illustrations/devview.png )
+![developer's view: in-memory data structures and program-logic to manipulate them]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/devview.png )
 
 However, in today's software stack for distributed software development looks quite different. A developer is faced with data which is spread ("sharded") across large cluster, and a plethora of tool for managing placement; location; ownership and fail-over; snapshot; checkpoint; multi-object functionality; caching; etc., etc.
 
-![today's complicated reality of software tools for distributed software development]( CorfuDB/resources/corfudb-illustrations/today.png )
+![today's complicated reality of software tools for distributed software development]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/today.png )
 
 At their core, all of these tools need a **log**, in order to order and persist a history of updates to state. They need tools for querying and modifying the state efficiently and conveniently. 
 
 The idea behind Corfu is to simplify distributed software development via in-memory distributed data-structures backed by a shared log.
 
-![simple development using in-memory distributed data-structures backed by a shared log]( CorfuDB/resources/corfudb-illustrations/simpledev.png)
+![simple development using in-memory distributed data-structures backed by a shared log]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/simpledev.png)
 
 Everything in Corfu starts with a powerful, distributed shared log: 
 
-![the Corfu log does all the heavy lifting for distributed software development]( CorfuDB/resources/corfudb-illustrations/commonlog.png)
+![the Corfu log does all the heavy lifting for distributed software development]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/commonlog.png)
 
 * The log is a source of persistence which stores an entire history of data-object versions. 
 * The log itself is replicated for fault tolerance. 
