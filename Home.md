@@ -3,6 +3,7 @@
 > Conventional wisdom has it, that the only way to scale data-services is by partitioning the data and by that give up global consistency and multi-object atomicity. What would you do if given an infrastructure that breaks the seeming trade-off between consistency and scale ?
 
 
+
 Everything in Corfu starts with a commit-log, hence the log picture in our logo: 
 
 * The sequential nature of a commit log drives sequential IO for best performance. 
