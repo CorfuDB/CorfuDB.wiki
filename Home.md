@@ -4,9 +4,9 @@
 
 A developer's view of software consists of data-structures and code to manipulate it:
 
-![developer's view: in-memory data structures and program-logic to amnipulate them]( CorfuDB/resources/corfudb-illustrations/devview.png )
+![developer's view: in-memory data structures and program-logic to manipulate them]( https://github.com/CorfuDB/resources/corfudb-illustrations/devview.png )
 
-However, in today's software stack for distributed software development looks quite different. A developer is faced with data which is spread ("sharded") across large clauster, and a plathora of tool for managing placement; location; ownership and fail-over; snapshot; checkpoint; multi-object functionality; caching; etc., etc.
+However, in today's software stack for distributed software development looks quite different. A developer is faced with data which is spread ("sharded") across large cluster, and a plethora of tool for managing placement; location; ownership and fail-over; snapshot; checkpoint; multi-object functionality; caching; etc., etc.
 
 ![today's complicated reality of software tools for distributed software development]( CorfuDB/resources/corfudb-illustrations/today.png )
 
