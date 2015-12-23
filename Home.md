@@ -2,11 +2,11 @@
 
 > Conventional wisdom has it, that the only way to scale data-services is by partitioning the data and by that give up global consistency and multi-object atomicity. What would you do if given an infrastructure that breaks the seeming trade-off between consistency and scale ?
 
-A developer's view of software consists of data-structures and code to manipulate it:
+The following visual depicts a convenient and familiar view of a software architecture is a program, whose state is maintained in various data-structures and its code manipulates them.  
 
 ![developer's view: in-memory data structures and program-logic to manipulate them]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/devview.png )
 
-However, in today's software stack for distributed software development looks quite different. A developer is faced with data which is spread ("sharded") across large cluster, and a plethora of tool for managing placement; location; ownership and fail-over; snapshot; checkpoint; multi-object functionality; caching; etc., etc.
+Today the state may be very large and require manipulation at very high throughput. Today's software state is large and needs to scale out across large clusters. Distributed software developers are faced with a plethora of tools for managing a variety of ingredients: data-placement; location; ownership and fail-over; snapshot; checkpoint; multi-object functionality; caching; etc., etc.
 
 ![today's complicated reality of software tools for distributed software development]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/today.png )
 
