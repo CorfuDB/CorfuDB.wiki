@@ -6,7 +6,7 @@ The following visual depicts a convenient and familiar view of a software archit
 
 ![developer's view: in-memory data structures and program-logic to manipulate them]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/devview.png )
 
-Today the state may be very large and require manipulation at very high throughput. Today's software state is large and needs to scale out across large clusters. Distributed software developers are faced with a plethora of tools for managing a variety of ingredients: data-placement; location; ownership and fail-over; snapshot; checkpoint; multi-object functionality; caching; etc., etc.
+Today the state may be very large and require manipulation at very high throughput, and many services are built to scale-out across large clusters. Distributed software developers are faced with a plethora of tools for managing a variety of ingredients: data-placement; location; ownership and fail-over; snapshot; checkpoint; multi-object functionality; caching; etc., etc.
 
 ![today's complicated reality of software tools for distributed software development]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/today.png )
 
