@@ -6,6 +6,11 @@ The main package `org.corfudb` has two main parts, service infrastructure and cl
 
 A Corfu service contains a Netty service endpoint. Behind it there are several potential service components: A layout-keeper, a sequencer, and a logging-unit. The service-endpoint multiplexes requests and routes them to the appropriate service component.
 
-Each component implements the `IServer' interface which has one method, `handleMessage()`. There are currently three components implementing IServer: `LayoutServer`, `SequencerServer`, and `LogUnitServer`. 
+Each component implements the `IServer` interface which has one method: `handleMessage()`. There are currently three components implementing IServer: `LayoutServer`, `SequencerServer`, and `LogUnitServer`. 
 
 The IOpath of a Corfu request is as follows: A request is intercepted by `NettyServerRouter`. Inside `NettyServerRouter` there is a map relating Corfu message-types `CorfuMsg.CorfuMSgType` to `IServer` handlers. When a request arrives, the correct handler is invoked by the service. 
+
+When a server is brought up, it has no layout information and no active components. 
+
+* activating service components
+* updating the layout
