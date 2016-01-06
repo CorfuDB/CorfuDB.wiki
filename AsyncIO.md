@@ -1,6 +1,6 @@
 # Netty Asynchronous IO in Corfu 
 
-All the communication between Corfu clients (via the runtime) and the Corfu servers is done through an asynchronous RPC communication layer. The current implementation of the communication layer uses [netty.io](http://netty.io). A useful Netty tutorial can be found in the [See All Hear All](http://seeallhearall.blogspot.com/) blog.
+All the communication between Corfu clients (via the runtime) and the Corfu servers is done through an asynchronous RPC communication layer that uses [netty.io](http://netty.io). 
 
 The components of the communication layer are:
 
@@ -12,19 +12,22 @@ The components of the communication layer are:
 
 ### Server framework
 
-The abstract class `AbstractNettyServer` provides a framework for servers. Specific services extend this class. Each specific service must override the method `processMessage`, which is a handler for incoming requests. It gets an incoming message as input, and the channel it arrives on for context.
+The class `NettyServerRouter` in the `infrastructure` package implements a netty RPC service endpoint. A service can register itself as an RPC handler via `NettyServerRouter.addServer()`. This call adds the calling service and all the messages it handles to a map called `NettyServerRouter.handlerMap`, which associates message types with service handlers.
 
-For example, the `processMessage` of `NettyStreamingSequencerServer` increments the maximal index of the log and returns it:
+When a message arrives, `NettyServerRouter` intercepts it, and selects the appropriate handler based on the message type. It dispatches the handler with three parameter, the incoming message, and the channel it arrives on for context, and a self-reference to the router.
 
-     class NettyStreamingSequencerServer extends AbstractNettyServer {
+In order to register itself as a handler, a service needs to implement the `infrastructure.IServer` interface and override a single method `handleMessage`.
+ 
+For example, the `handleMessage` of `infrastructure.SequencerServer` increments the maximal index of the log and returns it:
 
-       @Override
-       void processMessage(NettyCorfuMsg msg, ChannelHandlerContext ctx)
-       {
-          NettyStreamingServerTokenResponseMsg resp = new NettyStreamingServerTokenResponseMsg(max);
-          sendResponse(resp, msg, ctx); 
-       }
-     }
+    class ServerServer implements IServer {
+
+    @Override
+    public void handleMessage(CorfuMsg msg, ChannelHandlerContext ctx, IServerRouter r) {
+        TokenRequestMsg req = (TokenRequestMsg) msg;
+        r.sendResponse(ctx, msg, new TokenResponseMsg(max));
+        max++;
+    }
 
 There is one additional method which every service must override, `parseConfiguration`. This method is used for initializing a service. It is invoked before everything else, when the service is deployed, and is passed the service-specific parameters (if any). 
 
