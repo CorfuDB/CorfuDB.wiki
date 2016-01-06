@@ -12,7 +12,7 @@ The components of the communication layer are:
 
 ### Server framework
 
-The class `NettyServerRouter` in the `infrastructure` package implements a netty RPC service endpoint. A service can register itself as an RPC handler via `NettyServerRouter.addServer()`. This call adds the calling service and all the messages it handles to a map called `NettyServerRouter.handlerMap`, which associates message types with service handlers.
+The class `CorfuService` in the `infrastructure` package implements a netty RPC service endpoint. A service can register itself as an RPC handler via `NettyServerRouter.addServer()`. This call adds the calling service and all the messages it handles to a map called `NettyServerRouter.handlerMap`, which associates message types with service handlers.
 
 When a message arrives, `NettyServerRouter` intercepts it, and selects the appropriate handler based on the message type. It dispatches the handler with three parameter, the incoming message, and the channel it arrives on for context, and a self-reference to the router.
 
@@ -22,104 +22,18 @@ For example, the `handleMessage` of `infrastructure.SequencerServer` increments 
 
     class ServerServer implements IServer {
 
-    @Override
-    public void handleMessage(CorfuMsg msg, ChannelHandlerContext ctx, IServerRouter r) {
-        TokenRequestMsg req = (TokenRequestMsg) msg;
-        r.sendResponse(ctx, msg, new TokenResponseMsg(max));
-        max++;
-    }
-
-There is one additional method which every service must override, `parseConfiguration`. This method is used for initializing a service. It is invoked before everything else, when the service is deployed, and is passed the service-specific parameters (if any). 
-
-The utility method `sendResponse` is provided by the base abstract `AbstractNettyServer` class for responding to the requester. 
-
-`AbstractNettyServer` is instantiated with an input configuration. The main configuration parameter is a port to listen on. After an AbstractNettyServer is constructed, the method `serve` contains the main service loop, which sets up a worker-thread pool to handle incoming requests in parallel, and dispatch `processMessage` on them.
-
-For example, the following codes sets up a streaming-sequencer server `NettyStreamingSequencerServer` to run a serve-loop that listens on port 9999:
-
-            NettyStreamingSequencerServer ds = new NettyStreamingSequencerServer ();
-            ds.getInstance(new HashMap<String, Object>(){{
-                    put("port", 9999);
-                }});
-            ds.run();  
-
-A full, dummy Netty Corfu server code which actually compiles (but does nothing useful) is pasted below. The easiest way to form a new service is to copy this code and fill in the server logic:
-
-    /**
-     * This class implements a bare Netty Corfu service, which doesn't do much, but is useful as template.
-     */
-    public class NettyDummyServer extends AbstractNettyServer {
-
-      private boolean serverState = false; // server-specific state
-
-      public NettyDummyServer() {
-      }
-
-      /**
-       * this method is invoked at server startup, before it enters the server main loop.
-       * @param configuration bootstrap  parameters
-       */
-      @Override
-      void parseConfiguration(Map<String, Object> configuration) {
-      }
-
-      /**
-       * this method processes incoming service requests.
-       * @param corfuMsg the request message
-       * @param ctx Netty context, used for returning responses
-       */
-      @Override
-      public void processMessage(NettyCorfuMsg corfuMsg, ChannelHandlerContext ctx) {
-
-        switch (corfuMsg.getMsgType())
-        {
-            case DUMMY_REQ:
-                serverState = true;
-                NettyDummyResponseMsg resp = new NettyDummyResponseMsg(true);
-                sendResponse(resp, corfuMsg, ctx);
-                break;
+        @Override
+        public void handleMessage(CorfuMsg msg, ChannelHandlerContext ctx, IServerRouter r) {
+            TokenRequestMsg req = (TokenRequestMsg) msg;
+            r.sendResponse(ctx, msg, new TokenResponseMsg(max));
+            max++;
         }
-      }
-
-      // end of class NettyDummyServer
     }
 
-    /**
-     * class used for the dummy-server response messages. 
-     * A similar class should be defined for dummy-server request messages. 
-     */
-    public class NettyDummyResponseMsg extends NettyCorfuMsg {
+The utility method `sendResponse` is provided by the IServerRouter class for responding to the requester. 
 
-      boolean ack = false;
+`CorfuServer` is instantiated with an input configuration. The main configuration parameter is a port to listen on. After it is constructed, the method `serve` contains the main service loop, which sets up a worker-thread pool to handle incoming requests in parallel, and dispatch `NettyServerRouter.channelRead()` on them.
 
-      public NettyDummyResponseMsg(boolean ack) {
-        this.msgType = NettyCorfuMsg.NettyCorfuMsgType.DUMMY_RES;
-        this.ack = ack;
-      }
-
-      /**
-       * Serialize the message into the given bytebuffer.
-       *
-       * @param buffer The buffer to serialize to.
-       */
-      @Override
-      public void serialize(ByteBuf buffer) {
-        super.serialize(buffer);
-        buffer.writeBoolean(ack);
-      }
-
-      /**
-       * Parse the rest of the message from the buffer. Classes that extend NettyCorfuMsg
-       * should parse their fields in this method.
-       *
-       * @param buffer
-       */
-      @Override
-      public void fromBuffer(ByteBuf buffer) {
-        super.fromBuffer(buffer);
-        ack = buffer.readBoolean();
-      }
-    }
 -----
 
 ### Asynchronous RPC client
