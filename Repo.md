@@ -11,7 +11,7 @@ Each component implements the `IServer` interface and is required to override on
   * `ChannelHandlerContext` is a channel context used by the underlying netty layer
   * `IServerRouter` is a utility interface with a single method `sendResponse`. This method takes three parameters `(ChannelHandlerContext ctx, CorfuMsg inMsg, CorfuMsg outMsg)`. The first is the channel context utilized by the underlying netty layer. The second is the incoming `CorfuMsg`, provided for reference. The response is captured in another messages of type `CorfuMsg`.
 
-See also [[Corfu netty RPC page|asynchIO]] for more details on the Curfo netty-based RPC layer.
+See also [[Corfu netty RPC page|AsynchIO]] for more details on the Curfo netty-based RPC layer.
 
 There are currently three components implementing IServer: `LayoutServer`, `SequencerServer`, and `LogUnitServer`. 
 
