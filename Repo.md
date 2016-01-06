@@ -13,7 +13,7 @@ Each component implements the `IServer` interface and is required to override on
 
 See also [[Corfu netty RPC page|AsyncIO]] for more details on the Curfo netty-based RPC layer.
 
-There are currently three components implementing IServer: `LayoutServer`, `SequencerServer`, and `LogUnitServer`. 
+There are currently three components implementing IServer: `LayoutServer`, `SequencerServer`, and `LogUnitServer`. Additionally, `BaseServer` is implements a trivial ping/pong service.
 
 The IO path of a Corfu request is as follows: A request is intercepted by `NettyServerRouter`. Inside `NettyServerRouter` there is a map `handlerMap` that relates Corfu message-types `CorfuMsg.CorfuMSgType` to `IServer` handlers. When a request arrives, the correct handler is invoked by the service router. 
 
