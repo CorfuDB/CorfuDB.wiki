@@ -15,7 +15,7 @@ See also [[Corfu netty RPC page|AsyncIO]] for more details on the Curfo netty-ba
 
 There are currently three components implementing IServer: `LayoutServer`, `SequencerServer`, and `LogUnitServer`. Additionally, `BaseServer` is implements a trivial ping/pong service.
 
-[[server architecture diagram|server_arch.png]]
+![server architecture]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/server_arch.png )
 
 The server architecture diagram depict the IO path of a Corfu message arriving at a server. The request is intercepted by `NettyServerRouter`. Inside `NettyServerRouter` there is a map `handlerMap` that relates Corfu message-types `CorfuMsg.CorfuMSgType` to `IServer` handlers. When a request arrives, the correct handler is invoked by the service router. The service returns a response via `sendResponse`. 
 
