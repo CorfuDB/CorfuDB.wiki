@@ -11,8 +11,6 @@ When a server is brought up, it has no layout information and no active componen
 * activating service components
 * updating the layout
 
-A Corfu service contains a Netty service endpoint. Behind it there are several service components, such as a layout-keeper, a sequencer, and a logging-unit. The service-endpoint multiplexes requests and routes them to the appropriate service component.
-
 ### IServer interface
 
 Each component implements the `IServer` interface and is required to override only a single method, `handleMessage()`. The method takes three parameters, `(CorfuMsg msg, ChannelHandlerContext ctx, IServerRouter r)`:
