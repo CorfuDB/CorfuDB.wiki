@@ -1,6 +1,6 @@
 ## Corfu Service Components  
 
-The package `org.corfudb.infrastructure` contains the Corfu service components: `LayoutServer`, `SequencerServer`, and `LogUnitServer` and `BaseServer`.
+The package `org.corfudb.infrastructure` contains the Corfu service components: `LayoutServer`, `SequencerServer`, and `LogUnitServer` and `BaseServer`. More details about each component are provided in the following pages: [[Layout server|layoutServer]], [[Sequencer server|sequencerServer]], [[LoggingUnit server|logUnitServer]]. 
 
 ![server architecture]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/components.png )
 
