@@ -1,6 +1,21 @@
 ## Layout server
 
-The layout server serves layouts, which are used by clients to find the Corfu infrastructure.
+The layout server `org.corfudb.infrastructure.LayoutServer` serves layouts, which are used by clients to find the Corfu infrastructure.
+
+### The Layout object
+
+A Corfu layout object `org.corfudb.runtime.view.Layout` indicates all the Corfu components, and the segmentation and striping of the Corfu log entries over Corfu log-units. Each components is represented as a communication endpoint, a string of the form IP:port. 
+
+A layout has three fields: 
+
+1. A list `layoutServers` endpoints representing `LayoutServer` components. The layout servers store replicas of the current Layout. The Corfu client-runtime makes use of this service. It can query any server for the current layout. Additionally, it can drive layout-changes via a Paxos consensus decision over the group of layout servers. 
+
+2. A list `sequencerServers` endpoints representing `SequencerServer` components. This group contains a succession of sequencer servers. The Corfu client-runtime uses sequencer(s) to obtain a hint on the current tail of the log.
+
+3. A list of `layoutSegments`. A Corfu log is partitioned into contiguous segments, e.g., [1..100], [101..200], [201..), where the last segment is active and open-ended. Each segment is striped, and each stripe is replicated over a group of endpoints representing `LogUnitServer` components.
+
+In addition to the Layout representation, a Corfu layout may be stored and recovered using a Json representation. For example, a single endpoint Corfu layout
+ 
 
 ### Bootstrap
 
