@@ -14,7 +14,34 @@ A layout has three fields:
 
 3. A list of `layoutSegments`. A Corfu log is partitioned into contiguous segments, e.g., [1..100], [101..200], [201..), where the last segment is active and open-ended. Each segment is striped, and each stripe is replicated over a group of endpoints representing `LogUnitServer` components.
 
-In addition to the Layout representation, a Corfu layout may be stored and recovered using a Json representation. For example, a single endpoint Corfu layout
+### Representing Layouts as Json objects
+
+In addition to the Layout representation, a Corfu layout may be stored and recovered using a Json representation. For example, a single endpoint Corfu layout may look as follows:
+
+```json
+{
+  "layoutServers": [
+    "localhost:9000"
+  ],
+  "sequencers": [
+    "localhost:9000"
+  ],
+  "segments": [
+    {
+      "replicationMode": "CHAIN_REPLICATION",
+      "start": 0,
+      "end": -1,
+      "logServers": [
+        "localhost:9000"
+      ]
+    }
+  ],
+  "epoch": 0
+}
+```
+
+This means that the infrastructure is currently configured with a single layout server, a single sequencer, and a single replica which is replicated using chain replication.
+
  
 
 ### Bootstrap
