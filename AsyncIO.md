@@ -27,7 +27,7 @@ In Corfu, a server-side router has to implement the IServerRouter interface. It 
 
 In the production, distributed Corfu infrastructure uses `NettyServerRouter` as the RCP server-side router. When a message arrives, `NettyServerRouter` intercepts it, and selects the appropriate handler based on the message type. It dispatches the handler with three parameter, the incoming message, and the channel it arrives on for context, and a self-reference to the router.
 
-There is also a test router `TestServerRouter` (see [[emulation RPC]]).
+There is also a test router `TestServerRouter` (see [[RPC-emulation]]).
 
 ### Server framework: Server-side Endpoint
 
