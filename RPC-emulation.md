@@ -29,4 +29,4 @@ In emulation within a single JVM, the class `TestServerRouter` routes messages t
 
 
 
-The server-side emulation test is used in one abstract class, `AbstractServerTest`. The test server-side components each extends this class. The class instantiates a TestServerRouter with a single server instance (where a server is anything that implements the `IServer` interface). It provides additional methods for handling messages, `getResponseMessages`, which returns a list of all responses from this server, and `getLastMessage`, which returns the last response in the list. 
+The server-side emulation test is used in one abstract class, `AbstractServerTest`. The test server-side components (`LayoutServerTest`, `LogUnitServerTest` and `SequencerServerTest`) each extends this class. The class instantiates a TestServerRouter with a single server instance (where a server is anything that implements the `IServer` interface). It provides additional methods for handling messages, `getResponseMessages`, which returns a list of all responses from this server, and `getLastMessage`, which returns the last response in the list. 
