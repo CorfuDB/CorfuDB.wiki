@@ -14,14 +14,14 @@ The components of the communication layer are:
 
 In Corfu, a server-side router has to implement the IServerRouter interface. It has two roles, one is to route incoming requests to approriate servers. A server is any class that implements the IServer interface. Upon message arrival whose type matches a service, the router invokes handleMessage on the server. The second role of the router is to implement the sendRepsonse method:
 
-                                                     |--------------
-                                                 |--------------   |
-   -----------                               --------------    |   |
-   |         |     invoke handleMessage      |            |    | 3 |
-   | IServer-|   --------------------------> | IServer    |  2 |----
-   | Router  |                               |     1      |    |
-   |         |   <-------------------------- |            |-----
-   -----------      invoke sendResponse      --------------
+                                                       |--------------
+                                                   |--------------   |
+     -----------                               --------------    |   |
+     |         |     invoke handleMessage      |            |    | 3 |
+     | IServer-|   --------------------------> | IServer    |  2 |----
+     | Router  |                               |     1      |    |
+     |         |   <-------------------------- |            |-----
+     -----------      invoke sendResponse      --------------
 
 
 
