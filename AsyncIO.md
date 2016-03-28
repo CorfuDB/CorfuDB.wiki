@@ -10,11 +10,28 @@ The components of the communication layer are:
 
 ------
 
-### Server framework
+### Server framework: Service Router
+
+In Corfu, a server-side router has to implement the IServerRouter interface. It has two roles, one is to route incoming requests to approriate servers. A server is any class that implements the IServer interface. Upon message arrival whose type matches a service, the router invokes handleMessage on the server. The second role of the router is to implement the sendRepsonse method:
+
+                                                     |--------------
+                                                 |--------------   |
+   -----------                               --------------    |   |
+   |         |     invoke handleMessage      |            |    | 3 |
+   | IServer-|   --------------------------> | IServer    |  2 |----
+   | Router  |                               |     1      |    |
+   |         |   <-------------------------- |            |-----
+   -----------      invoke sendResponse      --------------
+
+
+
+In the production, distributed Corfu infrastructure uses `NettyServerRouter` as the RCP server-side router. When a message arrives, `NettyServerRouter` intercepts it, and selects the appropriate handler based on the message type. It dispatches the handler with three parameter, the incoming message, and the channel it arrives on for context, and a self-reference to the router.
+
+There is also a test router `TestServerRouter` (see [emulation RPC]).
+
+### Server framework: Server-side Endpoint
 
 The class `CorfuService` in the `infrastructure` package implements a netty RPC service endpoint. A service can register itself as an RPC handler via `NettyServerRouter.addServer()`. This call adds the calling service and all the messages it handles to a map called `NettyServerRouter.handlerMap`, which associates message types with service handlers.
-
-When a message arrives, `NettyServerRouter` intercepts it, and selects the appropriate handler based on the message type. It dispatches the handler with three parameter, the incoming message, and the channel it arrives on for context, and a self-reference to the router.
 
 In order to register itself as a handler, a service needs to implement the `infrastructure.IServer` interface and override a single method `handleMessage`.
  
