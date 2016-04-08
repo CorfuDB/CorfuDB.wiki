@@ -1,6 +1,22 @@
-The package `org.corfudb.infrastructure` contains the Corfu service components: `LayoutServer`, `SequencerServer`, and `LogUnitServer` and `BaseServer`. 
-
 A Corfu service is deployed in one binary (JVM) that bundles all server-side functionality. In this way, admins simply deploy the entire service wherever a Corfu function needs to run.
+
+     |------------------------------------------------------------|
+     |                                                            |
+     |                                  |----------------------|  |
+     |                   ---------------|  SequencerServer     |  |
+     |                  /               |----------------------|  |
+     |    |---------|  /                                          |
+     |    | Service | /                 |----------------------|  |
+     |----|   Router|-------------------|  LogUnitServer       |  |
+     |    |---------| \                 |----------------------|  |
+     |                 \                                          |
+     |                  \               |----------------------|  |
+     |                   ---------------|  LayoutsServer       |  |
+     |                                  |----------------------|  |
+     |                                                            |
+     |------------------------------------------------------------|
+
+The package `org.corfudb.infrastructure` contains the Corfu service components: `LayoutServer`, `SequencerServer`, and `LogUnitServer` and `BaseServer`. 
 
 
 
@@ -22,5 +38,5 @@ Each component implements the `IServer` interface and is required to override on
   * `ChannelHandlerContext` is a channel context used by the underlying netty layer
   * `IServerRouter` is a utility interface with a single method `sendResponse`. This method takes three parameters `(ChannelHandlerContext ctx, CorfuMsg inMsg, CorfuMsg outMsg)`. The first is the channel context utilized by the underlying netty layer. The second is the incoming `CorfuMsg`, provided for reference. The response is captured in another messages of type `CorfuMsg`.
 
-See also [[Corfu netty RPC page|AsyncIO]] for more details on the Curfo netty-based RPC layer.
+See also [[RPC framework|RPC-framework]] for details on the Corfu netty-based RPC framework.
 
