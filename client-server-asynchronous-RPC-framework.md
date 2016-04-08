@@ -1,12 +1,10 @@
-# Netty Asynchronous IO in Corfu 
+The communication between Corfu client-side runtime and Corfu servers is done through an asynchronous RPC communication framework that uses [netty.io](http://netty.io). 
 
-All the communication between Corfu clients (via the runtime) and the Corfu servers is done through an asynchronous RPC communication layer that uses [netty.io](http://netty.io). 
+The components of the framework are:
 
-The components of the communication layer are:
-
-* Asynchronous server framework
-* Asynchronous client library
-* Messages
+* Asynchronous server
+* Asynchronous client
+* Wire-protocol
 
 ------
 
