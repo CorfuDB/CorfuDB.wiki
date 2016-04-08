@@ -7,7 +7,7 @@ A Corfu service is deployed in one binary (JVM) that bundles all server-side fun
      |                  /               |----------------------|  |
      |    |---------|  /                                          |
      |    | Service | /                 |----------------------|  |
- ---------|   Router|-------------------|  LogUnitServer       |  |
+    ------|   Router|-------------------|  LogUnitServer       |  |
      |    |---------| \                 |----------------------|  |
      |                 \                                          |
      |                  \               |----------------------|  |
