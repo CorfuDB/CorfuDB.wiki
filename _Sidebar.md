@@ -3,8 +3,10 @@ In this wiki:
 * [[(top)|Home]]
 
 * High-level Concepts: 
-  * [[vision]]
+  * [[Vision]]
   * [[Replication]]
+     * [[Chain Replication]]
+     * [[Quorum Replication]]
   * [[Transactions]]
   * Configuration-changes
 
