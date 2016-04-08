@@ -1,16 +1,16 @@
 wiki map:
-[[(top)|]]
+[[(top)|Home]]
 
-	• High-level Concepts: 
-		○ [[vision]]
-		○ [[Replication]]
-		○ [[Transactions]]
-		○ Configuration-changes
+	* High-level Concepts: 
+		* [[vision]]
+		* [[Replication]]
+		* [[Transactions]]
+		* Configuration-changes
 
-	• Software Repo Walk-through
-		○ [[Main-Packages]]
-		○ [[Corfu-Service]]
-		○ [[App-Runtime]]
-		○ [[RPC-Framework]]
+	* Software Repo Walk-through
+		* [[Main-Packages]]
+		* [[Corfu-Service]]
+		* [[App-Runtime]]
+		* [[RPC-Framework]]
 		
-	• White papers
+	* [[White-Papers]]
