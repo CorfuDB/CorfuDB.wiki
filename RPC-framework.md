@@ -11,7 +11,7 @@ The components of the PRC framework are:
 
 ### Service Router
 
-The picture BELOW depicts the IO path of a Corfu message arriving at a Corfu server. The request is intercepted by `NettyServerRouter`. Inside `NettyServerRouter` there is a map `handlerMap` that relates Corfu message-types `CorfuMsg.CorfuMSgType` to the relevant `IServer.handleMessage` handler. Each component implements the `IServer` interface. Each component overrides the handler `handleMessage` to implement service logic. Components use `sendResponse`, which `NettyServerRouter` implements, to return responses.
+The picture below depicts the IO path of a Corfu message arriving at a Corfu server. The request is intercepted by `NettyServerRouter`. Inside `NettyServerRouter` there is a map `handlerMap` that relates Corfu message-types `CorfuMsg.CorfuMSgType` to the relevant `IServer.handleMessage` handler. Each component implements the `IServer` interface. Each component overrides the handler `handleMessage` to implement service logic. Components use `sendResponse`, which `NettyServerRouter` implements, to return responses.
 
                                                        |--------------
                                                    |--------------   |
