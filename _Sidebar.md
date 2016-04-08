@@ -1,6 +1,6 @@
 wiki map:
-* [[Software-walkthrough]]
+* [[Software-Repo-Walk-Through]]
   * [[Corfu-Service]]
-  * [[Client-Runtime]]
-  * [[RPC-framework]]
+  * [[App-Runtime]]
+  * [[RPC-Framework]]
     * [[Asynchrnouse-Service]]
