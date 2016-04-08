@@ -25,9 +25,7 @@ The picture below depicts the IO path of a Corfu message arriving at a Corfu ser
                                                            
 
 
-In the production, distributed Corfu infrastructure uses `NettyServerRouter` as the RCP server-side router. When a message arrives, `NettyServerRouter` intercepts it, and selects the appropriate handler based on the message type. It dispatches the handler with three parameter, the incoming message, and the channel it arrives on for context, and a self-reference to the router.
-
-## Server Endpoint
+### Server Endpoint
 
 The class `CorfuService` in the `infrastructure` package implements a netty RPC service endpoint. A service can register itself as an RPC handler via `NettyServerRouter.addServer()`. This call adds the calling service and all the messages it handles to a map called `NettyServerRouter.handlerMap`, which associates message types with service handlers.
 
@@ -51,7 +49,7 @@ The utility method `sendResponse` is provided by the IServerRouter class for res
 
 -----
 
-### Asynchronous RPC client
+# Client framework
 
 The abstract `AbstractNettyProtocol` provides a framework for client to interact with servers. The framework sets up a thread pool to handle outgoing requests and incoming messages using `NioEventLoopGroup`. 
 
@@ -100,10 +98,11 @@ A complete dummy Netty Corfu client is pasted below for template:
 
 
 ------
+# Wire protocol
 
 ### Messages
 
-Message formats are defined inside the package `org.corfudb.infrastructure.wireprotocol`. 
+Message formats are defined inside the package `org.corfudb.protocols.wireprotocol`. 
 
 The base class for all communication messages is `NettyCorfuMsg`. It contains several fields which are common to all message types:
 
