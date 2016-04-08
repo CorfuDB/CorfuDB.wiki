@@ -1,6 +1,6 @@
 In this wiki:
 
-[[(top)|Home]]
+* [[(top)|Home]]
 
 * High-level Concepts: 
   * [[vision]]
