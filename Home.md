@@ -4,7 +4,7 @@
 
 
 In this wiki:
-wiki map:
+
 [[(top)|Home]]
 
 * High-level Concepts: 
