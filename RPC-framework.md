@@ -11,19 +11,18 @@ The components of the PRC framework are:
 
 ### Service Router
 
-The picture above depicts the IO path of a Corfu message arriving at a Corfu server. The request is intercepted by `NettyServerRouter`. Inside `NettyServerRouter` there is a map `handlerMap` that relates Corfu message-types `CorfuMsg.CorfuMSgType` to the relevant `IServer.handleMessage` handler. Each component implements the `IServer` interface: it overrides the handler `handleMessage`, and uses `sendResponse` to return responses. 
-
-In Corfu, a server-side router has to implement the IServerRouter interface. It has two roles, one is to route incoming requests to approriate servers. A server is any class that implements the IServer interface. Upon message arrival whose type matches a service, the router invokes handleMessage on the server. The second role of the router is to implement the sendRepsonse method:
+The picture BELOW depicts the IO path of a Corfu message arriving at a Corfu server. The request is intercepted by `NettyServerRouter`. Inside `NettyServerRouter` there is a map `handlerMap` that relates Corfu message-types `CorfuMsg.CorfuMSgType` to the relevant `IServer.handleMessage` handler. Each component implements the `IServer` interface. Each component overrides the handler `handleMessage` to implement service logic. Components use `sendResponse`, which `NettyServerRouter` implements, to return responses.
 
                                                        |--------------
                                                    |--------------   |
      -----------                               --------------    |   |
-     |         |     invoke handleMessage      |            |    | 3 |
-     | IServer-|   --------------------------> | IServer    |  2 |----
-     | Router  |                               |     1      |    |
-     |         |   <-------------------------- |            |-----
-     -----------      invoke sendResponse      --------------
-
+     |         |     invoke handleMessage      |            |    |   |
+     | Netty-  |   --------------------------> |            |    |--SequencerServer
+     |  Server-|                               |            |    |
+     |   Router|   <-------------------------- |            |---LogUnitServer
+     |         |                               |            |
+     -----------      invoke sendResponse      ------------LayoutServer
+                                                           
 
 
 In the production, distributed Corfu infrastructure uses `NettyServerRouter` as the RCP server-side router. When a message arrives, `NettyServerRouter` intercepts it, and selects the appropriate handler based on the message type. It dispatches the handler with three parameter, the incoming message, and the channel it arrives on for context, and a self-reference to the router.
