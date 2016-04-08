@@ -7,8 +7,8 @@ The Corfu software contains two main parts, a distributed stateful _infrastructu
     |   v     |         |   v   |         |   v   |         |   v   |
     |runtime  |         |runtime|         |runtime|         |runtime|
     -----------         ---------         ---------         ---------
-        |                  |                 |                 |
-    ----------------------------------------------------------------------------- wire-protocol (over Netty)
+        |                  |                 |                 |       wire-protocol
+    ----------------------------------------------------------------------------- 
             |                              |                           |
       -------------                   -------------              -------------
       | Corfu-    |                   | Corfu-    |              | Corfu-    |
