@@ -4,14 +4,20 @@
 
 
 In this wiki:
+wiki map:
+[[(top)|Home]]
 
-* [[The vision behind Corfu|Vision]]
-* [[A software repository walk-through|Repo]]
-* [[How replication is implemented inside Corfu|Replication]]
-* [[How Netty RPCs are implemented inside Corfu|AsyncIO]]
-* [[How transactions are implemented inside Corfu|Transactions]]
-* [[How Corfu manages its configuration with dynamic changes|Layouts]]
+* High-level Concepts: 
+  * [[vision]]
+  * [[Replication]]
+  * [[Transactions]]
+  * Configuration-changes
 
-Further reading:
-
-* [[White Papers]]
+* Software Repo Walk-through
+  * [[Main Packages]]
+  * [[Corfu Service]]
+  * [[App Runtime]]
+  * [[RPC Framework]]
+		
+* Further reading:
+  * [[White Papers]]
