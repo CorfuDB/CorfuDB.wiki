@@ -1,5 +1,3 @@
-## Layout server
-
 The layout server `org.corfudb.infrastructure.LayoutServer` serves layouts, which are used by clients to find the Corfu infrastructure.
 
 ### The Layout object
