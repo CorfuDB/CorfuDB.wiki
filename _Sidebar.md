@@ -7,10 +7,12 @@ In [[this wiki|Home]]:
      * [[Quorum Replication]]
   * [[Transactions]]
   * [[Configuration Changes]]
+  * [[Trim, Garbage Collection]]
 
 * Software Repo Walk-through
   * [[Main Packages]]
   * [[RPC Framework]]
+    * [[RPC Emulation]]
   * [[Corfu Service]]
     * [[LayoutServer]]
   * [[App Runtime]]
