@@ -12,9 +12,16 @@ In this wiki:
 
 * Software Repo Walk-through
   * [[Main Packages]]
-  * [[Corfu Service]]
-  * [[App Runtime]]
   * [[RPC Framework]]
+  * [[Corfu Service]]
+
+  * [[App Runtime]]
+    * [[Client Endpoints]]
+    * [[Log Algorithms]]
+    * [[Streams, Objects, and SMR]]
+    * [[Transactions]]
+
+  * [[Collections]]
 		
 * Further reading:
   * [[White Papers]]
