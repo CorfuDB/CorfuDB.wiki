@@ -6,7 +6,7 @@ There are several types of algorithms.
 * `protocols.logprotocol` contains utilities for representing updates to application objects as log entries.  
 
 
-## Clients: Protocol Endpoints
+### Clients: Protocol Endpoints
 
 The package `runtime.clients` contains client-side endpoints that interacts directly with corresponding server-side endpoints. Every Corfu service component has a client-side endpoint: For each SequencerServer there is a SequencerClient, for each LogUnitServer a LogUnitClient, and for each LayServer a LayoutClient. A ClientRouter multiplexes/de-multiplexes RPC messages to/from the various endpoints.
 
@@ -24,7 +24,7 @@ Let's say that a deployed Corfu service looks like the following picture.
 
 The first think that any client must do is establish a `CorfuRuntime` object. This object will instantiate a client endpoint for each of the components: LogUnitClient(A-1), LogUnitClient(A-2), LogUnitClient(B-1), LogUnitClient(B-2), LayoutClient(1), LayoutClient(2), and SequencerClient. A map of these endpoints is stored in `CorfuRuntime.nodeRouters`.
 
-## View: Log Algorithms
+### View: Log Algorithms
 
 `runtime.view` contains algorithms that use all the cluster components to implement a distributed, shared global log whose entries is replicated.
 
