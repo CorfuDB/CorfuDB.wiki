@@ -1,23 +1,39 @@
-runtime.client contains the client-side runtime.
+`org.corfudb.runtime.client` contains the client-side runtime. 
 
-The client-side runtime maintains a view which has client-side protocols for interacting directly with server-side endpoints. As shown in the picture below, for every Corfu service component there is a client-side endpoint in the view. The endpoints interact using the asynchronous RPC framework, and there is a Router which multiplexes/de-multiplexes messages.
+# Log View 
 
-a SequencerClient endpoint interacts with a SequencerServer; a LogUnitClient interacts with a single LogUnitServer there is a logUnitClient; and a LayoutClient interacts with a single LayoutServer. NettyRouter multiplexes RPC.
+The runtime maintains a view of the Corfu service that allows raw logging of entries. 
 
-    ---------app----------------------------------|
-    |                                             |
-    -----------------------------------------------
-        |                  |                 |                 |           wire-protocol
+## Client-side components
+
+The package `runtime.clients` contains a client-side endpoint that interacts directly with a corresponding server-side endpoint. Every Corfu service component has a client-side endpoint: For each SequencerServer there is a SequencerClient, for each LogUnitServer a LogUnitClient, and for each LayServer a LayoutClient. A ClientRouter multiplexes/de-multiplexes RPC messages to/from the various endpoints.
+
+Let's say that a deployed Corfu service looks like the following picture. 
+
     ----------------------------------------------------------------------------- 
-            |                              |                           |
-      -------------                   -------------              -------------
-      | LogUnit-  |                   | Corfu-    |              | Corfu-    |
-      |   Server  |                   |   server  |              |   server  |
-      |   A-1
-      -------------                   -------------              -------------
+            |                      |                      |                     | 
+      -------------          -------------          -------------          -------------
+      | LogUnit-  |          | LogUnit-  |          | Layout-   |          | Sequencer-|
+      |   Server  |--|       |   Server  |--|       |   Server  |--|       |  Server   |
+      |   A-1     |  |       |   B-1     |  |       |     1     |  |       -------------
+      -------------  |       -------------  |       -------------  | 
+         |  A-2      |          |  B-2      |          |    2      |
+         |-----------|          |-----------|          |-----------|
 
+The first think that any client must do is establish a `CorfuRuntime` object. This object will instantiate a client endpoint for each of the components: LogUnitClient(A-1), LogUnitClient(A-2), LogUnitClient(B-1), LogUnitClient(B-2), LayoutClient(1), LayoutClient(2), and SequencerClient. A map of these endpoints is stored in `CorfuRuntime.nodeRouters`.
 
-On top of clients there are views. The code is in runtime.view . it includes a layoutView, which imlements the layout protocol over the collection of layout servers. It contains Sequencer view for the sequencer view. ChainReplicationView implements replication over a set of logging units. It belongs to AddressSpaceView which represents the entire log , mapping to replication groups. 
+## Algorithms
+
+On top of the individual client endpoint are algorithms that interact with service components. The code for the algorithms is in `runtime.view`.
+
+`SequencerView` is a log offset reservation algorithm. It interacts only with SequencerServer components. It obtains the next offset(s) in a sequence.
+
+`LayoutView` is a configuration manager. It interacts with the group of LayoutServer components. It obtains an initial layout, and drives configuration changes using a two-phase quorum consensus protocol.
+
+`AbstractReplicationView` implements replication over a set of logging units. There are two algorithms that extend it, `ChainReplicationView` and `QuorumReplicationView`.
+
+`AddressSpaceView` represents the entire log, mapping offsets to replication groups. `AddressSpaceView` is a compound algorithm, which makes use of other views, and implements a log. It reserves sequence offsets through SequencerView. It writes to the log by mapping an offset to a set of LogUnitServers, and replicating over the set via a ReplicationView algorithm.
+
 
 A look at how the log is STORED on a cluster of logging units, and how the runtime representation of it using views:LogUnitClients objects per LU endpoint, ChainReplicationView per replica-set, and AddressSpaceView represents the entire cluster.
 
