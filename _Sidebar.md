@@ -12,6 +12,7 @@ In [[this wiki|Home]]:
   * [[Main Packages]]
   * [[RPC Framework]]
   * [[Corfu Service]]
+    * [[LayoutServer]]
   * [[App Runtime]]
     * [[Client Endpoints]]
     * [[Log Algorithms]]
