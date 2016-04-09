@@ -4,7 +4,22 @@ The client-side runtime contains algorithms that use server components in order 
 
 `LayoutView` is a configuration manager. It interacts with the group of LayoutServer components. It obtains an initial layout, and drives configuration changes using a two-phase quorum consensus protocol.
 
-`AbstractReplicationView` implements replication over a set of logging units. There are two instances that extend it, `ChainReplicationView` and `QuorumReplicationView`, each implementing a different replication regime. Replication is carried over LogUnitClient endpoints. For example, in the picture above, if the runtime writes an entry which is mapped to logging-units A-1, A-2, then the ReplicationView will use LogUnitClient(A-1) and LogUnitClient(A-2) for writing.
+`AbstractReplicationView` implements replication over a set of logging units. There are two instances that extend it, `ChainReplicationView` and `QuorumReplicationView`, each implementing a different replication regime. Replication is carried over LogUnitClient endpoints. 
+
+For example, say that a deployed Corfu service looks like the following picture. 
+
+    ----------------------------------------------------------------------------- 
+            |                      |                      |                     | 
+      -------------          -------------          -------------          -------------
+      | LogUnit-  |          | LogUnit-  |          | Layout-   |          | Sequencer-|
+      |   Server  |--|       |   Server  |--|       |   Server  |--|       |  Server   |
+      |   A-1     |  |       |   B-1     |  |       |     1     |  |       -------------
+      -------------  |       -------------  |       -------------  | 
+         |  A-2      |          |  B-2      |          |    2      |
+         |-----------|          |-----------|          |-----------|
+
+
+The runtime has the following views corresponding to this deployment:
 
      |----------------------------------------------------------------------------------|
      |  |-----------------|  |----------------|  |----------------|  |---------------|  |
