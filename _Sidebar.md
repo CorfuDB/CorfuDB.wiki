@@ -17,7 +17,7 @@ In [[this wiki|Home]]:
     * [[LayoutServer]]
   * [[App Runtime]]
     * [[Client Endpoints]]
-    * [[Log Algorithms]]
+    * [[Basic Log Algorithms]]
     * [[Streams, Objects, and SMR]]
     * [[Transactions]]
   * [[Collections]]
