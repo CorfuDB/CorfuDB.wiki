@@ -1,6 +1,4 @@
-In this wiki:
-
-* [[(top)|Home]]
+In this [[wiki|Home]]:
 
 * High-level Concepts: 
   * [[Vision]]
@@ -14,13 +12,11 @@ In this wiki:
   * [[Main Packages]]
   * [[RPC Framework]]
   * [[Corfu Service]]
-
   * [[App Runtime]]
     * [[Client Endpoints]]
     * [[Log Algorithms]]
     * [[Streams, Objects, and SMR]]
     * [[Transactions]]
-
   * [[Collections]]
 
 * Writing a hello-world test
