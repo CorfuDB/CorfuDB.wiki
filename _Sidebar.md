@@ -22,6 +22,9 @@ In this wiki:
     * [[Transactions]]
 
   * [[Collections]]
+
+* Writing a hello-world test
+* Writing a hello-world app
 		
 * Further reading:
   * [[White Papers]]
