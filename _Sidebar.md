@@ -6,7 +6,7 @@ In [[this wiki|Home]]:
      * [[Chain Replication]]
      * [[Quorum Replication]]
   * [[Transactions]]
-  * Configuration-changes
+  * [[Configuration Changes]]
 
 * Software Repo Walk-through
   * [[Main Packages]]
