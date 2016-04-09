@@ -1,5 +1,3 @@
-## Reconfiguration
-
 The Corfu configuration in maintained by agreement among all the components. An admin needs to pick an initial configuration layout and install it. The API method `ViewJanitor::install()` installs an initial configuration. `install()` picks a unique deployment ID and informs all the components of the initial layout about the ID and the layout.
 
 Every node will persist the information about the configuration, including the follows:
