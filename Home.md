@@ -6,4 +6,4 @@
 
 ***
 
-(Use the navigation bar to the right to get to various materials covered in this wiki.)
+This wiki describes the vision behind Corfu, its internal architecture, and a detailed code walk through. It includes brief programming tutorials. Use the navigation bar to the right to get to various materials it covers.
