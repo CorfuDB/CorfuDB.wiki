@@ -10,17 +10,17 @@ The client-side runtime contains algorithms that use server components in order 
      |  |-----------------|  |----------------|  |----------------|  |---------------|  |
      |  |  -------------  |  | -------------  |  | -------------  |  | ------------- |  |
      |  |  | LogUnit-  |  |  | | LogUnit-  |  |  | | Layout-   |  |  | | Sequencer-| |  |
-     |  |  |   Client  |  |  | |   Client  |  |  | |   Cleint  |  |  | |  Client   | |  |
+     |  |  |   Client  |  |  | |   Client  |  |  | |   Client  |  |  | |  Client   | |  |
      |  |  |   A-1     |  |  | |   B-1     |  |  | |     1     |  |  | ------------- |  |
      |  |  -------------  |  | -------------  |  | -------------  |  |               |  |
      |  |                 |  |                |  |                |  |               |  |    
      |  |  -------------  |  | -------------  |  | -------------  |  | SequencerView |  |
      |  |  | LogUnit-  |  |  | | LogUnit-  |  |  | | Layout-   |  |  |---------------|  | 
-     |  |  |   Client  |  |  | |   Client  |  |  | |   Cleint  |  |                     | 
+     |  |  |   Client  |  |  | |   Client  |  |  | |   Client  |  |                     | 
      |  |  |   A-2     |  |  | |   B-2     |  |  | |     2     |  |                     |
      |  |  -------------  |  | -------------  |  | -------------  |                     |
      |  |                 |  |                |  |                |                     |
-     |  | ReplicationView |  | ReplicationView|  | LayoutsView    |                     |
+     |  | ReplicationView |  | ReplicationView|  | LayoutView     |                     |
      |  |-----------------|  |----------------|  |----------------|                     |
      |                                                                                  |
      |                                                          AddressSpaceView        |
