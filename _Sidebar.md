@@ -1,4 +1,4 @@
-In this [[wiki|Home]]:
+In [[this wiki|Home]]:
 
 * High-level Concepts: 
   * [[Vision]]
