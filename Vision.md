@@ -1,9 +1,11 @@
+![today's complicated reality of software tools for distributed software development]( https://github.com/CorfuDB/CorfuDB
+/blob/master/resources/corfudb-illustrations/today.png )
+
 Corfu is a distributed platform designed around the abstraction of a shared log. Corfu objects are in-memory, highly available data structures providing
 linearizable read/write operations and strictly serializable transactions. CorfuDB is based on peer-reviewed research; See [[White Papers]]. 
 
-Corfu addresses a strong deficiency in today's distributed software arena. Services require to store and manipulate very large state and process data at extremely high throughput, and many services are built to scale-out across large clusters. Unfortunately, distributed software developers are faced with a plethora of tools for managing a variety of ingredients: data-placement; location; ownership and fail-over; snapshot; checkpoint; multi-object functionality; caching; etc., etc.
+Corfu addresses a strong deficiency in today's distributed software arena. Services require to store and manipulate very large state and process data at extremely high throughput, and many services are built to scale-out across large clusters. Unfortunately, distributed software developers are faced with a plethora of tools for managing a variety of ingredients: data-placement; location; ownership and fail-over; consistent snapshot; checkpoint and recovery; multi-object functionality; and distributed caching.
 
-![today's complicated reality of software tools for distributed software development]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/today.png )
 
 At their core, all of these tools need a **log**, in order to order and persist a history of updates to state. They need tools for querying and modifying the state efficiently and conveniently. 
 
