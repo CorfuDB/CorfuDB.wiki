@@ -50,9 +50,9 @@ Because the log itself is so powerful that it can accommodate millions of update
                  _______________________________
                  |     application   data      |
                  -------------------------------
-                     |                   ^ stream-selected,
-       stream-labeled|                   | lazy sync
-             update  |                   | 
-                     v                   |                       log of updates
+                      |                   ^ stream-selected,
+        stream-labeled|                   | lazy sync
+              update  |                   | 
+                      v                   |                       log of updates
             ===========================================================>
 
