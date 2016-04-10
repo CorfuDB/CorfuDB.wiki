@@ -35,15 +35,12 @@ Everything in Corfu starts with a powerful, distributed shared log:
 
 The Corfu log is based on a novel Paxos variant which distributes updates across a cluster using a novel paradigm that separates sequencing from IO. It enables logging over large clusters, pooling together the storage capacities and parallel network bandwidth of the entire cluster. 
 
-                 _______________________________
-                 |     application   data      |
-                 -------------------------------
-                     |                   ^
-     labeled-updates |                   | selective, lazy sync
-                     |                   | 
-                     v                   |                       log of updates
+                                                                 log of updates
             ===========================================================>
-
+            |    |    |    |    |    |    |    |    |    |    |    |
+            |   [_]  [_]  [_]  [_]  [_]  [_]  [_]  [_]  [_]  [_]  [_]
+            |                                                    physical logging-units
+       [sequencer]
 
 Atop Corfu, a client-side library implements advanced data-services:
   * basic resilient objects backed by a log
@@ -53,5 +50,12 @@ Atop Corfu, a client-side library implements advanced data-services:
 
 The services selectively stream updates to/from from the high-throughput log and support millions of fine-grained streams over the shared log.
 
-                                                                 log of updates
+                 _______________________________
+                 |     application   data      |
+                 -------------------------------
+                     |                   ^
+     labeled-updates |                   | selective, lazy sync
+                     |                   | 
+                     v                   |                       log of updates
             ===========================================================>
+
