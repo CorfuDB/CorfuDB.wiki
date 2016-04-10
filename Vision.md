@@ -1,7 +1,4 @@
-aaa 
-
-![today's complicated reality of software tools for distributed software development]( https://github.com/CorfuDB/CorfuDB
-/blob/master/resources/corfudb-illustrations/today.png )
+[[https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/today.png
 
 Corfu is a distributed platform designed around the abstraction of a shared log. Corfu objects are in-memory, highly available data structures providing
 linearizable read/write operations and strictly serializable transactions. CorfuDB is based on peer-reviewed research; See [[White Papers]]. 
