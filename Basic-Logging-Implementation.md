@@ -1,23 +1,23 @@
 The client-side runtime implements a distributed, shared global log. 
 The code for all of these algorithms is in package `runtime.view`.
 
-=== Striping and Replication
+=== Striping and Replication ===
 The log is striped over a cluster of logging-units, each running on a node that has a LogUnitServer. Each log offset is mapped to a replicated group of logging-units for fault tolerance. 
 The mapping scheme that stripes the log over logging-units and the replication scheme are maintained by a layout-service. This is a highly-available service, running on a group of nodes that each has a LayoutServer.
 
-=== Appending
+=== Appending ===
 Appending an entry to the log is done in two steps. The first step reserves an offset in the log by contacting a node that has a SequencerServer. The second step writes content directly to the logging-units mapped to the offset. 
 
-=== Reading
+=== Reading ===
 Reading an offset is done in one step, directly delivering content from logging-units mapped to the offset. The details of the writing and reading algorithm depend on the replication scheme. 
 
-=== Sequencer view
+=== Sequencer view ===
 `SequencerView` implements the offset reservation algorithm. It contains the SequencerClient endpoints, and interacts with SequencerServer component(s). It main function is to obtain the next offset(s) in the log.
 
-=== Layout view
+=== Layout view ===
 `LayoutView` is a configuration manager. It interacts with the group of LayoutServer components. It obtains an initial layout, and drives configuration changes using a two-phase quorum consensus protocol.
 
-=== Replication view
+=== Replication view ===
 `AbstractReplicationView` implements replication over a set of logging units. There are two instances that extend it, `ChainReplicationView` and `QuorumReplicationView`, each implementing a different replication regime. Each replication view contains a group of LogUnitClient endpoints. 
 
 For example, say that a deployed Corfu service looks like the following picture. 
@@ -55,6 +55,6 @@ The runtime has the following views corresponding to this deployment:
      |                                                          AddressSpaceView        |
      |----------------------------------------------------------------------------------|
 
-=== AddressSpace view
+=== AddressSpace view ===
 `AddressSpaceView` represents the entire log. This is a compound view, which makes use of the other views and implements a log. It reserves sequence offsets through SequencerView. It discovers how to map offsets to replica sets of logging-units using LayoutView. It writes to the log by mapping an offset to a set of LogUnitServers, and replicating over the set via a ReplicationView algorithm. 
 
