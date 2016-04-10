@@ -1,8 +1,7 @@
-The following visual depicts a convenient and familiar view of a software architecture is a program, whose state is maintained in various data-structures and its code manipulates them.  
+Corfu is a distributed platform designed around the abstraction of a shared log. Corfu objects are in-memory, highly available data structures providing
+linearizable read/write operations and strictly serializable transactions. CorfuDB is based on peer-reviewed research; See [[White Papers]]. 
 
-![developer's view: in-memory data structures and program-logic to manipulate them]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/devview.png )
-
-Today the state may be very large and require manipulation at very high throughput, and many services are built to scale-out across large clusters. Distributed software developers are faced with a plethora of tools for managing a variety of ingredients: data-placement; location; ownership and fail-over; snapshot; checkpoint; multi-object functionality; caching; etc., etc.
+Corfu addresses a strong deficiency in today's distributed software arena. Services require to store and manipulate very large state and process data at extremely high throughput, and many services are built to scale-out across large clusters. Unfortunately, distributed software developers are faced with a plethora of tools for managing a variety of ingredients: data-placement; location; ownership and fail-over; snapshot; checkpoint; multi-object functionality; caching; etc., etc.
 
 ![today's complicated reality of software tools for distributed software development]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/today.png )
 
@@ -10,11 +9,23 @@ At their core, all of these tools need a **log**, in order to order and persist 
 
 The idea behind Corfu is to simplify distributed software development via in-memory distributed data-structures backed by a shared log.
 
-![simple development using in-memory distributed data-structures backed by a shared log]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/simpledev.png)
+                 _______________________________
+                 |     application   data      |
+                 |                             |
+                 |  []---[]---[]               |
+                 |   \   /     \               |
+                 |   [] []     []---[]--[]     |
+                 |    \ /                      |
+                 |     []                      |
+                 -------------------------------
+                     |                   ^
+              update |                   |
+                     |                   | sync
+                     v                   |                       log of updates
+            ===========================================================>
+
 
 Everything in Corfu starts with a powerful, distributed shared log: 
-
-![the Corfu log does all the heavy lifting for distributed software development]( https://github.com/CorfuDB/CorfuDB/blob/master/resources/corfudb-illustrations/commonlog.png)
 
 * The log is a source of persistence which stores an entire history of data-object versions. 
 * The log itself is replicated for fault tolerance. 
@@ -22,4 +33,25 @@ Everything in Corfu starts with a powerful, distributed shared log:
 * It facilitates fail-over with a stand-by copy and provides high availability.
 * It allows a distributed service to dynamically grow and shrink and provides elasticity.
 
-The Corfu log is based on a novel Paxos variant which separates control from IO and enables driving millions of transactions per second across a wide cluster. For technical details, see out published papers.
+The Corfu log is based on a novel Paxos variant which distributes updates across a cluster using a novel paradigm that separates sequencing from IO. It enables logging over large clusters, pooling together the storage capacities and parallel network bandwidth of the entire cluster. 
+
+                 _______________________________
+                 |     application   data      |
+                 -------------------------------
+                     |                   ^
+     labeled-updates |                   | selective, lazy sync
+                     |                   | 
+                     v                   |                       log of updates
+            ===========================================================>
+
+
+Atop Corfu, a client-side library implements advanced data-services:
+  * basic resilient objects backed by a log
+  * state-machine-replication of objects with strong linearizability guarantees
+  * multi-operations/multi-object serializable transactions
+  * automatic rendering of Java objects as log-based Corfu objects, providing high concurrency with minimal conflicts 
+
+The services selectively stream updates to/from from the high-throughput log and support millions of fine-grained streams over the shared log.
+
+                                                                 log of updates
+            ===========================================================>
