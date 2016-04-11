@@ -18,7 +18,9 @@ In [[this wiki|Home]]:
   * [[App Runtime]]
     * [[Client Endpoints]]
     * [[The Basic Log]]
-    * [[Streams, Objects, and SMR]]
+    * [[Streams]]
+    * [[Replicated Objects]]
+    * [[SMR]]
     * [[Transactions]]
   * [[Collections]]
 
