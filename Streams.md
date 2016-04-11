@@ -9,7 +9,7 @@ Stream write works in two steps, similarly to normal log-append, but adding stre
 
         example: stream reservations 
         
-        // S is the SequencerView current front-end in the CorfuRuntime runtime 
+        // S is the current SequencerView front-end in the CorfuRuntime runtime 
         // sid1, sid2, sid3 are distinct stream-IDs
         
         S.nextToken(sid1, 1) : return next token 1, empty back list
