@@ -19,7 +19,7 @@ Stream write works in two steps, similarly to normal log-append, but adding stre
       S.nextToken(sid3, 1) : return next token 5, empty back list
       S.nextToken(sid2, 1) : return next token 6, back list (2)
 
-2. The second steps writes content into the log at the reserved offset. Similar to basic log append (see [[Basic Log]]), the runtime writes directly to logging-units using a replication front-end. (See also [[Replication]]). 
+2. The second steps writes content into the log at the reserved offset. Similar to basic log append (see [[The Basic Log]]), the runtime writes directly to logging-units using a replication front-end. (See also [[Replication]]). 
 
 Different from basic log append, writing to a stream tags the entry with the stream-ID. It also includes a list of recent log offsets that contain entries with the same stream-ID. This is the list that was obtained from the sequencer in the first step. 
 
