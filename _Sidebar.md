@@ -24,8 +24,8 @@ In [[this wiki|Home]]:
     * [[Transactions]]
   * [[Collections]]
 
-* [[Writing a hello-world test]]
 * [[Writing a hello-world app]]
+* [[Writing a hello-world test]]
 		
 * Further reading:
   * [[White Papers]]
