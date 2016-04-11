@@ -1,1 +1,1 @@
-Writing your first Corfu program is one step away, simply follow the tutorial example in [CorfuDB-Hello tutorial](https://github.com/CorfuDB/CorfuDB-HelloWorld).
+Writing your first Corfu program is one step away, simply follow the tutorial example in [CorfuDB-HelloWorld tutorial](https://github.com/CorfuDB/CorfuDB-HelloWorld).
