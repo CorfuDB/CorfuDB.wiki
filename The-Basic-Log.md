@@ -40,7 +40,7 @@ The runtime has the following views corresponding to this deployment:
 ### Striping and Replication
 Generally, the log is striped over a cluster of logging-units, each running on a node that has a LogUnitServer. Each log offset is mapped to a replicated group of logging-units for fault tolerance. 
 
-### Layout view: 
+### Layout view 
 The mapping scheme that stripes the log over logging-units and the replication scheme are maintained by a layout-service. This is a highly-available service, running on a group of nodes that each has a LayoutServer.
 Inside the runtime, `LayoutView` has a group of LayoutClient endpoints that interact with LayoutServers. LayoutView obtains an initial layout. When a client wants to change the layout, LayoutView drives the configuration changes using a two-phase quorum consensus protocol. See [[Configuration Changes]] for more details about the protocol
 
