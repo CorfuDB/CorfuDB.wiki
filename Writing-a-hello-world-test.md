@@ -1,0 +1,1 @@
+The tutorial example in ![](https://github.com/CorfuDB/CorfuDB-HelloWorld) links with the Corfu test framework. It contains example unit-tests, which demonstrate how to develop unit-tests for Corfu applications. These tests use the Corfu emulation framework ([[RPC Emulation]]), hence they are deployed within a single JVM. 
