@@ -14,7 +14,7 @@ In [[this wiki|Home]]:
   * [[RPC Framework]]
     * [[RPC Emulation]]
   * [[Corfu Service]]
-    * [[LayoutServer]]
+    * [[Layout Service]]
   * [[App Runtime]]
     * [[Client Endpoints]]
     * [[The Basic Log]]
