@@ -1,0 +1,1 @@
+Writing your first Corfu program is one step away, simply follow the tutorial example in ![](https://github.com/CorfuDB/CorfuDB-Hello).
