@@ -1,5 +1,3 @@
-# AAA: Authentication, Authorization, and Accounting
-
 For a brief summary of AAA, see the latter half of this topic.
 
 Right now, anyone that can open a TCP connection to a Corfu server can
