@@ -63,7 +63,7 @@ See also: [Dropbox's data integrity checking process: "Pocket watch: Verifying e
 [dropbox]: https://blogs.dropbox.com/tech/2016/07/pocket-watch/
 [machi]: https://github.com/basho/machi
 
-** Scott's argument, #1 of many
+## Scott's argument, #1 of many
 
 Consider the phenomenon of "lost writes".  This type of error does
 happen, even with modern hardware.  They can be caused by:
@@ -99,7 +99,7 @@ Bugs at the OS level (file system, virtual memory, etc.) are not
 considered at all, though real bugs in all OS levels do exist (see
 also below).
 
-** END­TO­END ARGUMENTS IN SYSTEM DESIGN, 1984
+## END­TO­END ARGUMENTS IN SYSTEM DESIGN, 1984
 
 http://www.ece.ucdavis.edu/~chuah/classes/eec273/eec273-w12/refs/SRC84-e2e.pdf
 
@@ -122,7 +122,7 @@ defective gateway. Some of these source files were corrupted by byte
 exchanges, and their owners were forced to the ultimate end­to­end
 error check: manual comparison with and correction from old listings.
 
-** IBM GPFS: end-to-end checksum
+## IBM GPFS: end-to-end checksum
 
 http://www.ibm.com/support/knowledgecenter/SSFKCN_4.1.0/com.ibm.cluster.gpfs.v4r1.gpfs200.doc/bl1adv_introe2echecksum.htm
 
@@ -137,24 +137,24 @@ implements an end-to-end checksum that can detect silent data
 corruption caused by either disks or other system components that
 transport or manipulate the data."
 
-** Lustre file system also has end-to-end checksums
+## Lustre file system also has end-to-end checksums
 
 http://wiki.lustre.org/images/6/6f/SC09-ZFS-End-to-End-Integrity.pdf
 
 Slide 11: "Detects data corruption over network"
 
-** Lucene adds checksums to index files
+## Lucene adds checksums to index files
 
 https://issues.apache.org/jira/browse/LUCENE-2446
 
 Though not end-to-end like GPFS and Lustre, the Lucene recognized that
 hardware-induced corruption of index files was a serious problem.
 
-** How both TCP and Ethernet checksums fail
+## How both TCP and Ethernet checksums fail
 
 http://www.evanjones.ca/tcp-and-ethernet-checksums-fail.html
 
-** IETF RFC draft for NFS: End-to-end Data Integrity Feature For NFSv4
+## IETF RFC draft for NFS: End-to-end Data Integrity Feature For NFSv4
 
 https://tools.ietf.org/html/draft-cel-nfsv4-end2end-data-protection-00
 
@@ -166,14 +166,14 @@ incorrect data.  The data is incorrect, but the accompanying parity
 matches it.  The write operation completes without reporting an error,
 and upper layers discard the original copy of the data."
 
-** An Analysis of Data Corruption in the Storage Stack
+## An Analysis of Data Corruption in the Storage Stack
 
 https://www.usenix.org/legacy/event/fast08/tech/full_papers/bairavasundaram/bairavasundaram.pdf
 
 Section 6.1.2 & 6.1.3: corruption due to disk controller bugs & cache
 controller flush bugs, respectively
 
-** DRAM Errors in the Wild: A Large-Scale Field Study
+## DRAM Errors in the Wild: A Large-Scale Field Study
 
 https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/35162.pdf
 
@@ -192,7 +192,7 @@ effect on error behavior in the field, when taking all other factors
 into account. Finally, unlike commonly feared, we don’t observe any
 indication that newer generations of DIMMs have worse error behavior."
 
-** CHARACTERISTICS, IMPACT, AND TOLERANCE OF PARTIAL DISK FAILURES
+## CHARACTERISTICS, IMPACT, AND TOLERANCE OF PARTIAL DISK FAILURES
 
 http://pages.cs.wisc.edu/~laksh/research/Bairavasundaram-PhDThesis.pdf
 
@@ -241,7 +241,7 @@ corruption. Recent research has identified various bugs various file
 system components including the journaling infrastructure, file-system
 mount code, and in failure-handling code [104, 148, 149, 150]."
 
-** Understanding Real World Data Corruptions in Cloud Systems
+## Understanding Real World Data Corruptions in Cloud Systems
 
 http://dance.csc.ncsu.edu/papers/ic2e2015.pdf
 
@@ -273,7 +273,7 @@ HDFS. Similarly, HADOOP-5326 describes how data compression causes
 corruption in the intermediate stage of a MapReduce task. This results
 in a corrupted output file being stored in HDFS.
 
-** Erasure Coding in Windows Azure Storage
+## Erasure Coding in Windows Azure Storage
 
 https://www.usenix.org/system/files/conference/atc12/atc12-final181_0.pdf
 
@@ -326,7 +326,7 @@ process, the erasure coding oper- ation is aborted, leaving the full
 extent copies intact, and the SM schedules erasure coding again on
 another EN later."
 
-** Shouting in datacenters
+## Shouting in datacenters
 
 https://www.youtube.com/watch?v=tDacjrSCeq4
 
