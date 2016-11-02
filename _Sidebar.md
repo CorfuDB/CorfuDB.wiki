@@ -1,5 +1,8 @@
 In [[this wiki|Home]]:
 
+* Tutorials:
+  [[How to use CorfuDB from another package]] 
+
 * High-level Concepts: 
   * [[Vision]]
   * [[Replication]]
