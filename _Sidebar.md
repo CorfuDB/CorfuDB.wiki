@@ -2,6 +2,7 @@ In [[this wiki|Home]]:
 
 * Tutorials:
   * [[How to use CorfuDB from another package]] 
+  * [[Writing a First CorfuDB Application]]
 
 * High-level Concepts: 
   * [[Vision]]
