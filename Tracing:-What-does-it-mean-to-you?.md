@@ -51,6 +51,7 @@ Let the buyer beware.
 
 In no particular order, with zero investigation done yet.
 
+* [OpenTracing.io][opentracing] "vendor-neutral open standard for distributed tracing"
 * [Zipkin][zipkin] from Twitter
 * [HTrace][htrace] from Cloudera
 * [Pivot Tracing][pivot] from Brown University
@@ -61,3 +62,4 @@ In no particular order, with zero investigation done yet.
 [zipkin]: http://github.com/twitter/zipkin
 [pivot]: http://pivottracing.io
 [x-trace]: http://www.x-trace.net/wiki/doku.php
+[opentracing]: http://opentracing.io
