@@ -20,4 +20,6 @@ One of the first things you might want to do is use CorfuDB as a package from an
         </dependency>
     </dependencies>
 
+Note: You might need to make sure that your IDE (Eclipse/IntelliJ) (re-)imports maven packages, in order for it to discover the CorfuDB dependency.
+
 For an example application using CorfuDB as a remote package, see [CorfuDB-HelloWorld package](https://github.com/CorfuDB/CorfuDB-HelloWorld)
