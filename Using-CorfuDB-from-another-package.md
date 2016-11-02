@@ -1,4 +1,4 @@
-One of the first things you might want to do is use CorfuDB as a package from another package. To do this, in another package, you need to edit the maven pom file and add the follows:
+One of the first things you might want to do is use CorfuDB as a package from another package. Luckily, the CorfuDB github repo serves as maven package repo on CorfuDB. To refer to the Corfu jar, add the following to pom.xml in your other package:
 
         <repositories>
         <repository>
@@ -20,3 +20,4 @@ One of the first things you might want to do is use CorfuDB as a package from an
         </dependency>
     </dependencies>
 
+For an example application using CorfuDB as a remote package, see [CorfuDB-HelloWorld package](https://github.com/CorfuDB/CorfuDB-HelloWorld)
