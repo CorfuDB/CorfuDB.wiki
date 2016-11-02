@@ -9,4 +9,4 @@ First, the application needs to instantiate a CorfuRuntime, which is a Java obje
         return corfuRuntime;
     }
 
-The configuration string has format "hostname:port".
+The configuration string has format "hostname:port", for example, "localhost:9090".
