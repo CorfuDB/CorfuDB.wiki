@@ -11,9 +11,9 @@ First, the application needs to instantiate a CorfuRuntime, which is a Java obje
 
 The configuration string has format "hostname:port", for example, "localhost:9090".
 
-Obviously, this application is not doing much yet, but you can run it already invoke `getRuntimeAndConnect` to test if you can connect to an existing, deplyed Corfu service. You will need to point it to a host and port which is running the service. (See [CorfuDB main page](https://github.com/CorfuDB/CorfuDB) for instructions on how to deploy Corfu.
+Obviously, this application is not doing much yet, but you can already invoke `getRuntimeAndConnect` to test if you can connect to a deployed Corfu service. You will need to point it to a host and port which is running the service. (See [CorfuDB main page](https://github.com/CorfuDB/CorfuDB) for instructions on how to deploy Corfu.
 
-Next, we will illustrate how to declare a Java object backed by a Corfu Stream. We will begin with Corfu commodity object types which are implemented in the Corfu repo already, under `org.corfudb.runtime.collections`. An application instatiates an object from the collection by specifying a class type and associating it with a new stream: 
+Next, we will illustrate how to declare a Java object backed by a Corfu Stream. Corfu commodity object types which are implemented in the Corfu repo already, under `org.corfudb.runtime.collections`. An application instantiates an object from the collection by specifying a class type and associating it with a new stream: 
 
             Map<String,Integer> map = runtime.getObjectsView()
                 .build()
@@ -21,9 +21,11 @@ Next, we will illustrate how to declare a Java object backed by a Corfu Stream. 
                 .setType(SMRMap.class)
                 .open();
 
-The magic has aleady happened! The application `map` view is an in-memory view of a shared map backed by the Corfu platform. The application can perform `put` and `get` on this map from different instances, crash and restart, and the map will remain persistent and consistent:
+The magic has aleady happened! `map`is an in-memory view of a shared map, backed by the Corfu log. The application can perform `put` and `get` on this map from different application instances, crash and restart applications, and so on. The map will persist and be consistent across all applications.
 
-            Integer previous = map.get("a");
+For example, try the following code repeatedly in a sequence, in between run/exit, from multiple instances, and see the different interleaving of values that result:
+
+        Integer previous = map.get("a");
         if (previous == null) {
             System.out.println("This is the first time we were run!");
             map.put("a", 1);
@@ -33,7 +35,10 @@ The magic has aleady happened! The application `map` view is an in-memory view o
             System.out.println("This is the " + previous + " time we were run!");
         }
 
-The example above showed how to instantiate a shared Corfu map. Any object types may be stored inside a map. For a tutorial on what happens to objects stored inside a map, see [Objects within Corfu-Objects](Objects with Corfu Objects)
+
+***
+
+The example above showed how to instantiate a shared Corfu map. Any object type may be stored inside a map. For a tutorial on what happens to objects stored inside a map, see [Objects within Corfu-Objects](Objects within Corfu Objects).
 
 For a tutorial on existing Corfu object types in the `org.corfudb.runtime.collections`, see [Corfu collections](https://github.com/CorfuDB/CorfuDB/wiki/Corfu-Collections).
 
