@@ -3,7 +3,7 @@ In [[this wiki|Home]]:
 * Tutorials:
   * [[How to use CorfuDB from another package]] 
   * [[Writing a first Corfu application]]
-  * [[Objects within Corfu Objects]]
+  * [[On Objects within Corfu-Objects]]
 
 * High-level Concepts: 
   * [[Vision]]
