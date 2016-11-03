@@ -1,9 +1,9 @@
 In [[this wiki|Home]]:
 
 * Tutorials:
-  * [[How to use CorfuDB from another package]] 
+  * [[Using Corfu from another package]] 
   * [[First Corfu Program]]
-  * [[On Objects within Corfu-Objects]]
+  * [[Objects within Corfu-Objects]]
   * [[Corfu Collections]]
   * [[Transactions]]
 
