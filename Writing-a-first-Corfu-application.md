@@ -33,6 +33,8 @@ The magic has aleady happened! The application `map` view is an in-memory view o
             System.out.println("This is the " + previous + " time we were run!");
         }
 
+The example above showed how to instantiate a shared Corfu map. Any object types may be stored inside a map. For a tutorial on what happens to objects stored inside a map, see [Objects within Corfu-Objects](Objects with Corfu Objects)
+
 For a tutorial on existing Corfu object types in the `org.corfudb.runtime.collections`, see [Corfu collections](https://github.com/CorfuDB/CorfuDB/wiki/Corfu-Collections).
 
 Applications can define custom-made Corfu objects. For a tutorial on building new Corfu object types, see
