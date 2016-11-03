@@ -1,4 +1,4 @@
-Consider again the following code from the first Corfu program example:
+Consider again the following code from the [First Corfu Program](First Corfu Program) example:
 
         Integer previous = map.get("a");
         if (previous == null) {
