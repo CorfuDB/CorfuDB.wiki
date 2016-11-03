@@ -11,9 +11,9 @@ Consider again the following code from the [First Corfu Program](First Corfu Pro
         }
 
 If three program instances arrive at this code piece one after another, then the outcome would be:
-* the first one prints "This is the first time we were run!", 
-* the second one "... 2 time ...", and 
-* the third "... 3 time". 
+* "This is the first time we were run!", 
+   "... 2 time ..." 
+   "... 3 time". 
 
 What if we were to execute the above code concurrently? Try it. 
 
