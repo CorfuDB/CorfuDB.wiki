@@ -1,4 +1,4 @@
-Our first Corfu application example ([First Example](Writing a first Corfu Application)) showed how to instantiate a generic map and share it across application instances. 
+Our first Corfu example ([First Corfu Program](First Corfu Program)) showed how to instantiate a generic map and share it across application instances. 
 
 Any object type can be used inside a map, just like a normal Java map. However, care should be take that modifications to object stored in the map are made via map methods. Modifications made directly to objects which are stored in a map cannot tracked by Corfu. 
 
