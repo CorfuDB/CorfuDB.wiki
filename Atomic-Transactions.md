@@ -11,9 +11,9 @@ Consider again the following code from the [First Corfu Program](First Corfu Pro
         }
 
 If three program instances arrive at this code piece one after another, then the outcome would be:
-* "This is the first time we were run!", 
-   "... 2 time ..." 
-   "... 3 time". 
+* "This is the first time we were run!"<br> 
+   "... 2 time ..." <br>
+   "... 3 time"
 
 What if we were to execute the above code concurrently? Try it. 
 
@@ -21,17 +21,17 @@ First, note that there is no need to worry about the atomicity of interleaved ca
 
 However, there is no guarantee that about the interleaving of `map.get` followed by `map.put`, when invoked from concurrent program instances. Therefore, any of the following outputs are valid: 
 
-* "... first time ..."
+* "... first time ..."<br>
+  "... first time ..."<br>
   "... first time ..."
-  "... first time ..."
-* "... first time ..."  
-  "... first time ..."
+* "... first time ..."  <br>
+  "... first time ..."<br>
    "... 2 time ..."
-* "... first time ..."
+* "... first time ..."<br>
+  "... 2 time ..."<br>
   "... 2 time ..."
-  "... 2 time ..."
-* "... first time ..."
-  "... 2 time ..."
+* "... first time ..."<br>
+  "... 2 time ..."<br>
   "... 3 time ..."
 
 In order to enforce a consistent behavior, Corfu provides support for ACID transactions. A transaction is a body of code wrapped with `TXBegin()` and `TXEnd()`. For example, we will wrap the code above with a transaction block:
