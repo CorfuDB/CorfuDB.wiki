@@ -1,11 +1,12 @@
 In [[this wiki|Home]]:
 
 * Tutorials:
-  * [[Using Corfu from another package]] 
+  * [[Corfu from another package]] 
   * [[First Corfu Program]]
-  * [[Objects within Corfu-Objects]]
+  * [[Regular Objects within Corfu-Objects]]
   * [[Corfu Collections]]
   * [[Transactions]]
+  * [[Nested Corfu-Objects]]
 
 * High-level Concepts: 
   * [[Vision]]
