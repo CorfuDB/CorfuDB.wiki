@@ -4,6 +4,7 @@ In [[this wiki|Home]]:
   * [[How to use CorfuDB from another package]] 
   * [[Writing a first Corfu application]]
   * [[On Objects within Corfu-Objects]]
+  * [[Corfu Collections]]
 
 * High-level Concepts: 
   * [[Vision]]
