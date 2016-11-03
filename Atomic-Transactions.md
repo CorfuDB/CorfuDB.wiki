@@ -10,11 +10,16 @@ Consider again the following code from the [First Corfu Program](First Corfu Pro
             System.out.println("This is the " + previous + " time we were run!");
         }
 
-If three program instances arrive at this code piece one after another, then the outcome would be that the first one prints "This is the first time we were run!", the second one "... 2 time ...", and the third "... 3 time". 
+If three program instances arrive at this code piece one after another, then the outcome would be:
+* the first one prints "This is the first time we were run!", 
+* the second one "... 2 time ...", and 
+* the third "... 3 time". 
 
-What if we were to execute the above code concurrently? Try it. There is no need to worry about the interleaving of  individual Corfu-object methods, e.g., `map.put` and `map.get`. All Corfu-object methods are guaranteed to be atomic against multi-threaded programs and concurrent program instaces. 
+What if we were to execute the above code concurrently? Try it. 
 
-However, for the piece of code above, there is no guarantee that about the interleaving of `map.get`, followed by `map.put`, invoked from concurrent program instances. Therefore, any of the following outputs are valid: 
+First, note that there is no need to worry about the atomicity of interleaved calls to individual Corfu-object methods, e.g., `map.put` and `map.get`. All Corfu-object methods are guaranteed to be atomic against multi-threaded programs and concurrent program instaces. 
+
+However, there is no guarantee that about the interleaving of `map.get` followed by `map.put`, when invoked from concurrent program instances. Therefore, any of the following outputs are valid: 
 
 * "... first time ..."
   "... first time ..."
