@@ -44,3 +44,5 @@ For a tutorial on existing Corfu object types in the `org.corfudb.runtime.collec
 
 Applications can define custom-made Corfu objects. For a tutorial on building new Corfu object types, see
 [Custom-made Corfu Objects](Custom-made Corfu Objects).
+
+For a tutorial on using transactions to guarantee atomicity of concurrent executions of the `map.get`/`map.put` block above, see [Atomic-Transactions](Atomic-Transactions).
