@@ -6,6 +6,7 @@ In [[this wiki|Home]]:
   * [[Regular Objects within Corfu-Objects]]
   * [[Corfu Collections]]
   * [[Transactions]]
+  * [[Custom-made Corfu-Objects]]
   * [[Nested Corfu-Objects]]
 
 * High-level Concepts: 
