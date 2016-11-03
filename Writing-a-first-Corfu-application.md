@@ -40,7 +40,7 @@ For example, try the following code repeatedly in a sequence, in between run/exi
 
 The example above showed how to instantiate a shared Corfu map. Any object type may be stored inside a map. For a tutorial on what happens to objects stored inside a map, see [On Objects within Corfu-Objects](On Objects within Corfu-Objects).
 
-For a tutorial on existing Corfu object types in the `org.corfudb.runtime.collections`, see [Corfu collections](https://github.com/CorfuDB/CorfuDB/wiki/Corfu-Collections).
+For a tutorial on existing Corfu object types in the `org.corfudb.runtime.collections`, see [Corfu collections](Corfu Collections).
 
 Applications can define custom-made Corfu objects. For a tutorial on building new Corfu object types, see
 [Custom made Corfu Objects](https://github.com/CorfuDB/CorfuDB/wiki/Custom-made-Objects).
