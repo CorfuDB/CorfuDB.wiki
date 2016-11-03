@@ -48,8 +48,11 @@ In order to enforce a consistent behavior, Corfu provides support for ACID trans
         }
         runtime.getObjectsView.TXEnd();
 
-If we were to run three instances of this program concurrently, we would guarantee a **serializable** execution order. The only valid output would be "... first time ...",   "... 2 time ...", "... 3 time ...". 
+If we were to run three instances of this program concurrently, we would guarantee a **serializable** execution order. The only valid output would be 
+* "... first time ..." <br>
+  "... 2 time ..." <br>
+  "... 3 time ..." 
 
 ***
 
-For more advanced topics concerning concurrent interleaving of transactions and their performance behaviors, see the  tutorial [Transaction Performance Topics](Transaction Performance Topics).
+For advanced topics concerning concurrent interleaving of transactions and their performance behaviors, see the  tutorial [Transaction Performance Topics](Transaction Performance Topics).
