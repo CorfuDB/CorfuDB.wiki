@@ -5,7 +5,7 @@ In [[this wiki|Home]]:
   * [[First Corfu Program]]
   * [[Regular Objects within Corfu-Objects]]
   * [[Corfu Collections]]
-  * [[Atomic-Transaction]]
+  * [[Atomic-Transactions]]
   * [[Custom-made Corfu-Objects]]
   * [[Nested Corfu-Objects]]
 
