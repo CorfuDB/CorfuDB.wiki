@@ -4,9 +4,10 @@ In [[this wiki|Home]]:
   * [[Corfu from another package]] 
   * [[First Corfu Program]]
   * [[Pitfall 1: Accessing Corfu-Object State Directly]]
-  * [[Corfu Collections]]
   * [[Atomic-Transactions]]
   * [[Write-Only Transactions]]
+  * [[Read-Mostly Transactions]]
+  * [[Corfu Collections]]
   * [[Custom-made Corfu-Objects]]
   * [[Nested Corfu-Objects]]
 
