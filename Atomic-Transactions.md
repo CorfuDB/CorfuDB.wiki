@@ -54,5 +54,13 @@ If we were to run three instances of this program concurrently, we would guarant
   "... 3 time ..." 
 
 ***
+Transactions can access multiple objects, and span across multiple Streams.
 
-For advanced topics concerning concurrent interleaving of transactions and their performance behaviors, see the  tutorial [Transaction Performance Topics](Transaction Performance Topics).
+(TODO: tutorial in progress)
+
+***
+
+For advanced topics concerning concurrent interleaving of transactions and their performance behaviors, see:
+  * [[Write-Only Transactions]]
+  * [[Concurrency and Commit-Abort Topics]]
+  * [[Read-Mostly Transactions]]
