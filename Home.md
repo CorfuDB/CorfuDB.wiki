@@ -7,3 +7,14 @@
 ***
 
 This wiki describes the vision behind Corfu, its internal architecture, and a detailed code walk through. It includes brief programming tutorials. Use the navigation bar to the right to get to various materials it covers.
+
+For Corfu application developers, the following programming tutorials may be useful:
+
+  * [[Corfu from another package]] 
+  * [[First Corfu Program]]
+  * [[Pitfall 1: Accessing Corfu-Object State Directly]]
+  * [[Corfu Collections]]
+  * [[Atomic-Transactions]]
+  * [[Write-Only Transactions]]
+  * [[Custom-made Corfu-Objects]]
+  * [[Nested Corfu-Objects]]
