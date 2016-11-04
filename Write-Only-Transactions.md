@@ -2,7 +2,7 @@ A write-only transaction in a normal transaction that has only object-mutator me
 
 The main reason to group mutator updates into a write-transaction is _commit atomicity_: Either all of mutator updates are visible to an application or none.
 
-Sometimes developers may group mutator operations into transactions for performance reasons. This must be done with care. Consider the following example, which populates a large map with entries in two ways:
+Sometimes developers may group mutator operations into transactions for performance reasons. Consider the following example, which populates a large map with entries in two ways:
 
             Map<String,Integer> map = runtime.getObjectsView()
                 .build()
@@ -33,4 +33,4 @@ Running on a single macbook, the first loop takes 47 seconds, the second 5.
 
 The reason is somewhat subtle. Internally, the Corfu runtime sends updates to the Corfu log to persist. When an application performs a bunch of individual updates, they are persisted one at a time, each in a separate log entry. In a transaction, the runtime waits until the transaction end and persists one (large) log entry for the entire transaction. Writing one large entry takes much less time than many small ones.
 
-It is important to understand that grouping operations into transactions has downsides as well. A transaction block such as the one above conflicts with any concurrent transaction reading the same entries, and would cause it to abort and retry. Application developers should carefully choose the right size for transactions: Not too small, to induce good batching, not too large, to enable good concurrency.  
+This sort of batching must be done with care, to avoid causing false-sharing and inflicting aborts. For a discussion of concurrency and commit/abort topics, see [Concurrency and Commit-Abort Topics](Concurrency and Commit-Abort Topics).
