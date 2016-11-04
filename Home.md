@@ -10,7 +10,7 @@ This wiki describes the vision behind Corfu, its internal architecture, and a de
 
 For Corfu application developers, the following programming tutorials may be useful:
 
-  * [[Corfu from another package]] 
+  * [[using Corfu from another package]] 
   * [[First Corfu Program]]
   * [[Pitfall 1: Accessing Corfu-Object State Directly]]
   * [[Atomic-Transactions]]
