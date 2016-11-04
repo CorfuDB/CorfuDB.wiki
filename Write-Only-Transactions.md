@@ -29,7 +29,7 @@ Sometimes developers may group mutator operations into transactions for performa
         endt = System.currentTimeMillis();
         System.out.println("time to populate map in batches (secs): " + (endt-startt)/1000);
 
-Running on a single macbook, the first loop takes 47 seconds, the second 14.
+Running on a single macbook, the first loop takes 47 seconds, the second 5.
 
 The reason is somewhat subtle. Internally, the Corfu runtime sends updates to the Corfu log to persist. When an application performs a bunch of individual updates, they are persisted one at a time, each in a separate log entry. In a transaction, the runtime waits until the transaction end and persists one (large) log entry for the entire transaction. Writing one large entry takes much less time than many small ones.
 
