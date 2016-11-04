@@ -15,6 +15,7 @@ For Corfu application developers, the following programming tutorials may be use
   * [[Pitfall 1: Accessing Corfu-Object State Directly]]
   * [[Atomic-Transactions]]
   * [[Write-Only Transactions]]
+  * [[Concurrency and Commit-Abort Topics]]
   * [[Read-Mostly Transactions]]
   * [[Corfu Collections]]
   * [[Custom-made Corfu-Objects]]
