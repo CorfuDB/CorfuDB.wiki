@@ -1,6 +1,8 @@
-Our first Corfu example ([First Corfu Program](First Corfu Program)) showed how to instantiate a generic map and share it across application instances. 
+A Corfu object state must only be manipulated through its methods. Otherwise, Corfu will not be aware that the in-memory state has modified, and will not back the update on the Corfu log. 
 
-Any object type can be used inside a map, just like a normal Java map. However, care should be take that modifications to object stored in the map are made via map methods. Modifications made directly to objects which are stored in a map cannot tracked by Corfu. 
+Consider our first Corfu example ([First Corfu Program](First Corfu Program)), which showed how to instantiate a generic map and share it across application instances. 
+
+Any object type can be used inside a map, just like a normal Java map. However, modifications to objects stored in the map should only be made via map methods. Modifications made directly to objects which are stored in a map cannot tracked by Corfu. 
 
 The following code demonstrates this point. First, let us declare some mutable class:
 
@@ -41,3 +43,5 @@ If we now run another application below, it will continue seeing the first value
 
         // this will print "value=1"
         System.out.println("value=" + value);
+
+We revisit this topic when discussing [Custom-made Corfu-Objects](Custom-made Corfu-Objects).
