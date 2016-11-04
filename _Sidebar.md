@@ -1,7 +1,7 @@
 In [[this wiki|Home]]:
 
 * Tutorials:
-  * [[Corfu from another package]] 
+  * [[using Corfu from another package]] 
   * [[First Corfu Program]]
   * [[Pitfall 1: Accessing Corfu-Object State Directly]]
   * [[Atomic-Transactions]]
