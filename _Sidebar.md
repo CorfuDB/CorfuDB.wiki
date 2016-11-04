@@ -3,9 +3,10 @@ In [[this wiki|Home]]:
 * Tutorials:
   * [[Corfu from another package]] 
   * [[First Corfu Program]]
-  * [[Regular Objects within Corfu-Objects]]
+  * [[Pitfall 1: Accessing Corfu-Object State Directly]]
   * [[Corfu Collections]]
   * [[Atomic-Transactions]]
+  * [[Write-Only Transactions]]
   * [[Custom-made Corfu-Objects]]
   * [[Nested Corfu-Objects]]
 
