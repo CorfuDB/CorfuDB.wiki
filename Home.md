@@ -17,6 +17,7 @@ For Corfu application developers, the following programming tutorials may be use
   * [[Write-Only Transactions]]
   * [[Concurrency and Commit-Abort Topics]]
   * [[Read-Mostly Transactions]]
+  * [[Pitfall 2: Transactions vrs. Thread-safety]]
   * [[Corfu Collections]]
   * [[Custom-made Corfu-Objects]]
   * [[Nested Corfu-Objects]]
