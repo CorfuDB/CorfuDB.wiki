@@ -8,6 +8,7 @@ In [[this wiki|Home]]:
   * [[Write-Only Transactions]]
   * [[Read-Mostly Transactions]]
   * [[Concurrency and Commit-Abort Topics]]
+  * [[Pitfall 2: Transactions vrs. Thread-safety]]
   * [[Corfu Collections]]
   * [[Custom-made Corfu-Objects]]
   * [[Nested Corfu-Objects]]
