@@ -8,16 +8,4 @@
 
 This wiki describes the vision behind Corfu, its internal architecture, and a detailed code walk through. It includes brief programming tutorials. Use the navigation bar to the right to get to various materials it covers.
 
-For Corfu application developers, the following programming tutorials may be useful:
-
-  * [[using Corfu from another package]] 
-  * [[First Corfu Program]]
-  * [[Recommended Practices 1: Avoid Direct Accessing into Corfu Object State]]
-  * [[Atomic-Transactions]]
-  * [[Write-Only Transactions]]
-  * [[Concurrency and Commit-Abort Topics]]
-  * [[Read-Mostly Transactions]]
-  * [[Recommended Practices 2: Thread-Safety vrs. Transactions]]
-  * [[Corfu Collections]]
-  * [[Custom-made Corfu-Objects]]
-  * [[Nested Corfu-Objects]]
+For Corfu application developers, the [[Programming tutorials]] page may be useful, as well as other resources in this wiki (see the side bar).
