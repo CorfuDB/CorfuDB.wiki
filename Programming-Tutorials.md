@@ -1,4 +1,4 @@
-  * [[using Corfu from another package]] 
+Developing Corfu applications:  
   * [[First Corfu Program]]
   * [[Recommended Practices 1: Avoid Direct Accessing into Corfu Object State]]
   * [[Atomic-Transactions]]
@@ -10,8 +10,9 @@
   * [[Custom-made Corfu-Objects]]
   * [[Nested Corfu-Objects]]
 
+Using Corfu from another package:
 
-
+  * [[Linking with the Corfu package]] 
   * [[Writing a hello-world app]]
   * [[Writing a hello-world test]]
 		
