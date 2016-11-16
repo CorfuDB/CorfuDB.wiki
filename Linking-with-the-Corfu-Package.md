@@ -1,6 +1,6 @@
 One of the first things you might want to do is use CorfuDB as a package from another package. Luckily, the CorfuDB github repo serves as maven package repo on CorfuDB. To refer to the Corfu jar, add the following to pom.xml in your other package:
 
-        <repositories>
+     <repositories>
         <repository>
             <id>corfu-mvn-repo</id>
             <url>https://raw.github.com/CorfuDB/CorfuDB/mvn-repo/</url>
