@@ -15,4 +15,20 @@ The goal of the `access` method is to synchronize the in-memory `underlyingObjec
                             syncObject(underlyingObject, timestamp, noUpdate);
                             return accessMethod.access(obj);
 
-This is the core of the method. It synchronizes the in-memory object state and then invokes the requested access method on it. The method return value is the result from the underlying object's access method invokation.  
+This is the core of the method. It synchronizes the in-memory object state and then invokes the requested access method on it. The method return value is the result from the underlying object's access method invokation. 
+
+Several scenarios complicate this simple logic. 
+
+            if (requestTimestamp == Long.MAX_VALUE) {
+              TokenResponse tr =
+                    rt.getSequencerView().nextToken(Collections.singleton(streamID), 0);
+              requestTimestamp = tr.getToken();
+            }
+
+First, sometimes we don't want to access a specific timestamp, we just want the latest version of an object. In this case, the code above first queries the sequencer for the current tail of the steam, and uses that as the requested timestamp.  
+
+            if (underlyingObject.getVersionUnsafe() == timestamp)
+                return accessMethod.access(underlyingObject);
+
+Second, we want to avoid calling `syncUpdate` if the object is already in sync with the requested timestamp. The check above is done before proceeding to sync.
+
