@@ -39,7 +39,7 @@ For example, try the following code repeatedly in a sequence, in between run/exi
 ***
 SMRmap is a commodity Corfu-object, which is implemented in the Corfu repo already, under `org.corfudb.runtime.collections`.  For a tutorial on existing Corfu object types in the `org.corfudb.runtime.collections`, see [Corfu collections](Corfu Collections).
 
-The example above showed how to instantiate a shared Corfu map. Any object type may be stored inside a map. For a tutorial on what happens to objects stored inside a map, see [Recommended Practices 1: Avoid Direct Accessing into Corfu Object State](Recommended Practices 1: Avoid Direct Accessing into Corfu Object State).
+The example above showed how to instantiate a shared Corfu map. Any object type may be stored inside a map. For a tutorial on what happens to objects stored inside a map, see [[Recommended Practices 1: Avoid Direct Accessing into Corfu Object State]].
 
 Applications can define custom-made Corfu objects. For a tutorial on building new Corfu object types, see
 [Custom-made Corfu Objects](Custom-made Corfu Objects).
