@@ -1,4 +1,4 @@
-A write-only transaction in a normal transaction that has only object-mutator method invokations, and no object-accessor invocations. Since it has no read-set, a write-only transaction never needs to abort due to another transaction's commit. 
+A write-only transaction is a normal transaction that has only object-mutator method invokations, and no object-accessor invocations. Since it has no read-set, a write-only transaction never needs to abort due to another transaction's commit. 
 
 The main reason to group mutator updates into a write-transaction is _commit atomicity_: Either all of mutator updates are visible to an application or none.
 
