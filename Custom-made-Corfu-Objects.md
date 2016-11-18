@@ -4,33 +4,33 @@ In this tutorial we will perform a step by step walk through of defining a new C
 
 Our first example is a simple shared counter.
 
-package org.corfudb.tutorials;
+    package org.corfudb.tutorials;
 
-import org.corfudb.runtime.object.*;
-import org.corfudb.runtime.CorfuRuntime;
+    import org.corfudb.runtime.object.*;
+   import org.corfudb.runtime.CorfuRuntime;
 
-/**
- * Created by dalia on 11/17/16.
- *
- * Corfu allows application developers to create custom-made objects from any Java class.
- * A Corfu object has its state backed by the Corfu log. All object methods are transparently wrapped by Corfu proxies.
- *
- * There are several types of methods:
- *
- * @Accessor: Indicates that this method only looks at the object state and does not modify it
- * @Mutator: Indicates that this method only sets (overwrites) the object state, and does not need to look at it first
- * @MutatorAccessor: Indicates that this method needs to both look at the object state and modify it; execution should be atomic
- * @Transactional: Indicates that this is a transactions method that may access and/or modify multiple objects. In a sense, this is simply a "compound" method.
- *
- * This tutorial illustrates a very simple Corfu object, a shared value.
- */
+    /**
+     * Created by dalia on 11/17/16.
+     *
+     * Corfu allows application developers to create custom-made objects from any Java class.
+     * A Corfu object has its state backed by the Corfu log. All object methods are transparently wrapped by Corfu proxies.
+     *
+     * There are several types of methods:
+     *
+     * @Accessor: Indicates that this method only looks at the object state and does not modify it
+     * @Mutator: Indicates that this method only sets (overwrites) the object state, and does not need to look at it first
+     * @MutatorAccessor: Indicates that this method needs to both look at the object state and modify it; execution should be atomic
+     * @Transactional: Indicates that this is a transactions method that may access and/or modify multiple objects. In a sense, this is simply a "compound" method.
+     *
+     * This tutorial illustrates a very simple Corfu object, a shared value.
+    */
 
-/**
- * Implement ICorfuSMRObject turns this into a Corfu object
- */
-  public class FirstCustomCorfuObject
-    implements ICorfuSMRObject<FirstCustomCorfuObject> {
-    Integer value = 0;
+    /**
+     * Implement ICorfuSMRObject turns this into a Corfu object
+     */
+    public class FirstCustomCorfuObject
+      implements ICorfuSMRObject<FirstCustomCorfuObject> {
+      Integer value = 0;
 
       /**
        * Increment() method is annotated as a MutatorAccessor Method.
