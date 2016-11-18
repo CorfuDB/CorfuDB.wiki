@@ -4,14 +4,11 @@ In this tutorial we will perform a step by step walk through of defining a new C
 
 Our first example is a simple shared counter.
 
-    package org.corfudb.tutorials;
 
     import org.corfudb.runtime.object.*;
-   import org.corfudb.runtime.CorfuRuntime;
+    import org.corfudb.runtime.CorfuRuntime;
 
     /**
-     * Created by dalia on 11/17/16.
-     *
      * Corfu allows application developers to create custom-made objects from any Java class.
      * A Corfu object has its state backed by the Corfu log. All object methods are transparently wrapped by Corfu proxies.
      *
