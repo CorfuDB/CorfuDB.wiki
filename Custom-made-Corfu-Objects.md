@@ -56,16 +56,9 @@ Our first example is a simple shared counter.
        */
       @Accessor
       public void Set(int newvalue) { value = newvalue; }
+    }
 
-      static CorfuRuntime getRuntimeAndConnect(String configurationString) {
-        CorfuRuntime corfuRuntime = new CorfuRuntime(configurationString).connect();
-        return corfuRuntime;
-      }
-
-      private CorfuRuntime runtime;
-
-      void start() {
-        runtime = getRuntimeAndConnect("localhost:8888");
+An application can already use this as an atomic fetch-and-increment distributed shared counter. Try the follows:
 
         FirstCustomCorfuObject cntr = runtime.getObjectsView()
                 .build()
@@ -77,9 +70,4 @@ Our first example is a simple shared counter.
         cntr.Set(55);
         System.out.println("Counter value before increment: " + cntr.Increment());
         System.out.println("Counter value before increment: " + cntr.Increment());
-      }
 
-      public static void main(String[] args) {
-        new FirstCustomCorfuObject().start();
-      }
-    }
