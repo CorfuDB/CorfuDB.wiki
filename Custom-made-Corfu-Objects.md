@@ -1,5 +1,7 @@
 In this tutorial we will perform a step by step walk through of defining a new Corfu object.
 
+**NOTE NOTE NOTE. No available yet. These Features Will Become Available Once AnnotationProcessor integration is completed. Perhaps next week**
+
 ### Simple shared object 
 
 Our first example is a simple shared counter.
