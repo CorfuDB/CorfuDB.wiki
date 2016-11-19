@@ -110,7 +110,7 @@ If we neglect transactions for a moment, then `logUpdate` simply obtains a token
                 return true;
             });
 
-Inside transactional context, Mutator method invokation are recorded in the transaction context, and not appended to the Corfu log until commit time. Therefore, inside `logUpdate` we first check for transactional context before trying to update `streamView`:
+Inside transactional context, Mutator method invocations  are recorded in the transaction context, and not appended to the Corfu log until commit time. Therefore, inside `logUpdate` we first check for transactional context before trying to update `streamView`:
 
         // If we aren't coming from a transactional context,
         // redirect us to a transactional context first.
