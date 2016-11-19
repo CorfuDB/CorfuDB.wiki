@@ -81,7 +81,48 @@ Note, in order for this mapping of string-names to object-methods to work, an ap
       @Mutator(name="Set")
       void Set(ValType newValue) { ... }
 
-(For a tutorial on programming new Corfu objects, see [[Custom-Made Corfu Objects]].
+(For a tutorial on programming new Corfu objects, see [[Custom-Made Corfu Objects]].)
+
+### logUpdate method implementation
+
+The goal of `logUpdate` is to capture an object mutation as a log entry and append it to the log. Recall that Corfu object methods are identified by their string-name.
+ 
+    /**
+     * Record an SMR function to the log before returning.
+     *
+     * @param smrUpdateFunction The name of the function to record.
+     * @param args              The arguments to the function.
+     * @return The address in the log the SMR function was recorded at.
+     */
+    @Override
+    public long logUpdate(boolean isTX, String smrUpdateFunction, Object... args) {
+
+If we neglect transactions for a moment, then `logUpdate` simply obtains a token on the object stream and writes a record of the method and its arguments. This is done asynchronously by invoking the `acquireAndWrite` method of `StreamView`:
+
+        // If we aren't in a transaction, we can just write the modification.
+        // We need to add the acquired token into the pending upcall list.
+        SMREntry smrEntry = new SMREntry(smrUpdateFunction, args, serializer);
+        long address = underlyingObject.getStreamViewUnsafe().acquireAndWrite(smrEntry, t -> {
+                pendingUpcalls.add(t.getToken());
+                return true;
+            }, t -> {
+                pendingUpcalls.remove(t.getToken());
+                return true;
+            });
+
+Things are made more complicated in the case of transactions.
+
+
+        // If we aren't coming from a transactional context,
+        // redirect us to a transactional context first.
+        if (!isTX) {
+            if (TransactionalContext.isInTransaction()) {
+                // We generate an entry to avoid exposing the serializer to the tx context.
+                SMREntry entry = new SMREntry(smrUpdateFunction, args, serializer);
+                return TransactionalContext.getCurrentContext()
+                        .logUpdate(this, entry);
+            }
+        }
 
 
 ### access method
