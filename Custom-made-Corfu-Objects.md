@@ -23,10 +23,10 @@ Our first example is a simple shared counter.
     */
 
     /**
-     * Implement ICorfuSMRObject turns this into a Corfu object
+     * The annotation @CorfuObject turns this into a Corfu object
      */
-    public class FirstCustomCorfuObject
-      implements ICorfuSMRObject<FirstCustomCorfuObject> {
+    @CorfuObject
+    public class FirstCustomCorfuObject {
       Integer value = 0;
 
       /**
@@ -54,7 +54,7 @@ Our first example is a simple shared counter.
        * Set() method is annotates as a Mutator method.
        * This guarantees that the runtime will capture the update and append it to the Corfu log, and only then return. 
        */
-      @Accessor
+      @Mutator
       public void Set(int newvalue) { value = newvalue; }
     }
 
