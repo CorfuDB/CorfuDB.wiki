@@ -83,7 +83,7 @@ Note, in order for this mapping of string-names to object-methods to work, an ap
 
 (For a tutorial on programming new Corfu objects, see [[Custom-Made Corfu Objects]].)
 
-### logUpdate method implementation
+### `logUpdate` method implementation
 
 The goal of `logUpdate` is to capture an object mutation as a log entry and append it to the log. Recall that Corfu object methods are identified by their string-name.
  
@@ -110,8 +110,7 @@ If we neglect transactions for a moment, then `logUpdate` simply obtains a token
                 return true;
             });
 
-Things are made more complicated in the case of transactions.
-
+Inside transactional context, Mutator method invokation are recorded in the transaction context, and not appended to the Corfu log until commit time. Therefore, inside `logUpdate` we first check for transactional context before trying to update `streamView`:
 
         // If we aren't coming from a transactional context,
         // redirect us to a transactional context first.
