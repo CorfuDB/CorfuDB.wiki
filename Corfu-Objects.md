@@ -111,7 +111,7 @@ Therefore, inside `logUpdate` we first check for transactional context:
         }
 
 
-### 'access' method implementation
+### `access` method implementation
 
 The goal of the `access` method is to synchronize the in-memory `underlyingObject` with the Corfu stream at the specified "timestamp", which is a stream-offset. 
 
