@@ -49,7 +49,7 @@ Specifically, this class implements `ICorfuSMRProxy`, whose key methods represen
       */
      <R> R TXExecute(Supplier<R> txFunction);
 
-The key fields of CorfuCompileProxy are the following:
+A key field of CorfuCompileProxy is the following:
 
     /** A map containing upcall targets. This takes a SMRMethod string
      * and converts it to an upcall function which transitions an object
@@ -58,7 +58,7 @@ The key fields of CorfuCompileProxy are the following:
     @Getter
     Map<String, ICorfuSMRUpcallTarget<T>> upcallTargetMap;
 
-Note, in order for this mapping of string-names to object-methods to work, an application developer needs to annotate  Mutator and AccessorMutator methods of Corfu objects with string names, as in:
+In order for this mapping of string-names to object-methods to work, an application developer needs to annotate  Mutator and AccessorMutator methods of Corfu objects with string names, as in:
 
     @CorfuObject
     class MyCorfuObject {
@@ -95,9 +95,7 @@ If we neglect transactions for a moment, then `logUpdate` simply obtains a token
                 return true;
             });
 
-Inside transactional context, Mutator and AccessorMutator method invocations are not appended to the log until commit time. They are accumulated in a TransactionalContext object. 
-
-Therefore, inside `logUpdate` we first check for transactional context:
+Inside transactional context, Mutator and AccessorMutator method invocations are not appended to the log until commit time. They are instead accumulated in a TransactionalContext object. Therefore, inside transactional context, we invoke the TransactionContext `logUpdate` method to do the work:
 
         // If we aren't coming from a transactional context,
         // redirect us to a transactional context first.
@@ -153,3 +151,23 @@ Outside transcational context (i.e., in a normal access), `access` captures the 
        );
 
 Things are complicated further by transactional context. (way too complex.)
+
+### `TXExecute` method implementation
+
+The goal of `TXExecute` is to invoke a method inside a transaction in order to provide ACID guarantees for the entire method. The implementation wraps the method with `TXBegin()` and `TXEnd()` stream functions. The body of the transaction is executed asynchronously, and on abort, the transaction is automatically retried. The entire `TXExecute` method the follows:
+
+    public <R> R TXExecute(Supplier<R> txFunction) {
+        while (true) {
+            try {
+                rt.getObjectsView().TXBegin();
+                R ret = txFunction.get();
+                rt.getObjectsView().TXEnd();
+                return ret;
+            } catch (Exception e) {
+                log.warn("Transactional function aborted due to {}, retrying", e);
+                try {Thread.sleep(1000); }
+                catch (Exception ex) {}
+            }
+        }
+    }
+ 
