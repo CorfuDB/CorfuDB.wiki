@@ -143,12 +143,13 @@ Outside transcational context (i.e., in a normal access), `access` captures the 
             // We don't have the right version, so we need to write
             // throwing this exception causes us to take a write lock.
             throw new ConcurrentModificationException();
-        },
+          },
 
-        // this part is executed if we did not have the right version
-        (ver, o) -> {  
+          // this part is executed if we did not have the right version
+          (ver, o) -> {  
                 syncObjectUnsafe(underlyingObject, timestamp);
                 return accessMethod.access(underlyingObject.getObjectUnsafe());
-        }
+          }
+       );
 
 Things are complicated further by transactional context. (way too complex.)
