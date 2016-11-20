@@ -7,7 +7,7 @@
     * [[Client Endpoints]]
     * [[The Basic Log]]
     * [[Streams]]
-    * [[Replicated Objects]]
+    * [[Corfu Objects]]
     * [[SMR]]
     * [[Transactions]]
   * [[Collections]]
