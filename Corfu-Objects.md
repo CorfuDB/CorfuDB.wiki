@@ -9,9 +9,10 @@ This class _wraps_ an in-memory object with methods that back it up by the Corfu
         multi-threaded context. */
        @Getter
        VersionLockedObject<T> underlyingObject;
+
 Four basic functionalities are supported, an accessor helper, a mutator helper, an accessor-mutator, and a transaction helper. These functionalities manipulate the in-memory object by sending updates to the Corfu stream and synchronizing with it. 
 
-Specifically, this class implements `ICorfuSMRProxy`. The key methods it needs to implements are the following:
+Specifically, this class implements `ICorfuSMRProxy`, whose key methods represent precisely the above basic functionalities:
 
     /** An interface for accessing a proxy, which
      * manages an SMR object.
@@ -40,22 +41,6 @@ Specifically, this class implements `ICorfuSMRProxy`. The key methods it needs t
       */
      long logUpdate(boolean isTX, String smrUpdateFunction, Object... args);
 
-     /**
-      * Return the result of an upcall at the given timestamp.
-      * @param isTX                  Whether or not we are being called in a
-      *                              transactional context.
-      * @param timestamp             The timestamp to request the upcall for.
-      * @param <R>                   The type of the upcall to return.
-      * @return
-      */
-     <R> R getUpcallResult(boolean isTX, long timestamp);
-
-     /** Get the ID of the stream this proxy is subscribed to.
-      *
-      * @return  The UUID of the stream this proxy is subscribed to.
-      */
-     UUID getStreamID();
-
      /** Run in a transactional context.
       *
       * @param txFunction    The function to run in a transactional context.
@@ -73,7 +58,7 @@ The key fields of CorfuCompileProxy are the following:
     @Getter
     Map<String, ICorfuSMRUpcallTarget<T>> upcallTargetMap;
 
-Note, in order for this mapping of string-names to object-methods to work, an application developer needs to annotate the Mutator (and AccessorMutator) methods of Corfu objects with string names, as in:
+Note, in order for this mapping of string-names to object-methods to work, an application developer needs to annotate  Mutator and AccessorMutator methods of Corfu objects with string names, as in:
 
     @CorfuObject
     class MyCorfuObject {
@@ -85,7 +70,7 @@ Note, in order for this mapping of string-names to object-methods to work, an ap
 
 ### `logUpdate` method implementation
 
-The goal of `logUpdate` is to capture an object mutation as a log entry and append it to the log. Recall that Corfu object methods are identified by their string-name.
+The goal of `logUpdate` is to capture an object mutation as a log entry and append it to the Corfu log. Recall that Corfu object methods are identified by their string-name.
  
     /**
      * Record an SMR function to the log before returning.
@@ -97,7 +82,7 @@ The goal of `logUpdate` is to capture an object mutation as a log entry and appe
     @Override
     public long logUpdate(boolean isTX, String smrUpdateFunction, Object... args) {
 
-If we neglect transactions for a moment, then `logUpdate` simply obtains a token on the object stream and writes a record of the method and its arguments. This is done asynchronously by invoking the `acquireAndWrite` method of `StreamView`:
+If we neglect transactions for a moment, then `logUpdate` simply obtains a token from the sequencer writes an SMR entry representing the requested method and its arguments. This is done asynchronously by invoking the `acquireAndWrite` method of `StreamView`:
 
         // If we aren't in a transaction, we can just write the modification.
         // We need to add the acquired token into the pending upcall list.
@@ -110,7 +95,9 @@ If we neglect transactions for a moment, then `logUpdate` simply obtains a token
                 return true;
             });
 
-Inside transactional context, Mutator method invocations  are recorded in the transaction context, and not appended to the Corfu log until commit time. Therefore, inside `logUpdate` we first check for transactional context before trying to update `streamView`:
+Inside transactional context, Mutator and AccessorMutator method invocations are not appended to the log until commit time. They are accumulated in a TransactionalContext object. 
+
+Therefore, inside `logUpdate` we first check for transactional context:
 
         // If we aren't coming from a transactional context,
         // redirect us to a transactional context first.
@@ -124,27 +111,44 @@ Inside transactional context, Mutator method invocations  are recorded in the tr
         }
 
 
-### access method
+### 'access' method implementation
 
-The goal of the `access` method is to synchronize the in-memory `underlyingObject` with the Corfu stream at the specific "timestamp", which is a stream-offset. Most of the work is done in `rawAccess`, except if we are within transactional context. We will overview transactional behavior later. Let's look at `rawAccess` first. 
+The goal of the `access` method is to synchronize the in-memory `underlyingObject` with the Corfu stream at the specified "timestamp", which is a stream-offset. 
 
-                            syncObject(underlyingObject, timestamp, noUpdate);
-                            return accessMethod.access(obj);
+As above, the method behaves differently within a transactional context and outside one. Within a transaction, it invokes a TransactionContext `access` method. That access method, in addition to applying the underlying object's accessor, also enforces the transaction isolation level; for example, OptimisticTransactionContext records the object in a read-set. 
 
-This is the core of the method. It synchronizes the in-memory object state and then invokes the requested access method on it. The method return value is the result from the underlying object's access method invokation. 
-
-Several scenarios complicate this simple logic. 
-
-            if (requestTimestamp == Long.MAX_VALUE) {
-              TokenResponse tr =
-                    rt.getSequencerView().nextToken(Collections.singleton(streamID), 0);
-              requestTimestamp = tr.getToken();
+    public <R> R access(boolean isTX, ICorfuSMRAccess<R, T> accessMethod) {
+        // If we aren't coming from a transactional context,
+        // redirect us to a transactional context first.
+        if (!isTX) {
+            if (TransactionalContext.isInTransaction()) {
+                return TransactionalContext.getCurrentContext()
+                        .access(this, accessMethod);
             }
+        }
 
-First, sometimes we don't want to access a specific timestamp, we just want the latest version of an object. In this case, the code above first queries the sequencer for the current tail of the steam, and uses that as the requested timestamp.  
+Outside transcational context (i.e., in a normal access), `access` captures the current log tail position from the sequencer. Then it tries to apply the underlying object's accessor method on an in-memory copy of the object synchronized to that position, or a later one. The basic functionality is as follows:
 
-            if (underlyingObject.getVersionUnsafe() == timestamp)
-                return accessMethod.access(underlyingObject);
+        // Linearize this read against a timestamp
+        final long timestamp =
+                rt.getSequencerView()
+                .nextToken(Collections.singleton(streamID), 0).getToken();
 
-Second, we want to avoid calling `syncUpdate` if the object is already in sync with the requested timestamp. The check above is done before proceeding to sync.
+        // Acquire locks and perform read.
+        return underlyingObject.optimisticallyReadThenReadLockThenWriteOnFail(
+             (ver,o) -> {
+            // check if the version is at least that of the linearized read requested.
+            if (ver >= timestamp)
+                return accessMethod.access(underlyingObject.getObjectUnsafe());
+            // We don't have the right version, so we need to write
+            // throwing this exception causes us to take a write lock.
+            throw new ConcurrentModificationException();
+        },
 
+        // this part is executed if we did not have the right version
+        (ver, o) -> {  
+                syncObjectUnsafe(underlyingObject, timestamp);
+                return accessMethod.access(underlyingObject.getObjectUnsafe());
+        }
+
+Things are complicated further by transactional context. (way too complex.)
