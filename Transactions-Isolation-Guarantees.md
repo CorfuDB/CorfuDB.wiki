@@ -1,3 +1,5 @@
+**COMING in the new annotationProcessor branch **
+
 By default, Corfu transaction wrapped between `TXBegin()`/`TXEnd()` guarantee serializabilty.
 
 Other isolation levels are supported. All transactions execute against a consistent snapshot, but have different conflict resolution criteria.
