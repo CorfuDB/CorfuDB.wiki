@@ -2,7 +2,7 @@ Developing Corfu applications:
   * [[First Corfu Program]]
   * [[Recommended Practices 1: Avoid Direct Accessing into Corfu Object State]]
   * [[Atomic-Transactions]]
-  * [[Snapshot-Isolation Transactions]]
+  * [[Transactions Isolation Guarantees]]
   * [[Write-Only Transactions]]
   * [[Read-Mostly Transactions]]
   * [[Concurrency and Commit-Abort Topics]]
