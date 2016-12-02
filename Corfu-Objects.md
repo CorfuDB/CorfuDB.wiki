@@ -12,7 +12,7 @@ This class _wraps_ an in-memory object with methods that back it up by the Corfu
 
 Four basic functionalities are supported, an accessor helper, a mutator helper, an accessor-mutator, and a transaction helper. These functionalities manipulate the in-memory object by sending updates to the Corfu stream and synchronizing with it. 
 
-Specifically, this class implements `ICorfuSMRProxy`, whose key methods represent precisely the above basic functionalities:
+This class implements `ICorfuSMRProxy` (to be precise, it implements `ICorfuSMRProxyInternal` which extends `ICorfuSMRProxy`). The key SMRProxy methods are precisely the above basic functionalities:
 
     /** An interface for accessing a proxy, which
      * manages an SMR object.
@@ -20,34 +20,29 @@ Specifically, this class implements `ICorfuSMRProxy`, whose key methods represen
      */
     public interface ICorfuSMRProxy<T> {
 
-     /** Access the state of the object.
-      *
-      * @param isTX              Whether or not we are being called in a
-      *                          transactional context.
-      * @param accessMethod      The method to execute when accessing an object.
-      * @param <R>               The type to return.
-      * @return                  The result of the accessMethod
-      */
-     <R> R access(boolean isTX, ICorfuSMRAccess<R,T> accessMethod);
+    /** Access the state of the object.
+     * @param accessMethod      The method to execute when accessing an object.
+     * @param <R>               The type to return.
+     * @return                  The result of the accessMethod
+     */
+    <R> R access(ICorfuSMRAccess<R,T> accessMethod);
 
-     /**
-      * Record an SMR function to the log before returning.
-      * @param isTX                  Whether or not we are being called in a
-      *                              transactional context.
-      * @param smrUpdateFunction     The name of the function to record.
-      * @param args                  The arguments to the function.
-      *
-      * @return  The address in the log the SMR function was recorded at.
-      */
-     long logUpdate(boolean isTX, String smrUpdateFunction, Object... args);
+    /**
+     * Record an SMR function to the log before returning.
+     * @param smrUpdateFunction     The name of the function to record.
+     * @param args                  The arguments to the function.
+     *
+     * @return  The address in the log the SMR function was recorded at.
+     */
+    long logUpdate(String smrUpdateFunction, Object... args);
 
-     /** Run in a transactional context.
-      *
-      * @param txFunction    The function to run in a transactional context.
-      * @param <R>           The return type.
-      * @return              The value supplied by the function.
-      */
-     <R> R TXExecute(Supplier<R> txFunction);
+    /** Run in a transactional context.
+     *
+     * @param txFunction    The function to run in a transactional context.
+     * @param <R>           The return type.
+     * @return              The value supplied by the function.
+     */
+    <R> R TXExecute(Supplier<R> txFunction);
 
 A key field of CorfuCompileProxy is the following:
 
@@ -70,7 +65,7 @@ In order for this mapping of string-names to object-methods to work, an applicat
 
 ### `logUpdate` method implementation
 
-The goal of `logUpdate` is to capture an object mutation as a log entry and append it to the Corfu log. Recall that Corfu object methods are identified by their string-name.
+The goal of `logUpdate` is to capture an object mutation as a stream entry and append it to the object's stream. Recall that Corfu object methods are identified by their string-name.
  
     /**
      * Record an SMR function to the log before returning.
@@ -99,13 +94,11 @@ Inside transactional context, Mutator and AccessorMutator method invocations are
 
         // If we aren't coming from a transactional context,
         // redirect us to a transactional context first.
-        if (!isTX) {
-            if (TransactionalContext.isInTransaction()) {
-                // We generate an entry to avoid exposing the serializer to the tx context.
-                SMREntry entry = new SMREntry(smrUpdateFunction, args, serializer);
-                return TransactionalContext.getCurrentContext()
-                        .logUpdate(this, entry);
-            }
+        if (TransactionalContext.isInTransaction()) {
+            // We generate an entry to avoid exposing the serializer to the tx context.
+            SMREntry entry = new SMREntry(smrUpdateFunction, args, serializer);
+            return TransactionalContext.getCurrentContext()
+                    .logUpdate(this, entry);
         }
 
 
