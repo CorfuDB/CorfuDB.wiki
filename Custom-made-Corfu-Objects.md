@@ -81,7 +81,7 @@ Following is a list of best-practices guidelines regarding custom Corfu objects.
 * Corfu object classes must be top-level.
 * Corfu object constructors must be without parameters. 
 
-**No Direct Access:**
+**No Direct Access into CorfuObject:**
 We cannot emphasize this point enough. Corfu object state much be access only through the object methods. Remember, the object is replicated among all the application that instantiate it, and is backed by a shared log. Accessing the state directly only touches the current in-memory state, and does not synchronize it with the log and with other replicas.
 
 For example, consider the following code working with the shared-counter above:
@@ -124,7 +124,6 @@ Presently, Corfu objects support only default (empty parameter) constructors. Co
          // if a non-default constructor exists, then a default constructor must be provided
          public CorfuSharedCounter() { this(-1); }
      } 
-
   
 ### Compound Custom Corfu Objects
 
