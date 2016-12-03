@@ -81,7 +81,9 @@ For example, consider the following code working with the shared-counter above:
 
       cntr.Set(55);
       cntr.value = 33;
-      System.out.println("Counter value after setting it directly: " + cntr.Get()); // this will print 55
+
+      // this will print 55
+      System.out.println("Counter value after setting it directly: " + cntr.Get()); 
 
 This will print "Counter value after setting it directly: 55". The counter value seen from another application will be 55.
 
