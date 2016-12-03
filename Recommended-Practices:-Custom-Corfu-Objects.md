@@ -1,5 +1,3 @@
-## Synopsis
-
 Following is a list of best-practices guidelines regarding custom Corfu objects. We elaborate on each one below.
 
 * Do not access a Corfu object's inner state directly.
