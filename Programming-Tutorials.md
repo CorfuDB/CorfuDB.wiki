@@ -11,6 +11,10 @@ Developing Corfu applications:
   * [[Custom-made Corfu-Objects]]
   * [[Nested Corfu-Objects]]
 
+Recommended Practices and Pitfall Avoidance:
+
+  * [[Recommended Practices with Custom Corfu Objects]]
+
 Using Corfu from another package:
 
   * [[Linking with the Corfu package]] 
