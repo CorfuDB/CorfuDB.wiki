@@ -96,16 +96,16 @@ Corfu object classes must be top-level, and reside on a file by themselves. This
 
 All object methods, including default getters/setters, must be declared explicitly and annotated as Mutator/Accessor/MutatorAccessor appropriately. 
 
-   public class MyApplication {
-
-     // does not work!!
-     @CorfuObject
-     public static class CorfuSharedCounter {
-
-        // lombok annotations do not turn into Corfu Accessor/Mutator methods!
-        @Getter @Setter
-        int value = 0;
-     }
+    public class MyApplication {
+    
+       // does not work!!
+       @CorfuObject
+       public static class CorfuSharedCounter {
+         // lombok annotations do not turn into Corfu Accessor/Mutator methods!
+         @Getter @Setter
+         int value = 0;
+       }
+    }
 
 ### Compound Custom Corfu Objects
 
