@@ -75,6 +75,8 @@ An application can already use this as an atomic fetch-and-increment distributed
 
 ### Best Programming Practices
 
+Following is a list of best-practices guidelines. We elaborate on each one below.
+
 * Do not access a Corfu object's inner state directly.
 * Corfu object classes must be top-level.
 
