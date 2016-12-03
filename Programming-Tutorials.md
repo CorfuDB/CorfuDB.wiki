@@ -1,19 +1,19 @@
 Developing Corfu applications:  
   * [[First Corfu Program]]
-  * [[Recommended Practices 1: Avoid Direct Accessing into Corfu Object State]]
   * [[Atomic-Transactions]]
   * [[Transactions Isolation Guarantees]]
   * [[Write-Only Transactions]]
   * [[Read-Mostly Transactions]]
   * [[Concurrency and Commit-Abort Topics]]
-  * [[Recommended Practices 2: Thread-Safety vrs. Transactions]]
   * [[Corfu Collections]]
   * [[Custom-made Corfu-Objects]]
   * [[Nested Corfu-Objects]]
 
 Recommended Practices and Pitfall Avoidance:
 
-  * [[Recommended Practices with Custom Corfu Objects]]
+  * [[Recommended Practices: Avoid Direct Accessing into Corfu Object State]]
+  * [[Recommended Practices: Thread-Safety vrs. Transactions]]
+  * [[Recommended Practices: Custom Corfu Objects]]
 
 Using Corfu from another package:
 
