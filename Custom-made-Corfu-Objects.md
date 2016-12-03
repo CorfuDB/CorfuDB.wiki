@@ -73,7 +73,7 @@ An application can already use this as an atomic fetch-and-increment distributed
         System.out.println("Counter value before increment: " + cntr.Increment());
         System.out.println("Counter value before increment: " + cntr.Increment());
 
-## Best Practices and Avoiding Common Pitfalls
+### Best Programming Practices
 
 * Do not access a Corfu object's inner state directly, not through the object methods. Remember, the object is replicated among all the application that instantiate it, and is backed by a shared log. Accessing the state directly only touches the current in-memory state, and does not synchronize it with the log and with other replicas.
 
@@ -87,7 +87,7 @@ This will print "Counter value after setting it directly: 55". The counter value
 
 * Corfu object classes must be top-level, and reside on a file by themselves. This is an artifact of the pre-processing compiler. Also, all object methods, including defaults getters/setters, must be declared explicitly and annotated as Mutator/Accessor/MutatorAccessor appropriately. 
 
-## Compound Custom Corfu Objects
+### Compound Custom Corfu Objects
 
 Corfu objects may be compound, and work as expected. Here is a simple example of a compound Corfu class:
 
@@ -105,8 +105,8 @@ Corfu objects may be compound, and work as expected. Here is a simple example of
 
        @Mutator
        public void set(Inner in, int id) {
-         setUser(in);
-         setID(id);
+         this.user = in;
+         this.ID = id;
        }
 
        @Accessor
