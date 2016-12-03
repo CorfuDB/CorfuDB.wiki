@@ -1,4 +1,4 @@
-## Summary of Recommended Practices with Custom Corfu Objects
+## Synopsis
 
 Following is a list of best-practices guidelines regarding custom Corfu objects. We elaborate on each one below.
 
