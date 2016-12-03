@@ -1,4 +1,4 @@
-In this tutorial we will perform a step by step walk through of defining a new Corfu object.
+In this tutorial we will perform a step by step walk through of defining a new Corfu object. See also [[Recommended Practices: Custom Corfu Objects]] for supplemental material on recommended programming guidelines and common pitfalls with custom Corfu objects.
 
 **NOTE NOTE NOTE. No available yet. These Features Will Become Available Once AnnotationProcessor integration is completed. Perhaps next week**
 
@@ -105,4 +105,4 @@ Corfu objects may be compound, and work as expected. Here is a simple example of
  
 ***
 
-See [[Recommended Practices: Custom Corfu Objects]] for recommended programming guidelines and common pitfalls with custom Corfu objects.
+See also [[Recommended Practices: Custom Corfu Objects]] for supplemental material on recommended programming guidelines and common pitfalls with custom Corfu objects.
