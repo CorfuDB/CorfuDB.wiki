@@ -75,10 +75,11 @@ An application can already use this as an atomic fetch-and-increment distributed
 
 ### Best Programming Practices
 
-Following is a list of best-practices guidelines. We elaborate on each one below.
+Following is a list of best-practices guidelines regarding custom Corfu objects. We elaborate on each one below.
 
 * Do not access a Corfu object's inner state directly.
 * Corfu object classes must be top-level.
+* Corfu object constructors must be without parameters. 
 
 **No Direct Access:**
 We cannot emphasize this point enough. Corfu object state much be access only through the object methods. Remember, the object is replicated among all the application that instantiate it, and is backed by a shared log. Accessing the state directly only touches the current in-memory state, and does not synchronize it with the log and with other replicas.
@@ -109,6 +110,22 @@ All object methods, including default getters/setters, must be declared explicit
        }
     }
 
+**CorfuObject constructor:**
+
+Presently, Corfu objects support only default (empty parameter) constructors. Constructors with parameter are not accessible through the Corfu object initialization logic, and are ignored. If a Corfu object class contains such a non-default constructor, it must also have an explicit default constructor.
+
+     @CorfuObject
+     public class CorfuSharedCounter {
+         int value;
+         
+         // the following constructor is never utilized
+         public CorfuSharedCounter(int initvalue) { this.value = initvalue; }
+
+         // if a non-default constructor exists, then a default constructor must be provided
+         public CorfuSharedCounter() { this(-1); }
+     } 
+
+  
 ### Compound Custom Corfu Objects
 
 Corfu objects may be compound, and work as expected. Here is a simple example of a compound Corfu class:
