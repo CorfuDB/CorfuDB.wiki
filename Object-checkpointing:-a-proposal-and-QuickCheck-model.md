@@ -196,7 +196,7 @@ like this:
  {m,{put,"key3","val3-3"}},
  {m,{del,"key2"}},
  {cp,"cp-name-2",[{put,"key1","val1-2"}]},
- {cp,"cp-name-2",fail},
+ {cp,"cp-name-2",ok},
  {m,{put,"key3","val3-2"}},
  {m,{put,"key2","val2-2"}}]
 ```
