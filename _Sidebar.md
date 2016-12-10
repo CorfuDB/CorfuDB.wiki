@@ -10,4 +10,4 @@ In [[this wiki|Home]]:
 
 * [[Future directions]]
 
-[link to project javadoc](http://corfudb.github.io/CorfuDB/javadoc/index.html)
+see also: [project javadoc](http://corfudb.github.io/CorfuDB/javadoc/index.html)
