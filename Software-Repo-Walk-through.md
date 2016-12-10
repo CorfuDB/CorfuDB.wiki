@@ -1,3 +1,5 @@
+Please refer to the [javadoc](http://corfudb.github.io/CorfuDB/javadoc/index.html) for detailed code documentation.
+
 The Corfu repo has four packages: infrastructure, runtime, annotations, annotationProcessor.
 
 Corfu is client-heavy, most of the data functionalities are driven by a client-side runtime. We will start with a walk-through of the runtime package.
