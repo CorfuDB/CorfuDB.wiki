@@ -9,6 +9,9 @@ Developing Corfu applications:
   * [[Custom-made Corfu-Objects]]
   * [[Nested Corfu-Objects]]
 
+Writing Corfu unit tests:
+  * [see this readme file](https://github.com/CorfuDB/CorfuDB/blob/master/TestingFramework.md)
+
 Recommended Practices and Pitfall Avoidance:
 
   * [[Recommended Practices: Avoid Direct Accessing into Corfu Object State]]
