@@ -2,10 +2,12 @@ A package containing sample working programs with details comments can serve as 
   * `org.corfudb.samples` [(here)](https://github.com/CorfuDB/CorfuDB/tree/fgperformance/samples) 
 
 Developing Corfu applications:  
-  * [[First Corfu Program]]
-  * [[Atomic-Transactions]]
+  * First Corfu application: [HeloCorfu.java](https://github.com/CorfuDB/CorfuDB/blob/fgperformance/samples/src/main/java/org/corfudb/samples/HeloCorfu.java)
+  * An explanation and simple demonstration of transaction atomicity: [SimpleAtomicTransaction.java](https://github.com/CorfuDB/CorfuDB/blob/fgperformance/samples/src/main/java/org/corfudb/samples/SimpleAtomicTransaction.java) 
+  * Simple write-only atomic TX: [WriteOnlySimpleTransaction.java](https://github.com/CorfuDB/CorfuDB/blob/fgperformance/samples/src/main/java/org/corfudb/samples/WriteOnlySimpleTransaction.java)
+  * Batched-writes in TXs: [BatchedWriteTransaction.java](https://github.com/CorfuDB/CorfuDB/blob/fgperformance/samples/src/main/java/org/corfudb/samples/BatchedWriteTrasnaction.java)
+
   * [[Transactions Isolation Guarantees]]
-  * [[Write-Only Transactions]]
   * [[Read-Mostly Transactions]]
   * [[Concurrency and Commit-Abort Topics]]
   * [[Corfu Collections]]
