@@ -1,4 +1,5 @@
-The package `org.corfudb.samples` [(here)](https://github.com/CorfuDB/CorfuDB/tree/fgperformance/samples) contains sample working programs with details comments, serving as the best programming practices guidelines.
+A package containing sample working programs with details comments can serve as the best programming practices guideline:
+  * `org.corfudb.samples` [(here)](https://github.com/CorfuDB/CorfuDB/tree/fgperformance/samples) 
 
 Developing Corfu applications:  
   * [[First Corfu Program]]
