@@ -2,7 +2,6 @@ A package containing sample working programs with details comments can serve as 
   * `org.corfudb.samples` [(here)](https://github.com/CorfuDB/CorfuDB/tree/fgperformance/samples) 
 
 Developing Corfu applications:  
-  * [[Transactions Isolation Guarantees]]
   * [[Read-Mostly Transactions]]
   * [[Concurrency and Commit-Abort Topics]]
   * [[Corfu Collections]]
