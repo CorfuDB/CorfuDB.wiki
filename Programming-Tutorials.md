@@ -1,5 +1,5 @@
-A package containing sample working programs with details comments can serve as the best programming practices guideline:
-  * `org.corfudb.samples` [(here)](https://github.com/CorfuDB/CorfuDB/tree/fgperformance/samples) 
+Programming samples:
+  * `org.corfudb.samples` package, see [(here)](https://github.com/CorfuDB/CorfuDB/tree/fgperformance/samples) 
 
 Writing Corfu unit tests:
   * See instructions [here](https://github.com/CorfuDB/CorfuDB/blob/master/TestingFramework.md)
