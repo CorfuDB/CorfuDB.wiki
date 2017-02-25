@@ -1,5 +1,9 @@
 # White-papers
 
+* vCorfu: Large-Scale Data Stores over a Shared Log.
+Michael Wei, Amy Tai, Christopher J. Rossbach, Ittai Abraham, Maithem Munshed, Medhavi Dhawan, Udi Wieder, Scott Fritchie, Steven Swanson, Michael J. Freedman , Dahlia Malkhi.
+NSDI 2017. [pdf](https://dahliamalkhi.files.wordpress.com/2016/08/vcorfu-nsdi20171.pdf)
+
 * Replex: A Scalable, Highly Available Multi-Index Store.<br>
 Amy Tai, Michael Wei, Michael Freedman, Ittai Abraham, Dahlia Malkhi.<br>
 Usenix ATC (best paper award), 2016 [pdf](https://dahliamalkhi.files.wordpress.com/2016/04/atc2016.pdf)
