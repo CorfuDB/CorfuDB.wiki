@@ -11,7 +11,7 @@ The main features of the Corfu Style are:
  * Limit line length to 100 characters.
  * No wildcard imports, and imports should be listed in alphabetical order.
  * Comments should be complete sentences.
- * Multiline inline comments are not permitted.
+ * Multiline inline comments using ```/**``` syntax are not permitted.
  * One letter variables should be used sparingly.
  * Prefer [lombok](http://www.projectlombok.org) annotations when possible.
  * Use ```lf``` as the newline character.
