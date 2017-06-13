@@ -42,7 +42,7 @@ Good unit tests allow Corfu developers to define and quickly detect unexpected b
 
 ## Git Commit Style
 Clean pull requeusts, git commit messages and history help readers and developers understand updates and patches to the Corfu codebase. Code updates to Corfu are submitted through the GitHub pull request mechanism. When submitting a pull request, please ensure that:
-* Git commit messages consist of a maximum of 50 characters that concisely describes the patch.
+* Git commit messages consist of a maximum of 60 characters that concisely describes the patch.
 * Git histories do not contain any merge commits (rebase your branch over master).
 * The description in the pull request describes in detail why the pull request is being submitted.
 
