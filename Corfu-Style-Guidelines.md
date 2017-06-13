@@ -6,7 +6,7 @@ automatic testing using checkstyle in Travis-CI.
 
 The main features of the Corfu Style are:
 
- * Strict compliance with the [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html).
+ * Compliance with the [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) with the exception of the indentation rule below.
  * Use 4 spaces per indentation level, and 8 spaces for line wrap.
  * Limit line length to 100 characters.
  * No wildcard imports, and imports should be listed in alphabetical order.
