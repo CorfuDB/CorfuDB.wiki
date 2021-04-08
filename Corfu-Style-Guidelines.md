@@ -14,6 +14,7 @@ The main features of the Corfu Style are:
  * Multiline inline comments using ```/**``` syntax are not permitted.
  * One letter variables should be used sparingly.
  * Prefer [lombok](http://www.projectlombok.org) annotations when possible.
+ * Annotations should be placed in the order of their importance so that the main ones are noticed easily. If two annotations are having equal importance, place them in alphabetical order.
  * Use ```lf``` as the newline character.
 
 
