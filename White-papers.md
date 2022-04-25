@@ -22,4 +22,4 @@ ACM Transactions on Computer Systems, 2013. [pdf](https://github.com/CorfuDB/Cor
 
 * From Paxos to CORFU: A Flash-Speed Shared Log.<br>
 Dahlia Malkhi, Mahesh Balakrishnan, John Davis, Vijayan Prabhakaran, and Ted Wobber.<br>
-ACM SIGOPS Operating Systems Reviews, 2012.
+ACM SIGOPS Operating Systems Reviews, 2012. [pdf](https://github.com/CorfuDB/CorfuDB/blob/master/resources/MBDPW-OSR2012.pdf)
