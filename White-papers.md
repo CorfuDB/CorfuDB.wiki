@@ -2,15 +2,15 @@
 
 * vCorfu: Large-Scale Data Stores over a Shared Log.
 Michael Wei, Amy Tai, Christopher J. Rossbach, Ittai Abraham, Maithem Munshed, Medhavi Dhawan, Udi Wieder, Scott Fritchie, Steven Swanson, Michael J. Freedman , Dahlia Malkhi.
-NSDI 2017. [pdf](https://dahliamalkhi.files.wordpress.com/2016/08/vcorfu-nsdi20171.pdf)
+NSDI 2017. [pdf](https://dahliamalkhi.github.io/files/vCorfu-NSDI2017.pdf)
 
 * Replex: A Scalable, Highly Available Multi-Index Store.<br>
 Amy Tai, Michael Wei, Michael Freedman, Ittai Abraham, Dahlia Malkhi.<br>
-Usenix ATC (best paper award), 2016 [pdf](https://dahliamalkhi.files.wordpress.com/2016/04/atc2016.pdf)
+Usenix ATC (best paper award), 2016 [pdf](https://dahliamalkhi.github.io/files/Replex-ATC2016.pdf)
 
 * Silver: A scalable, distributed, multi-versioning, Always growing (Ag) File System.<br>
 Michael Wei, Amy Tai, Chris Rossbach, Ittai Abraham, Udi Wieder, Steven Swanson, Dahlia Malkhi. <br>
-HotStorage ‘2016. [pdf](https://dahliamalkhi.files.wordpress.com/2015/12/silver-hotstorage2016.pdf)
+HotStorage ‘2016. [pdf](https://dahliamalkhi.github.io/files/Silver-hotstorage2016.pdf)
 
 *  Tango: Distributed Data Structures over a Shared Log.<br>
 Mahesh Balakrishnan, Dahlia Malkhi, Ted Wobber, Ming Wu, Vijayan Prabhakaran, Michael Wei, John D. Davis, Sriram Rao, Tao Zou, and Aviad Zuck.<br>
